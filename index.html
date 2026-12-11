@@ -43,28 +43,30 @@ async function loadPublicViaRest(){
   restoreFav();render();
 }
 async function boot(){
-  render();
+  entries=SEED.map((x,i)=>({...x,id:'seed-'+i,fav:false}));
+  restoreFav();render();
   if(!SUPABASE_URL.startsWith('http')||SUPABASE_ANON_KEY.length<20){
-    entries=SEED.map((x,i)=>({...x,id:'seed-'+i,fav:false}));restoreFav();render();
     $('adminToggle').onclick=()=>toast('Supabase 配置不完整');return;
   }
+  // Public list is loaded directly from Supabase REST, independent of the CDN SDK.
   try{
-    if(window.supabase?.createClient){
+    await loadPublicViaRest();
+  }catch(error){
+    console.error('梨白云端 REST 读取失败：',error);
+    toast('云端暂不可用，当前显示本地 108 条资料');
+  }
+  // Load the SDK only for administrator authentication and editing.
+  if(window.supabase?.createClient){
+    try{
       sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
       sb.auth.onAuthStateChange(()=>setTimeout(checkSession,0));
       await checkSession();
-      await loadData();
-    }else{
-      await loadPublicViaRest();
-      $('adminToggle').onclick=()=>toast('当前浏览器未加载管理组件；公开数据已正常读取');
+    }catch(error){
+      console.error('梨白管理员模块初始化失败：',error);
+      $('adminToggle').onclick=()=>toast('管理模块暂不可用，公开 API 列表仍可浏览');
     }
-  }catch(error){
-    console.error('梨白数据加载失败：',error);
-    try{await loadPublicViaRest();}catch(restError){
-      console.error('Supabase REST 读取失败：',restError);
-      entries=SEED.map((x,i)=>({...x,id:'seed-'+i,fav:false}));restoreFav();render();
-      toast('云端读取失败，已显示本地 108 条资料');
-    }
+  }else{
+    $('adminToggle').onclick=()=>toast('管理模块暂不可用，公开 API 列表仍可浏览');
   }
 }
 boot();

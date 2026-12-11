@@ -34,4 +34,37 @@ async function logout(){await sb.auth.signOut();isAdmin=false;render();toast('�
 async function importSeed(){if(!isAdmin)return;if(!confirm('将把原始 108 条 API 导入云端。若数据库已有数据，不会重复导入。继续？'))return;let {count,error:countErr}=await sb.from('api_sites').select('*',{count:'exact',head:true});if(countErr){toast(countErr.message);return}if(count>0){toast('云端已有数据，未重复导入');return}let rows=SEED.map((x,i)=>({name:x.name,description:x.desc||'',signup_url:x.signup||'',endpoint:x.endpoint||'',invite_code:x.invite||'',category:'',sort_order:i}));for(let i=0;i<rows.length;i+=50){let {error}=await sb.from('api_sites').insert(rows.slice(i,i+50));if(error){toast('导入中断：'+error.message);return}}await loadData();toast('108 条初始资料已导入')}
 function exportData(){let blob=new Blob([JSON.stringify(entries.map(({id,fav,...x})=>x),null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='梨白_API备份.json';a.click();URL.revokeObjectURL(a.href)}
 $('search').addEventListener('input',render);$('adminToggle').onclick=()=>{$('loginbox').classList.toggle('show')};$('login').onclick=login;$('logout').onclick=logout;$('add').onclick=()=>openModal(null);$('save').onclick=save;$('cancel').onclick=closeModal;$('import').onclick=importSeed;$('export').onclick=exportData;$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
-if(SUPABASE_URL.startsWith('http')&&SUPABASE_ANON_KEY.length>20){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);sb.auth.onAuthStateChange(()=>setTimeout(checkSession,0));checkSession().then(loadData)}else{loadData();$('loginbox').classList.remove('show');$('adminToggle').onclick=()=>toast('请先按部署说明配置 Supabase')}
+async function loadPublicViaRest(){
+  const url=SUPABASE_URL+'/rest/v1/api_sites?select=*&order=sort_order.asc,created_at.asc';
+  const response=await fetch(url,{headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY}});
+  if(!response.ok) throw new Error('HTTP '+response.status+' '+(await response.text()).slice(0,180));
+  const data=await response.json();
+  entries=(data||[]).map(x=>({id:x.id,name:x.name,desc:x.description||'',signup:x.signup_url||'',endpoint:x.endpoint||'',invite:x.invite_code||'',category:x.category||'',sort_order:x.sort_order||0,fav:false}));
+  restoreFav();render();
+}
+async function boot(){
+  render();
+  if(!SUPABASE_URL.startsWith('http')||SUPABASE_ANON_KEY.length<20){
+    entries=SEED.map((x,i)=>({...x,id:'seed-'+i,fav:false}));restoreFav();render();
+    $('adminToggle').onclick=()=>toast('Supabase 配置不完整');return;
+  }
+  try{
+    if(window.supabase?.createClient){
+      sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+      sb.auth.onAuthStateChange(()=>setTimeout(checkSession,0));
+      await checkSession();
+      await loadData();
+    }else{
+      await loadPublicViaRest();
+      $('adminToggle').onclick=()=>toast('当前浏览器未加载管理组件；公开数据已正常读取');
+    }
+  }catch(error){
+    console.error('梨白数据加载失败：',error);
+    try{await loadPublicViaRest();}catch(restError){
+      console.error('Supabase REST 读取失败：',restError);
+      entries=SEED.map((x,i)=>({...x,id:'seed-'+i,fav:false}));restoreFav();render();
+      toast('云端读取失败，已显示本地 108 条资料');
+    }
+  }
+}
+boot();

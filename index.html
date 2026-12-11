@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fbf8f6"><title>梨白 · API 合集</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{--ink:#514b4a;--sub:#9a8f8c;--rose:#c58f90;--rose2:#fbefee;--line:#f0e5e3;--paper:#fff;--bg:#fbf9f7;--green:#8eaa9a;--shadow:0 5px 22px rgba(135,101,100,.065)}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 8% 0%,#fff 0,#fbf8f6 48%,#faf7f5 100%);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);font-size:14px}.wrap{max-width:980px;margin:auto;padding:18px 14px calc(35px + env(safe-area-inset-bottom))}.hero{position:relative;overflow:hidden;background:rgba(255,255,255,.94);border:1px solid #f1e7e5;border-radius:22px;padding:22px 19px 18px;box-shadow:var(--shadow)}.hero:before,.hero:after{content:"✿";position:absolute;color:#f2dfdc;pointer-events:none;font-size:105px;right:5px;top:-24px;opacity:.65}.hero:after{font-size:60px;right:85px;top:54px;opacity:.4}.brandline{display:flex;align-items:center;gap:12px;position:relative;z-index:1}.flower{width:43px;height:43px;border-radius:15px;background:#fbf1ef;display:grid;place-items:center;color:#c58e8d;font-size:24px}.title{font-family:"Songti SC","STSong",serif;font-size:25px;letter-spacing:3px;margin:0;font-weight:600;color:#615454}.en{font-family:Georgia,serif;font-size:9px;letter-spacing:2.5px;color:#c1a6a2;margin-top:3px}.intro{font-family:"Songti SC","STSong",serif;color:#a69691;font-size:12px;letter-spacing:1px;margin:16px 0 14px;position:relative;z-index:1}.searchbox{position:relative;z-index:1}.searchbox input,.field input,.field textarea{width:100%;height:45px;border:1px solid #f0e4e2;border-radius:12px;background:#fffdfc;padding:0 14px;outline:none;color:var(--ink);font-size:14px}.searchbox input:focus,.field input:focus,.field textarea:focus{border-color:#d7b2af;box-shadow:0 0 0 3px #f8eeee}.stats{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:14px 2px}.stat{background:#fff;border:1px solid var(--line);border-radius:30px;padding:6px 11px;color:#a18d89;font-size:11px}.stat b{color:#bd8585;margin-right:4px}.tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 13px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab,.btn,.linkbtn{white-space:nowrap;border:1px solid #eee2e0;border-radius:30px;background:#fff;color:#a18f8b;padding:8px 13px;font-size:12px}.tab.active,.btn.primary{background:#c58f90;color:#fff;border-color:#c58f90}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:3px 2px 11px;gap:8px}.sectionhead h2{font-family:"Songti SC","STSong",serif;font-size:17px;letter-spacing:1px;margin:0;color:#6a5b59}.sectionhead small{font-size:10px;color:#b7a7a2}.actions{display:flex;gap:6px}.btn{border-radius:9px;padding:8px 10px}.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item{background:#ffffffed;border:1px solid #f0e6e4;border-radius:14px;padding:12px;box-shadow:0 3px 12px #89686709;min-width:0}.itemtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.namewrap{display:flex;align-items:center;gap:8px;min-width:0}.dot{width:27px;height:27px;flex:none;border-radius:9px;background:#fbefee;color:#c08b8b;display:grid;place-items:center}.name{font-size:13px;font-weight:650;color:#625655;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.star{border:0;background:transparent;color:#d4b7a7;font-size:19px;padding:0 3px}.star.on{color:#c58f62}.note{font-size:11px;color:#a89b98;min-height:16px;margin:0 0 9px;line-height:1.55;overflow-wrap:anywhere}.badges{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}.badge{font-size:9px;color:#a18c88;background:#faf3f1;border-radius:5px;padding:3px 6px}.badge.green{color:#7f9b8b;background:#f0f6f1}.links{display:flex;gap:6px;flex-wrap:wrap}.linkbtn{border-radius:7px;padding:7px 8px;font-size:10px}.linkbtn.main{background:#fbefee;border-color:#f3dfdd;color:#ad7979}.empty{text-align:center;padding:45px 10px;background:#fff;border:1px solid var(--line);border-radius:14px;color:#b09e99;grid-column:1/-1}.footer{text-align:center;color:#c4b2ad;font:10px Georgia;margin-top:28px;letter-spacing:2px}.adminbar{display:none;margin:12px 0;padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px;gap:8px;flex-wrap:wrap;align-items:center}.adminbar.show{display:flex}.adminbar strong{font-size:12px;color:#8e7774;margin-right:auto}.modalbg{display:none;position:fixed;inset:0;background:#3c302f66;z-index:10;align-items:flex-end;justify-content:center;padding:12px}.modalbg.show{display:flex}.modal{background:#fff;width:min(100%,520px);max-height:90dvh;overflow:auto;border-radius:20px;padding:19px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 15px 50px #4b343433}.modal h3{margin:0 0 16px;font-family:"Songti SC","STSong",serif;color:#6a5b59}.field{margin:12px 0}.field label{display:block;font-size:12px;color:#9a8581;margin:0 0 6px}.field textarea{height:82px;padding:11px;resize:vertical}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#5f5553;color:#fff;padding:10px 15px;border-radius:20px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:30}.toast.show{opacity:1}.loginbox{display:none;margin:12px 0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px}.loginbox.show{display:block}.loginrow{display:flex;gap:7px;flex-wrap:wrap}.loginrow input{flex:1;min-width:130px;height:40px;border:1px solid var(--line);border-radius:9px;padding:0 10px}.hint{font-size:11px;color:#a99792;line-height:1.6;margin:7px 0 0}
 @media(max-width:640px){.wrap{padding:12px 11px 30px}.hero{padding:19px 15px 15px;border-radius:18px}.title{font-size:23px}.list{grid-template-columns:1fr;gap:8px}.item{padding:12px 13px}.sectionhead{align-items:flex-start}.sectionhead h2{font-size:16px}.actions .btn{padding:7px 8px;font-size:11px}.tab{padding:8px 12px}.links{gap:5px}.linkbtn{font-size:11px;padding:8px 9px}}
@@ -55,17 +55,21 @@ async function boot(){
     console.error('梨白云端 REST 读取失败：',error);
     toast('云端暂不可用，当前显示本地 108 条资料');
   }
-  // Load the SDK only for administrator authentication and editing.
-  if(window.supabase?.createClient){
-    try{
-      sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-      sb.auth.onAuthStateChange(()=>setTimeout(checkSession,0));
-      await checkSession();
-    }catch(error){
-      console.error('梨白管理员模块初始化失败：',error);
-      $('adminToggle').onclick=()=>toast('管理模块暂不可用，公开 API 列表仍可浏览');
-    }
-  }else{
+  // Load the admin SDK only after the public list has rendered.
+  try{
+    await new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+      script.onload=resolve;
+      script.onerror=()=>reject(new Error('管理员组件加载失败'));
+      document.head.appendChild(script);
+    });
+    if(!window.supabase?.createClient) throw new Error('管理员组件未初始化');
+    sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    sb.auth.onAuthStateChange(()=>setTimeout(checkSession,0));
+    await checkSession();
+  }catch(error){
+    console.error('梨白管理员模块初始化失败：',error);
     $('adminToggle').onclick=()=>toast('管理模块暂不可用，公开 API 列表仍可浏览');
   }
 }

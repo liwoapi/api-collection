@@ -781,6 +781,15 @@ body:after{
 .ambient:before{animation-duration:6s!important}
 .ambient:after{animation-duration:6.5s!important}
 
+
+/* Night palette correction: pull back purple intensity and lift shadow detail; no new hue overlay. */
+body:before{
+ filter:saturate(.58) brightness(1.07) contrast(.98)!important;
+}
+body:after{
+ background:radial-gradient(ellipse at 50% 12%,rgba(231,235,244,.035) 0,transparent 44%),linear-gradient(180deg,rgba(24,29,43,.025),rgba(24,29,43,.10) 72%,rgba(20,25,39,.16))!important;
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>

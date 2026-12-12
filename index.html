@@ -812,6 +812,17 @@ body:after{
 .pond-ripples{filter:none!important}
 .pond-fish{filter:none!important}
 
+
+/* Background lift v2: brighten the artwork itself, not the cards or page layout. */
+body:before{
+ background:url("./assets/night-garden.webp?v=485d44e") center top/cover no-repeat!important;
+ filter:saturate(.60) brightness(1.42) contrast(.96)!important;
+}
+body:after{
+ background:linear-gradient(180deg,rgba(239,235,244,.10),rgba(226,222,237,.06) 58%,rgba(217,222,234,.08))!important;
+ opacity:.82!important;
+}
+
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>

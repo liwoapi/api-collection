@@ -119,11 +119,80 @@ body:after{
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+
+/* Real pear-blossom scene: botanical illustration + visible drifting petals */
+body{position:relative;overflow-x:hidden}
+.shell{position:relative;z-index:2}
+.hero{isolation:isolate;min-height:270px}
+.hero-bloom{
+ position:absolute;z-index:-1;right:-12px;top:-28px;width:min(54%,440px);height:310px;
+ opacity:.96;pointer-events:none;overflow:visible;
+ filter:drop-shadow(0 10px 15px rgba(125,151,128,.12))
+}
+.hero-bloom .twig{fill:none;stroke:#91a88f;stroke-width:3.2;stroke-linecap:round;opacity:.58}
+.hero-bloom .twig-light{fill:none;stroke:#b7c9b2;stroke-width:1.5;stroke-linecap:round;opacity:.75}
+.hero-bloom .petal{fill:#fff;stroke:#e8e9df;stroke-width:1.2}
+.hero-bloom .petal-blush{fill:#f8e9eb;stroke:#ead8dc;stroke-width:1}
+.hero-bloom .center{fill:#d8c6a0}
+.hero-bloom .bud{fill:#e8d7d9;stroke:#c6aaa9;stroke-width:1}
+.hero-bloom .leaf{fill:#b8cbb4;opacity:.65}
+.hero-bloom .glow{fill:#fff;opacity:.58;filter:blur(8px)}
+.petals-layer{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.falling-petal{
+ position:absolute;top:-8vh;left:var(--x);width:var(--w);height:calc(var(--w)*1.48);
+ border-radius:78% 12% 72% 18%;transform:rotate(var(--r));
+ background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(246,220,226,.86) 68%,rgba(224,191,198,.65));
+ box-shadow:0 1px 5px rgba(173,143,147,.12);
+ animation:petalFall var(--duration) linear var(--delay) infinite;
+ opacity:0
+}
+.falling-petal:nth-child(3n){border-radius:18% 78% 18% 72%;background:linear-gradient(145deg,#fff,rgba(255,245,246,.92) 70%,rgba(225,207,204,.65))}
+.falling-petal:nth-child(4n){filter:blur(.45px)}
+@keyframes petalFall{
+ 0%{transform:translate3d(0,-5vh,0) rotate(var(--r));opacity:0}
+ 9%{opacity:.82}
+ 42%{transform:translate3d(38px,42vh,0) rotate(calc(var(--r) + 105deg))}
+ 75%{opacity:.62}
+ 100%{transform:translate3d(-34px,112vh,0) rotate(calc(var(--r) + 260deg));opacity:0}
+}
+.ambient-light{
+ position:fixed;z-index:0;pointer-events:none;width:42vw;height:42vw;max-width:520px;max-height:520px;
+ border-radius:50%;filter:blur(45px);opacity:.23;
+ background:radial-gradient(circle,rgba(255,255,255,.95),rgba(232,242,228,.22) 48%,transparent 72%);
+ animation:lightFloat 16s ease-in-out infinite alternate
+}
+.ambient-light.one{top:9vh;right:-12vw}
+.ambient-light.two{top:52vh;left:-18vw;animation-delay:-8s;background:radial-gradient(circle,rgba(250,226,231,.75),rgba(255,255,255,.18) 52%,transparent 72%)}
+@keyframes lightFloat{from{transform:translate3d(-12px,-8px,0) scale(.92)}to{transform:translate3d(22px,20px,0) scale(1.08)}}
+@media(max-width:620px){
+ .hero{min-height:255px}
+ .hero-bloom{right:-38px;top:-6px;width:66%;height:245px;opacity:.88}
+ .hero:after{display:none}
+ .hero h1,.hero p,.eyebrow,.stats{position:relative;z-index:1}
+ .falling-petal{opacity:.75}
+}
+@media(prefers-reduced-motion:reduce){
+ .falling-petal,.ambient-light{animation:none!important;display:none}
+}
+
 </style>
 </head>
-<body>
+<body><div class="ambient-light one"></div><div class="ambient-light two"></div><div class="petals-layer" aria-hidden="true"><i class="falling-petal" style="--x:8%;--w:7px;--r:0deg;--duration:13s;--delay:-0s"></i><i class="falling-petal" style="--x:45%;--w:10px;--r:31deg;--duration:20s;--delay:-3s"></i><i class="falling-petal" style="--x:82%;--w:13px;--r:62deg;--duration:15s;--delay:-6s"></i><i class="falling-petal" style="--x:19%;--w:8px;--r:93deg;--duration:22s;--delay:-9s"></i><i class="falling-petal" style="--x:56%;--w:11px;--r:124deg;--duration:17s;--delay:-12s"></i><i class="falling-petal" style="--x:93%;--w:14px;--r:155deg;--duration:24s;--delay:-15s"></i><i class="falling-petal" style="--x:30%;--w:9px;--r:186deg;--duration:19s;--delay:-18s"></i><i class="falling-petal" style="--x:67%;--w:12px;--r:217deg;--duration:14s;--delay:-2s"></i><i class="falling-petal" style="--x:4%;--w:7px;--r:248deg;--duration:21s;--delay:-5s"></i><i class="falling-petal" style="--x:41%;--w:10px;--r:279deg;--duration:16s;--delay:-8s"></i><i class="falling-petal" style="--x:78%;--w:13px;--r:310deg;--duration:23s;--delay:-11s"></i><i class="falling-petal" style="--x:15%;--w:8px;--r:341deg;--duration:18s;--delay:-14s"></i><i class="falling-petal" style="--x:52%;--w:11px;--r:372deg;--duration:13s;--delay:-17s"></i><i class="falling-petal" style="--x:89%;--w:14px;--r:403deg;--duration:20s;--delay:-1s"></i><i class="falling-petal" style="--x:26%;--w:9px;--r:434deg;--duration:15s;--delay:-4s"></i><i class="falling-petal" style="--x:63%;--w:12px;--r:465deg;--duration:22s;--delay:-7s"></i><i class="falling-petal" style="--x:0%;--w:7px;--r:496deg;--duration:17s;--delay:-10s"></i></div>
 <div class="shell" id="app">
-<header class="hero"><div class="eyebrow">PEAR BLOSSOM · API DIRECTORY</div><h1>梨白 · API 合集</h1><p>把值得收藏的接口，妥帖收于一页。</p><div class="stats"><div class="stat"><strong id="total">—</strong><span>收录站点</span></div><div class="stat"><strong id="favCount">0</strong><span>我的收藏</span></div><div class="stat"><strong id="visibleCount">—</strong><span>当前结果</span></div></div></header>
+<header class="hero"><svg class="hero-bloom" viewBox="0 0 460 330" aria-hidden="true">
+ <ellipse class="glow" cx="310" cy="132" rx="125" ry="105"/>
+ <path class="twig" d="M470 15 C405 55 395 92 344 122 S265 166 220 208 S150 260 92 310"/>
+ <path class="twig" d="M356 112 C330 78 306 53 272 30 M309 144 C285 116 253 104 219 96 M246 184 C236 145 213 126 182 111 M184 235 C151 214 121 208 88 210 M410 66 C381 45 365 23 354 0"/>
+ <path class="twig-light" d="M470 15 C405 55 395 92 344 122 S265 166 220 208 S150 260 92 310"/>
+ <path class="twig-light" d="M356 112 C330 78 306 53 272 30 M309 144 C285 116 253 104 219 96 M246 184 C236 145 213 126 182 111"/>
+ <path class="leaf" d="M331 126 Q299 93 277 108 Q297 132 331 126 M265 174 Q230 148 209 163 Q232 185 265 174 M170 246 Q135 224 115 242 Q139 261 170 246"/>
+ <g transform="translate(344 118)"><ellipse class="petal" cx="0" cy="-19" rx="11" ry="21"/><ellipse class="petal-blush" cx="18" cy="-5" rx="11" ry="21" transform="rotate(72 18 -5)"/><ellipse class="petal" cx="11" cy="17" rx="11" ry="21" transform="rotate(144 11 17)"/><ellipse class="petal-blush" cx="-12" cy="16" rx="11" ry="21" transform="rotate(216 -12 16)"/><ellipse class="petal" cx="-19" cy="-5" rx="11" ry="21" transform="rotate(288 -19 -5)"/><circle class="center" r="5"/></g>
+ <g transform="translate(276 36) scale(.8)"><ellipse class="petal" cx="0" cy="-19" rx="11" ry="21"/><ellipse class="petal-blush" cx="18" cy="-5" rx="11" ry="21" transform="rotate(72 18 -5)"/><ellipse class="petal" cx="11" cy="17" rx="11" ry="21" transform="rotate(144 11 17)"/><ellipse class="petal-blush" cx="-12" cy="16" rx="11" ry="21" transform="rotate(216 -12 16)"/><ellipse class="petal" cx="-19" cy="-5" rx="11" ry="21" transform="rotate(288 -19 -5)"/><circle class="center" r="5"/></g>
+ <g transform="translate(220 100) scale(.72)"><ellipse class="petal" cx="0" cy="-19" rx="11" ry="21"/><ellipse class="petal-blush" cx="18" cy="-5" rx="11" ry="21" transform="rotate(72 18 -5)"/><ellipse class="petal" cx="11" cy="17" rx="11" ry="21" transform="rotate(144 11 17)"/><ellipse class="petal-blush" cx="-12" cy="16" rx="11" ry="21" transform="rotate(216 -12 16)"/><ellipse class="petal" cx="-19" cy="-5" rx="11" ry="21" transform="rotate(288 -19 -5)"/><circle class="center" r="5"/></g>
+ <g transform="translate(182 111) scale(.52)"><ellipse class="petal" cx="0" cy="-19" rx="11" ry="21"/><ellipse class="petal-blush" cx="18" cy="-5" rx="11" ry="21" transform="rotate(72 18 -5)"/><ellipse class="petal" cx="11" cy="17" rx="11" ry="21" transform="rotate(144 11 17)"/><ellipse class="petal-blush" cx="-12" cy="16" rx="11" ry="21" transform="rotate(216 -12 16)"/><ellipse class="petal" cx="-19" cy="-5" rx="11" ry="21" transform="rotate(288 -19 -5)"/><circle class="center" r="5"/></g>
+ <path class="bud" d="M402 73 Q389 53 379 67 Q387 83 402 73 M148 260 Q135 242 124 255 Q132 272 148 260"/>
+ <g fill="#fff" opacity=".8"><circle cx="392" cy="154" r="2.5"/><circle cx="292" cy="202" r="2"/><circle cx="374" cy="226" r="3"/><circle cx="240" cy="57" r="2.5"/></g>
+</svg><div class="eyebrow">PEAR BLOSSOM · API DIRECTORY</div><h1>梨白 · API 合集</h1><p>把值得收藏的接口，妥帖收于一页。</p><div class="stats"><div class="stat"><strong id="total">—</strong><span>收录站点</span></div><div class="stat"><strong id="favCount">0</strong><span>我的收藏</span></div><div class="stat"><strong id="visibleCount">—</strong><span>当前结果</span></div></div></header>
 <div class="toolbar"><div class="searchbox"><input id="search" placeholder="搜索站点名称、描述或接口地址…" autocomplete="off"></div><button class="btn soft" id="adminToggle">管理登录</button></div>
 <div class="filterbar" id="filters"></div>
 <div class="adminbar" id="adminbar"><button class="btn primary" id="addBtn">＋ 新增站点</button><button class="btn" id="exportBtn">导出资料</button><button class="btn" id="importBtn">导入资料</button><button class="btn" id="logoutBtn">退出管理</button><input type="file" id="importFile" accept="application/json" hidden></div>

@@ -1245,6 +1245,13 @@ body.is-admin .home-actions{grid-template-columns:1fr 1fr}
 .feature-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;position:relative;z-index:2}.feature-actions .soft-button{margin:0}.secondary-soft-button{background:rgba(70,48,86,.68);color:#fff0f7;border-color:rgba(255,225,245,.58);box-shadow:inset 0 0 10px rgba(255,255,255,.06);font-weight:500}.process-footnote{letter-spacing:.015em}
 .modal-copy{line-height:1.95}
 .form-stack label{line-height:1.65}
+
+/* Guest homepage: compact paired actions sized for narrow mobile cards. */
+body:not(.is-admin) .home-actions .feature-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%;}
+body:not(.is-admin) .home-actions .feature-actions .soft-button{display:flex;align-items:center;justify-content:center;min-width:0;width:100%;min-height:34px;padding:6px 3px;font-size:10px;letter-spacing:0;line-height:1.25;white-space:normal;overflow-wrap:anywhere;}
+body:not(.is-admin) .home-actions .feature-actions .soft-button span{font-size:9px;margin-left:2px;}
+body:not(.is-admin) .home-actions .feature-content{padding:16px 10px 18px;}
+@media(max-width:390px){body:not(.is-admin) .home-actions{column-gap:9px;}body:not(.is-admin) .home-actions .feature-content h3{font-size:19px;}body:not(.is-admin) .home-actions .feature-content p{font-size:11px;line-height:1.75;}}
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1269,13 +1276,13 @@ body.is-admin .home-actions{grid-template-columns:1fr 1fr}
 <section class="ornate-dashboard glass-panel" id="dashboard">
   <div class="dashboard-kicker">✦ PEAR BLOSSOM · API DIRECTORY ✦</div>
   <h1>梨涡 <span>· API 合集</span></h1>
-  <p class="dashboard-subtitle">整理实用工具与 API 资源，让查找和使用更简单。</p>
+  <p class="dashboard-subtitle">汇集实用 API 与工具资源，方便检索，随时取用。</p>
   <div class="dashboard-stats">
     <div><strong id="dashTotal">109</strong><span>收录站点</span></div>
     <i></i><div><strong>0</strong><span>我的收藏</span></div>
     <i></i><div><strong id="dashApiCount">0</strong><span>已收录接口</span></div>
   </div>
-  <p class="dashboard-hint">搜索站点名称，按类别筛选，快速找到所需资源。</p>
+  <p class="dashboard-hint">输入关键词，或按功能分类浏览，快速找到所需站点。</p>
   
   <div class="dashboard-actions" hidden></div>
   <div class="dashboard-ornament">❧　✧　❀　✧　❧</div>
@@ -1284,11 +1291,11 @@ body.is-admin .home-actions{grid-template-columns:1fr 1fr}
 <section class="feature-grid home-actions" id="homeActions">
   <article class="feature-card recommend-card guest-only">
     <div class="feature-art lantern-art"></div>
-    <div class="feature-content"><h3><span>♛</span> 推荐投稿</h3><p>发现好用的工具？欢迎提交站点名称、官网和简要介绍。<br>审核通过后将收录至站点合集。<br>投稿要求与处理步骤可查看投稿流程。</p><div class="feature-actions"><button class="soft-button" data-action="submit">提交投稿 <span>→</span></button><button class="soft-button secondary-soft-button" data-action="submission-process">投稿须知与流程</button></div></div>
+    <div class="feature-content"><h3><span>♛</span> 推荐投稿</h3><p>发现好用的工具？欢迎提交站点名称、官网和简要介绍。<br>审核通过后将收录至站点合集。<br>投稿要求与处理步骤可查看投稿流程。</p><div class="feature-actions"><button class="soft-button" data-action="submit">提交投稿 <span>→</span></button><button class="soft-button secondary-soft-button" data-action="submission-process">投稿须知</button></div></div>
   </article>
   <article class="feature-card request-card guest-only">
     <div class="feature-art moon-art"></div>
-    <div class="feature-content"><h3><span>◎</span> 蹲站心愿</h3><p>想找的站点尚未收录？<br>留下站点名称和相关线索，我们会跟进查找。</p><div class="feature-actions"><button class="soft-button" data-action="request">提交寻站需求 <span>→</span></button><button class="soft-button secondary-soft-button" data-action="request-process">蹲站流程</button></div></div>
+    <div class="feature-content"><h3><span>◎</span> 蹲站心愿</h3><p>想找的站点尚未收录？<br>留下站点名称和相关线索，我们会跟进查找。</p><div class="feature-actions"><button class="soft-button" data-action="request">提交寻站 <span>→</span></button><button class="soft-button secondary-soft-button" data-action="request-process">处理流程</button></div></div>
   </article>
   <article class="feature-card admin-request-card admin-only">
     <div class="feature-art moon-art"></div>
@@ -1361,5 +1368,5 @@ body.is-admin .home-actions{grid-template-columns:1fr 1fr}
   </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script defer src="./app.js?v=20261213-process-shortcuts-4"></script>
+<script defer src="./app.js?v=20261213-copy-compact-5"></script>
 </body></html>

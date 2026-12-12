@@ -546,6 +546,31 @@ body[data-theme="day"] .theme-toggle{background:rgba(255,249,230,.92);color:#826
 body[data-theme="day"] .btn.primary{background:linear-gradient(135deg,#b89a6e,#8fa58a);border-color:#b59a74}
 body[data-theme="day"] .chip.active{background:linear-gradient(135deg,#f3ead8,#e4eee0);border-color:#d7c6a8;color:#7f765e;box-shadow:0 5px 15px rgba(132,119,83,.14)}
 body[data-theme="day"] .footer{color:#82917e;text-shadow:0 1px 12px #fff}
+
+/* Recent additions and community requests */
+.community-bar{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.community-bar .btn{flex:1;min-width:135px}
+.community-section{margin:18px 0 22px;padding:16px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.68);backdrop-filter:blur(12px);box-shadow:var(--shadow)}
+.community-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.community-title h2{margin:0;font:500 19px/1.3 "Songti SC",STSong,serif;letter-spacing:.08em}
+.community-title span{font-size:11px;color:var(--muted);letter-spacing:.12em}
+.update-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.update-item{display:flex;align-items:flex-start;gap:10px;padding:11px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.55);min-width:0}
+.update-mark{width:30px;height:30px;flex:0 0 30px;border-radius:10px;display:grid;place-items:center;background:var(--rose-light);color:var(--rose)}
+.update-item strong{display:block;font-size:13px;overflow-wrap:anywhere}
+.update-item small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.community-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.community-actions .btn{padding:7px 10px;font-size:12px}
+.request-review{padding:12px 0;border-bottom:1px solid var(--line)}
+.request-review:last-child{border-bottom:0}
+.request-review h4{margin:0 0 5px;font-size:14px}
+.request-review p{margin:4px 0;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.request-review select,.request-review textarea{width:100%;margin-top:7px}
+.request-review textarea{min-height:54px}
+.request-review .request-tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:7px}
+body[data-theme="day"] .community-section{background:linear-gradient(145deg,rgba(255,254,247,.94),rgba(242,237,222,.88));border-color:rgba(255,255,255,.98)}
+body[data-theme="day"] .update-item{background:rgba(255,255,255,.58);border-color:#e7dfcc}
+@media(max-width:620px){.update-list{grid-template-columns:1fr}.community-section{padding:13px}}
 </style>
 </head>
 <body><div class="dreamscape" aria-hidden="true"><svg viewBox="0 0 1440 2400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
@@ -592,7 +617,16 @@ body[data-theme="day"] .footer{color:#82917e;text-shadow:0 1px 12px #fff}
 </svg><div class="eyebrow">PEAR BLOSSOM · API DIRECTORY</div><h1>梨涡 · API 合集</h1><p>把值得收藏的接口，妥帖收于一页。</p><div class="stats"><div class="stat"><strong id="total">—</strong><span>收录站点</span></div><div class="stat"><strong id="favCount">0</strong><span>我的收藏</span></div><div class="stat"><strong id="visibleCount">—</strong><span>当前结果</span></div></div></header>
 <div class="toolbar"><div class="searchbox"><input id="search" placeholder="搜索站点名称、描述或接口地址…" autocomplete="off"></div><button class="btn soft" id="adminToggle">管理登录</button></div>
 <div class="filterbar" id="filters"></div>
-<div class="adminbar" id="adminbar"><button class="btn primary" id="addBtn">＋ 新增站点</button><button class="btn" id="exportBtn">导出资料</button><button class="btn" id="importBtn">导入资料</button><button class="btn" id="logoutBtn">退出管理</button><button class="btn" id="refreshSubmissions">刷新投稿</button><input type="file" id="importFile" accept="application/json" hidden><div class="review-panel"><h3>游客投稿审核</h3><div class="review-list" id="reviewList">登录后查看待审核投稿。</div></div></div>
+<div class="community-bar">
+<button class="btn soft" id="showUpdates">✦ 最近收录</button>
+<button class="btn soft" id="openRequest">＋ 蹲站子</button>
+</div>
+<section class="community-section" id="updatesSection">
+<div class="community-title"><h2>最近收录</h2><span>RECENTLY ADDED · 最新 10 条</span></div>
+<div class="update-list" id="updateList"><div class="empty">正在载入最近收录…</div></div>
+</section>
+
+<div class="adminbar" id="adminbar"><button class="btn primary" id="addBtn">＋ 新增站点</button><button class="btn" id="exportBtn">导出资料</button><button class="btn" id="importBtn">导入资料</button><button class="btn" id="logoutBtn">退出管理</button><button class="btn" id="refreshSubmissions">刷新投稿</button><input type="file" id="importFile" accept="application/json" hidden><div class="review-panel"><h3>游客投稿审核</h3><div class="review-list" id="reviewList">登录后查看待审核投稿。</div><h3 style="margin-top:18px">蹲站子审核</h3><div class="review-list" id="requestReviewList">登录后查看蹲站需求。</div></div></div>
 <div class="loginpanel" id="loginpanel"><div class="loginrow"><input id="email" type="email" placeholder="管理员邮箱"><input id="password" type="password" placeholder="管理员密码"><button class="btn primary" id="loginBtn">登录</button></div><div class="status" id="loginStatus">仅管理员账号可进入编辑模式。</div></div>
 <div class="sectionhead"><h2 id="heading">全部 API 站点</h2><span id="subheading">正在连接云端…</span></div>
 <main class="grid" id="list"><div class="loading">正在载入梨涡的收藏…</div></main>
@@ -607,6 +641,13 @@ body[data-theme="day"] .footer{color:#82917e;text-shadow:0 1px 12px #fff}
 <div class="field"><label>站点介绍（选填）</label><textarea id="sDescription" maxlength="1000" placeholder="简单介绍站点特色、额度或使用方式"></textarea></div>
 <div class="field"><label>联系方式（选填）</label><input id="sContact" maxlength="120" placeholder="方便站长核实，可留邮箱或社群账号"></div>
 <div class="modalactions"><button type="button" class="btn" id="cancelSubmit">取消</button><button class="btn primary" id="sendSubmit">提交审核</button></div>
+</form></div></div>
+
+<div class="modalback" id="requestBack"><div class="modal"><h2>蹲一个站子</h2><p style="font-size:12px;color:var(--muted);margin-top:-8px">只需告诉我们站点名称，剩下的交给梨涡站长去寻找。</p><form id="requestForm">
+<div class="field"><label>想蹲的站点名称 *</label><input id="rName" required maxlength="100" placeholder="请输入站点名称"></div>
+<div class="field"><label>补充线索（选填）</label><textarea id="rDetails" maxlength="1000" placeholder="例如：用途、听说过的功能、相关线索……"></textarea></div>
+<div class="field"><label>联系方式（选填）</label><input id="rContact" maxlength="120" placeholder="方便站长联系你"></div>
+<div class="modalactions"><button type="button" class="btn" id="cancelRequest">取消</button><button class="btn primary" id="sendRequest">提交蹲站</button></div>
 </form></div></div>
 <div class="modalback" id="modalback"><div class="modal"><h2 id="modalTitle">新增站点</h2><form id="editForm">
 <div class="field"><label>站点名称 *</label><input id="fName" required maxlength="100"></div>
@@ -638,7 +679,7 @@ function noTrial(x){return /无试吃|没有试吃/.test(x.description||'')}
 function visible(){const q=$('search').value.trim().toLowerCase(),f=favorites();return rows.filter(x=>(filter==='all'||(filter==='fav'&&f[x.id])||(filter==='sign'&&hasSign(x))||(filter==='nosign'&&noSign(x))||(filter==='trial'&&hasTrial(x))||(filter==='notrial'&&noTrial(x)))&&(!q||[x.name,x.description,x.signup_url,x.endpoint,x.invite_code,x.category].join(' ').toLowerCase().includes(q)))}
 function render(){document.body.classList.toggle('admin',isAdmin);$('total').textContent=rows.length;$('favCount').textContent=rows.filter(x=>favorites()[x.id]).length;const list=visible();$('visibleCount').textContent=list.length;$('subheading').textContent='当前显示 '+list.length+' / '+rows.length+' 个站点';$('heading').textContent=(filters.find(x=>x[0]===filter)||filters[0])[1];$('filters').innerHTML=filters.map(([k,t])=>'<button class="chip '+(filter===k?'active':'')+'" data-filter="'+k+'">'+t+'</button>').join('');document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});$('list').innerHTML=list.length?list.map(x=>{const fav=!!favorites()[x.id],tags=[];if(hasSign(x))tags.push('<span class="tag green">有签到</span>');if(noSign(x))tags.push('<span class="tag">无签到</span>');if(hasTrial(x))tags.push('<span class="tag">有试吃</span>');if(x.invite_code)tags.push('<span class="tag">邀请码</span>');const signup=safeUrl(x.signup_url),endpoint=esc(x.endpoint||'');return '<article class="card"><div class="cardtop"><div class="avatar">'+esc((x.name||'梨').slice(0,1))+'</div><div class="titlewrap"><h3>'+esc(x.name)+'</h3><div class="category">'+esc(x.category||'API 站点')+'</div></div><button class="fav '+(fav?'on':'')+'" data-fav="'+esc(x.id)+'" aria-label="收藏">'+(fav?'♥':'♡')+'</button></div><div class="desc">'+(esc(x.description)||'暂无说明')+'</div><div class="tags">'+tags.join('')+'</div><div class="links">'+(signup?'<a href="'+esc(signup)+'" target="_blank" rel="noopener">注册入口 ↗</a>':'')+(endpoint?'<button class="copy" data-copy="'+esc(x.id)+'">复制 API</button>':'')+(x.invite_code?'<button data-code="'+esc(x.id)+'">复制邀请码</button>':'')+'</div><div class="admin-tools"><button class="btn" data-edit="'+esc(x.id)+'">编辑</button><button class="btn" data-up="'+esc(x.id)+'">上移</button><button class="btn" data-down="'+esc(x.id)+'">下移</button><button class="btn danger" data-delete="'+esc(x.id)+'">删除</button></div></article>'}).join(''):'<div class="empty">没有找到符合条件的站点。<br>试试其他关键词或筛选条件。</div>';document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>setFavorite(b.dataset.fav));document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copyText(rows.find(x=>x.id===b.dataset.copy)?.endpoint||''));document.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>copyText(rows.find(x=>x.id===b.dataset.code)?.invite_code||''));document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEditor(rows.find(x=>x.id===b.dataset.edit)));document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteRow(b.dataset.delete));document.querySelectorAll('[data-up],[data-down]').forEach(b=>b.onclick=()=>moveRow(b.dataset.up||b.dataset.down,b.hasAttribute('data-up')?-1:1))}
 async function copyText(t){if(!t)return toast('没有可复制的内容');try{await navigator.clipboard.writeText(t);toast('已复制')}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();toast('已复制')}}
-async function loadRows(){try{rows=await api('/rest/v1/api_sites?select=*&order=sort_order.asc,created_at.asc')||[];render()}catch(e){$('list').innerHTML='<div class="empty">云端资料暂时无法读取。<br>'+esc(e.message)+'</div>';$('subheading').textContent='云端连接失败';console.error(e)}}
+async function loadRows(){try{rows=await api('/rest/v1/api_sites?select=*&order=sort_order.asc,created_at.asc')||[];render();loadRecentUpdates();if(isAdmin)loadSiteRequests()}catch(e){$('list').innerHTML='<div class="empty">云端资料暂时无法读取。<br>'+esc(e.message)+'</div>';$('subheading').textContent='云端连接失败';console.error(e)}}
 async function login(){const email=$('email').value.trim(),password=$('password').value;if(!email||!password)return toast('请填写管理员邮箱和密码');$('loginBtn').disabled=true;$('loginStatus').textContent='正在验证账号…';try{const auth=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})});token=auth.access_token;user=auth.user;const admins=await api('/rest/v1/site_admins?select=user_id&user_id=eq.'+encodeURIComponent(user.id));if(!admins?.length)throw new Error('该账号没有管理员权限');isAdmin=true;$('loginpanel').classList.remove('show');$('password').value='';$('loginStatus').textContent='管理员已登录';toast('管理员登录成功');render()}catch(e){token='';user=null;isAdmin=false;$('loginStatus').textContent=e.message;$('loginStatus').style.color='#b65e61'}finally{$('loginBtn').disabled=false}}
 function logout(){token='';user=null;isAdmin=false;$('loginpanel').classList.remove('show');render();toast('已退出管理')}
 function openEditor(x){if(!isAdmin)return;editing=x||null;$('modalTitle').textContent=x?'编辑站点':'新增站点';$('fName').value=x?.name||'';$('fCategory').value=x?.category||'';$('fDesc').value=x?.description||'';$('fSignup').value=x?.signup_url||'';$('fEndpoint').value=x?.endpoint||'';$('fInvite').value=x?.invite_code||'';$('fOrder').value=x?.sort_order??rows.length;$('modalback').classList.add('show')}
@@ -652,6 +693,47 @@ $('search').addEventListener('input',render);$('adminToggle').onclick=()=>{if(is
 
 function setTheme(mode){const chosen=mode==='auto'?(new Date().getHours()>=7&&new Date().getHours()<18?'day':'night'):mode;document.body.dataset.theme=chosen;localStorage.setItem('pear_theme_mode',mode);$('themeToggle').textContent=chosen==='day'?'☾ 切换夜景':'☀ 切换白昼';$('themeToggle').title='当前'+(chosen==='day'?'白昼':'黑夜')+'主题，点击切换';}
 function initTheme(){let mode=localStorage.getItem('pear_theme_mode')||'auto';setTheme(mode);$('themeToggle').onclick=()=>{const m=localStorage.getItem('pear_theme_mode')||'auto';setTheme(m==='auto'?'day':m==='day'?'night':'auto')};}
+
+async function loadRecentUpdates(){
+ const box=$('updateList');if(!box)return;
+ try{
+  const data=await api('/rest/v1/api_site_updates?select=*&order=created_at.desc&limit=10');
+  box.innerHTML=data.length?data.map(x=>'<div class="update-item"><div class="update-mark">✦</div><div><strong>'+esc(x.site_name)+'</strong><small>'+esc(x.category||'API 站点')+' · '+new Date(x.created_at).toLocaleDateString('zh-CN')+'</small></div></div>').join(''):'<div class="empty">暂时还没有新的收录动态。</div>';
+ }catch(e){box.innerHTML='<div class="empty">最近收录暂时无法读取。</div>';console.error(e)}
+}
+function openRequest(){$('requestBack').classList.add('show')}
+function closeRequest(){$('requestBack').classList.remove('show')}
+async function sendRequest(e){
+ e.preventDefault();
+ const payload={site_name:$('rName').value.trim(),details:$('rDetails').value.trim(),contact:$('rContact').value.trim(),status:'pending'};
+ if(!payload.site_name)return toast('请填写想蹲的站点名称');
+ $('sendRequest').disabled=true;
+ try{
+  await api('/rest/v1/api_site_requests',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(payload)});
+  $('requestForm').reset();closeRequest();toast('蹲站需求已提交，站长会去核实寻找');
+ }catch(err){toast('提交失败：'+err.message)}
+ finally{$('sendRequest').disabled=false}
+}
+async function loadSiteRequests(){
+ if(!isAdmin)return;
+ const box=$('requestReviewList');if(!box)return;
+ box.textContent='正在读取蹲站需求…';
+ try{
+  const data=await api('/rest/v1/api_site_requests?select=*&order=created_at.desc');
+  box.innerHTML=data.length?data.map(x=>'<article class="request-review"><h4>'+esc(x.site_name)+' <span class="tag">'+({pending:'待寻找',searching:'正在核实',found:'已找到并收录',unavailable:'暂时无法找到'}[x.status]||x.status)+'</span></h4><p>提交时间：'+new Date(x.created_at).toLocaleString('zh-CN')+'</p><p>补充线索：'+esc(x.details||'无')+'</p><p>联系方式：'+esc(x.contact||'未提供')+'</p><select data-request-status="'+esc(x.id)+'"><option value="pending" '+(x.status==='pending'?'selected':'')+'>待寻找</option><option value="searching" '+(x.status==='searching'?'selected':'')+'>正在核实</option><option value="found" '+(x.status==='found'?'selected':'')+'>已找到并收录</option><option value="unavailable" '+(x.status==='unavailable'?'selected':'')+'>暂时无法找到</option></select><select data-request-site="'+esc(x.id)+'"><option value="">不关联站点</option>'+rows.map(s=>'<option value="'+esc(s.id)+'" '+(x.linked_site_id===s.id?'selected':'')+'>'+esc(s.name)+'</option>').join('')+'</select><textarea data-request-note="'+esc(x.id)+'" placeholder="管理员备注">'+esc(x.admin_note||'')+'</textarea><div class="request-tools"><button class="btn primary" data-save-request="'+esc(x.id)+'">保存处理结果</button></div></article>').join(''):'<div class="empty">暂无蹲站需求。</div>';
+  box.querySelectorAll('[data-save-request]').forEach(b=>b.onclick=()=>saveSiteRequest(b.dataset.saveRequest));
+ }catch(err){box.textContent='读取失败：'+err.message}
+}
+async function saveSiteRequest(id){
+ const status=document.querySelector('[data-request-status="'+id+'"]').value;
+ const linked=document.querySelector('[data-request-site="'+id+'"]').value||null;
+ const note=document.querySelector('[data-request-note="'+id+'"]').value.trim();
+ try{
+  await api('/rest/v1/api_site_requests?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status,linked_site_id:linked,admin_note:note,reviewed_at:new Date().toISOString()})});
+  await loadSiteRequests();toast('蹲站处理结果已保存');
+ }catch(err){toast('保存失败：'+err.message)}
+}
+
 function openSubmission(){ $('submitBack').classList.add('show'); }
 function closeSubmission(){ $('submitBack').classList.remove('show'); }
 async function sendSubmission(e){e.preventDefault();const payload={name:$('sName').value.trim(),website_url:safeUrl($('sWebsite').value.trim()),endpoint_url:safeUrl($('sEndpoint').value.trim()),category:$('sCategory').value.trim(),description:$('sDescription').value.trim(),contact:$('sContact').value.trim(),status:'pending'};if(!payload.name||!payload.website_url)return toast('请填写站点名称和有效的网站链接');$('sendSubmit').disabled=true;try{await api('/rest/v1/api_submissions',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(payload)});$('submitForm').reset();closeSubmission();toast('投稿已提交，等待站长核实');}catch(err){toast('提交失败：'+err.message)}finally{$('sendSubmit').disabled=false}}
@@ -659,7 +741,7 @@ async function loadSubmissions(){if(!isAdmin)return;const box=$('reviewList');bo
 async function reviewSubmission(id,status){try{await api('/rest/v1/api_submissions?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status,reviewed_at:new Date().toISOString()})});await loadSubmissions();toast(status==='rejected'?'已拒绝该投稿':'审核状态已更新')}catch(err){toast('操作失败：'+err.message)}}
 async function approveSubmission(id){const x=await api('/rest/v1/api_submissions?id=eq.'+encodeURIComponent(id)+'&select=*');if(!x.length)return toast('投稿不存在');const s=x[0];if(!confirm('确认核实并上架「'+s.name+'」？'))return;try{const duplicate=await api('/rest/v1/api_sites?select=id&or=(signup_url.eq.'+encodeURIComponent(s.website_url)+',endpoint.eq.'+encodeURIComponent(s.endpoint_url||'')+')');if(duplicate.length){toast('检测到疑似重复站点，请先检查现有列表');return;}await api('/rest/v1/api_sites',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:s.name,description:s.description||'',signup_url:s.website_url,endpoint:s.endpoint_url||'',category:s.category||'',invite_code:'',sort_order:rows.length})});await api('/rest/v1/api_submissions?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'approved',reviewed_at:new Date().toISOString()})});await loadRows();await loadSubmissions();toast('已核实并正式收录');}catch(err){toast('上架失败：'+err.message)}}
 
-$('openSubmit').onclick=openSubmission;$('cancelSubmit').onclick=closeSubmission;$('submitBack').onclick=e=>{if(e.target===$('submitBack'))closeSubmission()};$('submitForm').onsubmit=sendSubmission;$('refreshSubmissions').onclick=loadSubmissions;
-const oldLogin=login;login=async function(){await oldLogin();if(isAdmin)loadSubmissions()};initTheme();loadRows();
+$('openSubmit').onclick=openSubmission;$('openRequest').onclick=openRequest;$('cancelRequest').onclick=closeRequest;$('requestBack').onclick=e=>{if(e.target===$('requestBack'))closeRequest()};$('requestForm').onsubmit=sendRequest;$('showUpdates').onclick=()=>$('updatesSection').scrollIntoView({behavior:'smooth',block:'start'});$('cancelSubmit').onclick=closeSubmission;$('submitBack').onclick=e=>{if(e.target===$('submitBack'))closeSubmission()};$('submitForm').onsubmit=sendSubmission;$('refreshSubmissions').onclick=loadSubmissions;
+const oldLogin=login;login=async function(){await oldLogin();if(isAdmin){loadSubmissions();loadSiteRequests()}};initTheme();loadRows();
 </script>
 </body></html>

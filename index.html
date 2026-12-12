@@ -1324,6 +1324,21 @@ body:after{
 .bottom-dock .dock-item,.bottom-dock .dock-item small{color:#fff0f5!important;text-shadow:0 1px 3px rgba(24,12,36,.8)!important}
 .dashboard-search{background:rgba(35,23,49,.82)!important;border-color:rgba(255,232,244,.72)!important}
 .dashboard-search input,.dashboard-search input::placeholder{color:#fff5f8!important}
+
+/* Admin homepage cards: align primary actions on the same baseline. */
+body.is-admin #homeActions .admin-only .feature-content{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ height:100%!important;min-height:190px;box-sizing:border-box;
+}
+body.is-admin #homeActions .admin-only .feature-content p{
+ flex:1 1 auto!important;width:100%;margin-bottom:12px!important;
+}
+body.is-admin #homeActions .admin-only .feature-content>.soft-button{
+ margin-top:auto!important;flex:0 0 auto!important;
+}
+body.is-admin #homeActions .admin-inbox-card small{
+ min-height:14px;margin-top:8px!important;line-height:14px;
+}
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1440,5 +1455,5 @@ body:after{
   </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script defer src="./app.js?v=20261213-contrast-refresh-10"></script>
+<script defer src="./app.js?v=20261213-admin-card-alignment-11"></script>
 </body></html>

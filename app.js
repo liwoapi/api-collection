@@ -23,6 +23,7 @@ function renderCollection(){
  if(!host)return;
  const categories=["全部","有签到","无签到","有试吃","无试吃"];
  cats.innerHTML=categories.map(c=>'<button class="category-chip '+(activeCategory===c?'active':'')+'" data-category="'+esc(c)+'">'+esc(c)+'</button>').join("");
+ document.querySelectorAll('[data-category]').forEach(btn=>btn.classList.toggle("active",btn.dataset.category===activeCategory));
  const q=collectionQuery.trim().toLowerCase();
  const rows=allSites.filter(x=>{
   const flags=siteFlags(x);
@@ -149,6 +150,8 @@ document.addEventListener("click",e=>{
 $("searchBtn").addEventListener("click",searchModal);
 $("collectionSearch")?.addEventListener("input",e=>{collectionQuery=e.target.value;renderCollection()});
 $("collectionCategories")?.addEventListener("click",e=>{const chip=e.target.closest("[data-category]");if(!chip)return;activeCategory=chip.dataset.category;renderCollection()});
+$("heroFilters")?.addEventListener("click",e=>{const chip=e.target.closest("[data-category]");if(!chip)return;activeCategory=chip.dataset.category;renderCollection();$("collection")?.scrollIntoView({behavior:"smooth",block:"start"})});
+$("heroSearch")?.addEventListener("input",e=>{collectionQuery=e.target.value;const target=$("collectionSearch");if(target)target.value=collectionQuery;renderCollection()});
 $("userBtn").addEventListener("click",async()=>{await checkAdmin();loginModal()});
 $("dockUser").addEventListener("click",async()=>{await checkAdmin();loginModal()});
 $("noticeBtn").addEventListener("click",()=>simpleModal("消息通知","目前没有新的系统通知。"));

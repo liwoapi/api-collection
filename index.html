@@ -1233,6 +1233,13 @@ body.is-admin .home-actions{grid-template-columns:1fr 1fr}
 .process-footnote{position:relative;z-index:1;margin:12px 3px 2px;color:#e3cbd8;font-size:10px;line-height:1.7}
 .admin-inbox-card small{display:block;margin-top:7px;color:#f1d8e3;font-size:10px}
 @media(max-width:390px){.home-actions .feature-card{min-height:150px}.request-steps article{padding:10px}}
+
+/* Role-aware homepage card order and refined copy layout */
+body.is-admin .home-actions .admin-inbox-card{order:1}
+body.is-admin .home-actions .admin-request-card{order:2}
+body.is-admin .home-actions{grid-template-columns:1fr 1fr}
+.home-actions .feature-content h3{letter-spacing:.04em}
+.home-actions .feature-content p{line-height:1.9}
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1278,17 +1285,21 @@ body.is-admin .home-actions{grid-template-columns:1fr 1fr}
     <div class="feature-art moon-art"></div>
     <div class="feature-content"><h3><span>✉</span> 投稿须知</h3><p>了解投稿要求、审核方式<br>以及站点收录规则。</p><button class="soft-button" data-action="submission-info">查看须知 <span>→</span></button></div>
   </article>
-  <article class="feature-card request-card">
+  <article class="feature-card request-card guest-only">
     <div class="feature-art moon-art"></div>
-    <div class="feature-content"><h3><span>◎</span> 蹲站子</h3><p>想找的站点还没收录？<br>告诉我们，帮你蹲上架！</p><button class="soft-button" data-action="request">提交蹲站需求 <span>→</span></button></div>
+    <div class="feature-content"><h3><span>◎</span> 蹲站心愿</h3><p>心仪的站点尚未收录？<br>把名字告诉我们，替你持续留意。</p><button class="soft-button" data-action="request">递交寻站心愿 <span>→</span></button></div>
+  </article>
+  <article class="feature-card admin-request-card admin-only">
+    <div class="feature-art moon-art"></div>
+    <div class="feature-content"><h3><span>◎</span> 蹲站需求</h3><p>查看大家正在寻找的站点，<br>跟进进度并及时更新结果。</p><button class="soft-button" data-action="admin-requests">查看需求 <span>→</span></button></div>
   </article>
   <article class="feature-card flow-card guest-only">
     <div class="feature-art lantern-art"></div>
-    <div class="feature-content"><h3><span>⌛</span> 蹲站流程</h3><p>从提交需求到寻找、核实<br>再到收录，了解每一步。</p><button class="soft-button" data-target="recent">查看处理流程 <span>→</span></button></div>
+    <div class="feature-content"><h3><span>⌛</span> 蹲站流程</h3><p>一份心愿如何从登记、寻访<br>走到核实与收录？流程一目了然。</p><button class="soft-button" data-target="recent">了解寻站旅程 <span>→</span></button></div>
   </article>
   <article class="feature-card admin-inbox-card admin-only">
     <div class="feature-art lantern-art"></div>
-    <div class="feature-content"><h3><span>✉</span> 收到的投稿</h3><p>查看用户提交的站点<br>审核、修改或正式收录。</p><button class="soft-button" data-action="inbox">处理投稿 <span>→</span></button><small id="adminInboxCount">待处理…</small></div>
+    <div class="feature-content"><h3><span>✉</span> 收到的投稿</h3><p>集中处理新提交的站点推荐，<br>核验信息后决定是否收录。</p><button class="soft-button" data-action="inbox">进入投稿审核 <span>→</span></button><small id="adminInboxCount">待处理…</small></div>
   </article>
 </section>
 

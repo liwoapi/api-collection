@@ -33,7 +33,7 @@ function renderCollection(){
   const thumb=row.icon_url?'<img class="collection-thumb" src="'+esc(row.icon_url)+'" alt="" loading="lazy">':'<div class="collection-thumb placeholder">✧</div>';
   const flags=siteFlags(row).map(flag=>'<em class="collection-flag">'+esc(flag)+'</em>').join("");
   const signup=row.website_url?'<a class="collection-link signup-link" href="'+esc(row.website_url)+'" target="_blank" rel="noopener noreferrer">注册入口 ↗</a>':'';
-  const endpoint=row.endpoint_url?'<a class="collection-link endpoint-link" href="'+esc(row.endpoint_url)+'" target="_blank" rel="noopener noreferrer">API Endpoint ↗</a>':'<span class="collection-link endpoint-missing">暂未提供 API 地址</span>';
+  const endpoint=row.endpoint_url?'<a class="collection-link endpoint-link" href="'+esc(row.endpoint_url)+'" target="_blank" rel="noopener noreferrer">URL ↗</a>':'<span class="collection-link endpoint-missing">暂未提供 API 地址</span>';
   return '<article class="collection-card">'+thumb+'<div class="collection-info"><strong>'+esc(row.name)+'</strong><div class="collection-flags">'+flags+'</div><p>'+esc(row.description||"暂无补充说明")+'</p><div class="collection-links">'+signup+endpoint+'</div></div><span class="collection-arrow">✧</span></article>';
  }).join(""):'<div class="collection-empty"><span>✧</span><strong>'+(allSites.length?'没有找到符合条件的站点':'站点合集正在重新整理')+'</strong><p>'+(allSites.length?'试试其他分类或关键词。':'资料库暂时为空。')+'</p></div>';
 }

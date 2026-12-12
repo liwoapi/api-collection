@@ -134,11 +134,11 @@ async function checkAdmin(){
  try{
   const {data:{user},error:userError}=await db.auth.getUser();
   if(userError)throw userError;
-  if(!user){isAdmin=false;const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut)inboxShortcut.hidden=true;return false}
+  if(!user){isAdmin=false;const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut){inboxShortcut.hidden=false;inboxShortcut.textContent="✧ 投稿须知";inboxShortcut.dataset.action="submission-info";}return false}
   const {data:adminRow,error:adminError}=await db.from("site_admins").select("user_id").eq("user_id",user.id).maybeSingle();
   if(adminError)throw new Error("管理员权限读取失败："+adminError.message);
   isAdmin=!!adminRow;
-  const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut)inboxShortcut.hidden=!isAdmin;
+  const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut){inboxShortcut.hidden=false;inboxShortcut.dataset.action=isAdmin?"inbox":"submission-info";inboxShortcut.innerHTML=isAdmin?'✉ 收到的投稿 <span id="pendingSubmissionCount">（待处理…）</span>':"✧ 投稿须知";if(isAdmin)loadAdminSubmissionCount();}
   return isAdmin;
  }catch(error){isAdmin=false;const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut)inboxShortcut.hidden=true;console.error("checkAdmin failed",error);return false}
 }
@@ -213,6 +213,7 @@ document.addEventListener("click",async e=>{
  const target=e.target.closest("[data-target]");if(target){e.preventDefault();goTo(target.dataset.target);return}
  const action=e.target.closest("[data-action]")?.dataset.action;
  if(action==="submit")submitForm();
+ else if(action==="submission-info")simpleModal("投稿须知","发现值得收藏的工具，可以点击首页「立即投稿」填写站点名称、网站地址和简介。提交后会进入管理员审核队列；审核通过后正式收录到站点合集。请尽量填写准确的网址与有效介绍，避免重复投稿。感谢你一起完善梨涡。");
  else if(action==="inbox"){if(isAdmin){openModal("收到的投稿",'<div id="adminSubmissions" class="admin-submissions"></div>');loadAdminSubmissions();}}
  else if(action==="request")requestForm();
  else if(action==="guide")simpleModal("使用指南","浏览站点合集，点击站点卡片即可访问。发现好用的工具，可以通过「推荐站点」提交；暂未收录的工具，可以通过「蹲站子」告诉我们。所有投稿经管理员核实后发布。");

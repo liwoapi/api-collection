@@ -424,6 +424,26 @@ body:after{background:radial-gradient(ellipse at 50% 10%,rgba(255,250,255,.18),t
 body:before{background-image:radial-gradient(ellipse at 16% 12%,rgba(255,231,250,.12),transparent 24%),radial-gradient(ellipse at 86% 28%,rgba(215,199,255,.12),transparent 27%),radial-gradient(ellipse at 48% 68%,rgba(255,230,243,.09),transparent 32%),linear-gradient(180deg,rgba(28,20,45,.04),rgba(22,15,39,.16)),url("./assets/night-garden.webp?v=485d44e")!important;background-size:auto,auto,auto,auto,cover!important;background-position:center,center,center,center,center top!important}
 @media(prefers-reduced-motion:reduce){.petal-field:before{animation:none}}
 
+
+/* Pear Blossom: compact header, dedicated admin access, refined ornament */
+header.hero.hero-anchor{height:8px!important;min-height:8px!important;margin:0 -15px 8px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;overflow:hidden!important}
+header.hero.hero-anchor:before,header.hero.hero-anchor:after{display:none!important}
+.bottom-note{margin-top:4px!important}
+.admin-dock-item>span{font-size:24px!important}
+.admin-row-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.admin-move{width:29px;height:29px;border:1px solid rgba(255,235,250,.48);border-radius:50%;background:rgba(255,241,251,.08);color:#fff3fb;font-size:17px;line-height:1;cursor:pointer;box-shadow:inset 0 0 8px rgba(255,255,255,.08)}
+.admin-move:active{transform:scale(.92);background:rgba(255,225,246,.2)}
+.admin-site-row{gap:8px!important}
+.admin-site-name{flex:1}
+.admin-row-actions .outline-action{min-width:48px!important}
+.admin-sites-list{max-height:48vh!important}
+.ornate-dashboard,.section.glass-panel,.progress-panel{position:relative;isolation:isolate}
+.ornate-dashboard:before,.section.glass-panel:before,.progress-panel:before{content:"✧　　　　　　　　　❀";position:absolute;top:10px;right:14px;z-index:-1;color:rgba(255,239,250,.18);font:18px Georgia;letter-spacing:.18em;pointer-events:none;text-shadow:0 0 14px rgba(255,224,249,.45)}
+.ornate-dashboard:after,.section.glass-panel:after{content:"";position:absolute;inset:7px;border:1px solid rgba(255,247,255,.10);border-radius:inherit;pointer-events:none;z-index:-1}
+.site-shell{background-image:radial-gradient(ellipse at 0% 30%,rgba(255,226,248,.045),transparent 28%),radial-gradient(ellipse at 100% 62%,rgba(210,190,255,.055),transparent 32%)}
+.petal-field i:nth-child(3n){filter:drop-shadow(0 0 8px rgba(255,235,249,.75))!important}
+@media(max-width:390px){header.hero.hero-anchor{height:5px!important;min-height:5px!important;margin-bottom:5px!important}.admin-move{width:26px;height:26px}.admin-row-actions{gap:4px}.admin-site-row .outline-action{padding:4px 9px!important}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -431,22 +451,7 @@ body:before{background-image:radial-gradient(ellipse at 16% 12%,rgba(255,231,250
 <div class="ambient"></div>
 <div class="petal-field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="site-shell">
-<header class="hero" id="home">
-  <div class="hero-top">
-    <button class="round-btn menu-btn" id="menuBtn" aria-label="打开菜单"><span class="hamburger">☰</span></button>
-    <div class="hero-actions">
-      <button class="round-btn" id="searchBtn" aria-label="搜索">⌕</button>
-      <button class="round-btn moon-btn" aria-label="夜间主题">☾</button>
-      <button class="round-btn" id="noticeBtn" aria-label="通知">♧</button>
-      <button class="round-btn user-btn" id="userBtn" aria-label="我的账户">♙</button>
-    </div>
-  </div>
-  <div class="brand">
-    <div class="brand-cn">梨涡 <span>· API 合集</span></div>
-    <div class="brand-en">LIWO · API COLLECTION</div>
-  </div>
-  <div class="hero-bottom-glow"></div>
-</header>
+<header class="hero hero-anchor" id="home" aria-hidden="true"></header>
 
 <main>
 <section class="bottom-note"><span>✧</span> 愿每一次灵感，都能在这里找到回响 <span>✧</span></section>
@@ -532,7 +537,7 @@ body:before{background-image:radial-gradient(ellipse at 16% 12%,rgba(255,231,250
   <button class="dock-item" data-target="collection"><span>▦</span><small>站点合集</small></button>
   <button class="dock-item add-dock" data-action="submit"><span>＋</span><small>投稿</small></button>
   <button class="dock-item" data-target="progress"><span>▤</span><small>动态</small><i class="notice-dot"></i></button>
-  <button class="dock-item" id="dockUser"><span>♙</span><small>我的</small></button>
+  <button class="dock-item admin-dock-item" id="dockUser"><span>♙</span><small>管理员</small></button>
 </nav>
 </div>
 
@@ -545,5 +550,5 @@ body:before{background-image:radial-gradient(ellipse at 16% 12%,rgba(255,231,250
   </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script src="./app.js?v=liwo-admin-workspace-celestial-20261212-9"></script>
+<script src="./app.js?v=liwo-admin-sort-refined-20261212-10"></script>
 </body></html>

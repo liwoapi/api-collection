@@ -767,76 +767,19 @@ body:after{
 .bottom-dock{background:linear-gradient(110deg,rgba(104,88,119,.24),rgba(145,126,153,.18),rgba(104,88,119,.24))!important}
 
 
-/* day-night-background-motion-v2: animate the original garden scene, not a second UI mockup */
-/* Paint over the moon baked into the source artwork; keep the original garden image unchanged. */
-body:before{
- background:
- radial-gradient(ellipse 7% 5% at 69% 13%,rgba(31,19,56,.98) 0%,rgba(36,22,61,.82) 42%,rgba(40,25,65,.34) 68%,transparent 100%),
- linear-gradient(180deg,rgba(16,10,34,.06),rgba(15,9,31,.18)),
- url("./assets/night-garden.webp?v=485d44e") center top/cover no-repeat!important;
- filter:none!important;
-}
-/* Remove the previous synthetic sun/moon overlays; the moving moon and clouds now represent the cycle. */
-.moving-sun{display:none!important}
-.moving-moon{
- display:block!important;z-index:2;top:12%;left:-14%;width:clamp(58px,12vw,92px);
- background:radial-gradient(circle at 36% 30%,#fffdf6 0 15%,#f8edf4 38%,#e9dced 68%,rgba(220,202,231,.58) 100%);
- box-shadow:0 0 18px 7px rgba(255,239,249,.28),0 0 48px 18px rgba(238,216,245,.2);
- animation:moonAcrossSky 72s linear infinite!important;
-}
-@keyframes moonAcrossSky{
- 0%{left:-14%;top:14%;opacity:0;transform:scale(.84)}
- 5%{opacity:1}
- 43%{left:108%;top:5%;opacity:1;transform:scale(1.06)}
- 49%,100%{left:112%;top:4%;opacity:0;transform:scale(.9)}
-}
-.moving-cloud{
- position:absolute;z-index:2;left:-35%;width:clamp(130px,34vw,250px);height:38px;
- border-radius:50%;opacity:0;filter:blur(1px);
- background:radial-gradient(ellipse at 25% 65%,rgba(255,250,255,.82) 0 23%,transparent 48%),
- radial-gradient(ellipse at 48% 45%,rgba(255,252,255,.9) 0 30%,transparent 56%),
- radial-gradient(ellipse at 72% 68%,rgba(255,248,255,.78) 0 24%,transparent 50%);
-}
-.cloud-one{top:17%;animation:cloudAcrossSky 72s linear infinite}
-.cloud-two{top:28%;width:clamp(100px,27vw,205px);animation:cloudAcrossSky 72s linear -36s infinite;transform:scale(.78)}
-@keyframes cloudAcrossSky{
- 0%,42%{left:-35%;opacity:0}
- 48%{opacity:.0}
- 56%{opacity:.76}
- 90%{left:110%;opacity:.65}
- 100%{left:120%;opacity:0}
-}
-/* Same garden, gradual dawn/daylight/dusk color wash. No replacement background artwork. */
-.living-garden:before{
- content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
- background:linear-gradient(180deg,rgba(190,220,255,.42) 0%,rgba(255,228,224,.20) 44%,rgba(255,239,220,.25) 100%);
- opacity:0;animation:daylightWash 72s linear infinite!important;
-}
-.living-garden:after{
- content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
- background:linear-gradient(180deg,rgba(255,241,213,.12),rgba(255,220,193,.20));
- opacity:0;animation:sunlitAir 72s linear infinite!important;
-}
-@keyframes daylightWash{
- 0%,7%,93%,100%{opacity:0}
- 20%{opacity:.10}
- 34%,67%{opacity:.64}
- 78%{opacity:.28}
-}
-@keyframes sunlitAir{
- 0%,12%,90%,100%{opacity:0}
- 28%{opacity:.12}
- 43%,64%{opacity:.46}
- 78%{opacity:.14}
-}
-/* Further lighten the glass without changing its mauve/lilac hue. */
-.glass-panel,.ornate-dashboard,.section.glass-panel,.progress-panel,.recent-panel,.collection-panel,.modal{
- background:linear-gradient(135deg,rgba(224,211,226,.018),rgba(194,181,207,.012) 48%,rgba(226,207,223,.016))!important;
-}
-.feature-card{background:linear-gradient(135deg,rgba(220,205,224,.018),rgba(193,179,208,.012))!important}
-.collection-card{background:linear-gradient(135deg,rgba(194,179,210,.02),rgba(174,162,197,.014))!important}
-.bottom-dock{background:linear-gradient(110deg,rgba(104,88,119,.16),rgba(145,126,153,.12),rgba(104,88,119,.16))!important}
-@media(prefers-reduced-motion:reduce){.moving-moon,.moving-cloud,.living-garden:before,.living-garden:after{animation:none!important}}
+
+/* rollback moon/cloud overlays and daylight color wash; accelerate existing garden ambience only */
+.moving-moon,.moving-sun,.moving-cloud{display:none!important;animation:none!important}
+.living-garden:before,.living-garden:after{content:none!important;animation:none!important;opacity:0!important}
+.branch-left{animation-duration:3.8s!important}
+.branch-right{animation-duration:4.4s!important}
+.drifting-petal{animation-duration:8s!important}
+.petal-a{animation-duration:8s!important}.petal-b{animation-duration:9.5s!important}.petal-c{animation-duration:8.5s!important}.petal-d{animation-duration:10s!important}.petal-e{animation-duration:9s!important}
+.garden-star{animation-duration:1.25s!important}
+.pond-ripples{animation-duration:2.5s!important}
+.fish-a{animation-duration:11s!important}.fish-b{animation-duration:13s!important}.fish-c{animation-duration:12s!important}
+.ambient:before{animation-duration:6s!important}
+.ambient:after{animation-duration:6.5s!important}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -846,7 +789,6 @@ body:before{
 <div class="living-garden" aria-hidden="true">
   <span class="moving-moon"></span>
   <span class="moving-sun" aria-hidden="true"></span>
-  <span class="moving-cloud cloud-one" aria-hidden="true"></span><span class="moving-cloud cloud-two" aria-hidden="true"></span>
   <span class="garden-branch branch-left"></span><span class="garden-branch branch-right"></span>
   <span class="garden-star star-a">✦</span><span class="garden-star star-b">✧</span><span class="garden-star star-c">✦</span><span class="garden-star star-d">✧</span><span class="garden-star star-e">✦</span><span class="garden-star star-f">✧</span><span class="garden-star star-g">✦</span><span class="garden-star star-h">✧</span>
   <span class="drifting-petal petal-a"></span><span class="drifting-petal petal-b"></span><span class="drifting-petal petal-c"></span><span class="drifting-petal petal-d"></span><span class="drifting-petal petal-e"></span>

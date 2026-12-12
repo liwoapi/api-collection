@@ -97,9 +97,10 @@ function searchModal(){
  });
 }
 function loginModal(){
- openModal(isAdmin?"管理员中心":"管理员登录",isAdmin?'<p class="modal-copy">管理员已登录。可以新增站点，投稿与蹲站申请会保留在审核列表。</p><form class="form-stack" id="adminSiteForm"><label>站点名称<input name="name" required maxlength="100"></label><label>网站地址<input name="website_url" type="url" required placeholder="https://"></label><label>分类<select name="category"><option>AI 工具</option><option>绘图</option><option>视频</option><option>语音</option><option>写作</option><option>其他</option></select></label><label>简介<textarea name="description" maxlength="500"></textarea></label><label>缩略图地址（选填）<input name="icon_url" type="url" placeholder="https://"></label><button class="form-submit">发布站点</button></form><button class="outline-action" id="signOutBtn">退出管理员</button>':'<p class="modal-copy">此入口仅供站点管理员使用。</p><form class="form-stack" id="loginForm"><label>管理员邮箱<input name="email" type="email" required autocomplete="username"></label><label>密码<input name="password" type="password" required autocomplete="current-password"></label><button class="form-submit" id="loginSubmit">登录</button><p class="modal-copy" id="loginError" role="alert"></p></form>');
+ const adminPanel='<p class="modal-copy">管理已收录站点：可以新增、编辑名称、介绍、注册入口、URL 和图标。</p><form class="form-stack" id="adminSiteForm"><label>站点名称<input name="name" required maxlength="100"></label><label>网站地址<input name="website_url" type="url" required placeholder="https://"></label><label>URL / API 地址<input name="endpoint_url" type="url" placeholder="https://"></label><label>分类<input name="category" value="API站点" maxlength="60"></label><label>简介<textarea name="description" maxlength="500"></textarea></label><label>缩略图地址（选填）<input name="icon_url" type="url" placeholder="https://"></label><button class="form-submit">新增站点</button></form><div class="admin-sites-list"><h3>已收录站点 · '+allSites.length+' 条</h3>'+allSites.map(x=>'<div class="admin-site-row"><span>'+esc(x.name)+'</span><button type="button" class="outline-action" data-edit-site="'+esc(x.id)+'">编辑</button></div>').join('')+'</div><button class="outline-action" id="signOutBtn">退出管理员</button>';
+ openModal(isAdmin?"管理员中心":"管理员登录",isAdmin?adminPanel:'<p class="modal-copy">此入口仅供站点管理员使用。</p><form class="form-stack" id="loginForm"><label>管理员邮箱<input name="email" type="email" required autocomplete="username"></label><label>密码<input name="password" type="password" required autocomplete="current-password"></label><button class="form-submit" id="loginSubmit">登录</button><p class="modal-copy" id="loginError" role="alert"></p></form>');
  if(isAdmin){
-  $("adminSiteForm").addEventListener("submit",async e=>{e.preventDefault();const payload=Object.fromEntries(new FormData(e.currentTarget).entries());const {error}=await db.from("api_sites").insert({...payload,status:"published"});if(error){toast("发布失败："+error.message);console.error(error);return}closeModal();toast("站点已发布");loadSites();loadStats()});
+  $("adminSiteForm").addEventListener("submit",async e=>{e.preventDefault();const payload=Object.fromEntries(new FormData(e.currentTarget).entries());const {error}=await db.from("api_sites").insert({...payload,status:"published"});if(error){toast("发布失败："+error.message);console.error(error);return}toast("站点已新增");await loadSites();loginModal();loadStats()});
   $("signOutBtn").addEventListener("click",async()=>{const {error}=await db.auth.signOut();if(error){toast("退出失败："+error.message);return}isAdmin=false;closeModal();toast("已退出")});
  }else{
   $("loginForm").addEventListener("submit",async e=>{
@@ -129,6 +130,14 @@ async function checkAdmin(){
 }
 function simpleModal(title,body){openModal(title,'<div class="modal-copy">'+body+'</div>')}
 document.addEventListener("click",e=>{
+ const edit=e.target.closest("[data-edit-site]");
+ if(edit&&isAdmin){
+  const row=allSites.find(x=>String(x.id)===edit.dataset.editSite);if(!row)return;
+  const val=k=>esc(row[k]||"");
+  openModal("编辑站点",'<p class="modal-copy">修改后会直接更新已收录站点。</p><form class="form-stack" id="editSiteForm"><input type="hidden" name="id" value="'+val("id")+'"><label>站点名称<input name="name" required maxlength="100" value="'+val("name")+'"></label><label>网站地址<input name="website_url" type="url" required value="'+val("website_url")+'"></label><label>URL / API 地址<input name="endpoint_url" type="url" value="'+val("endpoint_url")+'"></label><label>分类<input name="category" maxlength="60" value="'+val("category")+'"></label><label>简介<textarea name="description" maxlength="500">'+val("description")+'</textarea></label><label>缩略图地址<input name="icon_url" type="url" value="'+val("icon_url")+'"></label><button class="form-submit">保存修改</button></form>');
+  $("editSiteForm").addEventListener("submit",async ev=>{ev.preventDefault();const f=Object.fromEntries(new FormData(ev.currentTarget).entries());const id=f.id;delete f.id;const {error}=await db.from("api_sites").update(f).eq("id",id);if(error){toast("保存失败："+error.message);console.error(error);return}toast("站点资料已更新");await loadSites();loginModal()});
+  return;
+ }
  const target=e.target.closest("[data-target]");if(target){e.preventDefault();goTo(target.dataset.target);return}
  const action=e.target.closest("[data-action]")?.dataset.action;
  if(action==="submit")submitForm();

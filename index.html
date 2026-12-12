@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#211532">
+<meta name="description" content="梨涡 · API合集，发现值得收藏的 AI 与创作工具。">
+<title>梨涡 · API合集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="ambient"></div>
+<div class="site-shell">
+<header class="hero" id="home">
+  <div class="hero-top">
+    <button class="round-btn menu-btn" id="menuBtn" aria-label="打开菜单"><span class="hamburger">☰</span></button>
+    <div class="hero-actions">
+      <button class="round-btn" id="searchBtn" aria-label="搜索">⌕</button>
+      <button class="round-btn moon-btn" aria-label="夜间主题">☾</button>
+      <button class="round-btn" id="noticeBtn" aria-label="通知">♧</button>
+      <button class="round-btn user-btn" id="userBtn" aria-label="我的账户">♙</button>
+    </div>
+  </div>
+  <div class="brand">
+    <div class="brand-cn">梨涡 <span>· API 合集</span></div>
+    <div class="brand-en">LIWO · API COLLECTION</div>
+  </div>
+  <div class="hero-bottom-glow"></div>
+</header>
+
+<main>
+<section class="nav-panel glass-panel" aria-label="主导航">
+  <button class="nav-tile" data-target="collection"><span class="nav-icon">♧</span><span>站点合集</span></button>
+  <button class="nav-tile active" data-target="recent"><span class="nav-icon">★</span><span>最近收录</span></button>
+  <button class="nav-tile" data-action="submit"><span class="nav-icon">♙</span><span>社区征集</span></button>
+  <button class="nav-tile" data-action="guide"><span class="nav-icon">▤</span><span>使用指南</span></button>
+  <button class="nav-tile" data-target="recommend"><span class="nav-icon">♬</span><span>推荐站点</span></button>
+  <button class="nav-tile" data-action="request"><span class="nav-icon">◎</span><span>蹲站子</span></button>
+  <button class="nav-tile" data-action="my-submissions"><span class="nav-icon">♡</span><span>我的投稿</span></button>
+  <button class="nav-tile" data-action="about"><span class="nav-icon">ⓘ</span><span>关于梨涡</span></button>
+</section>
+
+<section class="section glass-panel recent-panel" id="recent">
+  <div class="section-heading">
+    <div class="heading-rule"></div>
+    <div><h2>最近收录</h2><p>RECENTLY ADDED</p></div>
+    <div class="heading-rule"></div>
+    <span class="latest-pill">最新 <b id="latestCount">0</b> 条</span>
+  </div>
+  <div class="site-list" id="recentList">
+    <div class="empty-state"><span class="empty-star">✧</span><strong>新的故事，从这里开始</strong><span>暂时还没有收录站点，欢迎提交第一个好用的工具。</span></div>
+  </div>
+  <button class="outline-action" data-target="collection">查看全部更新 <span>→</span></button>
+</section>
+
+<section class="feature-grid" id="recommend">
+  <article class="feature-card recommend-card">
+    <div class="feature-art lantern-art"></div>
+    <div class="feature-content"><h3><span>♛</span> 推荐站点</h3><p>发现好用的站点？<br>分享给大家吧。</p><button class="soft-button" data-action="submit">立即投稿 <span>→</span></button></div>
+  </article>
+  <article class="feature-card request-card">
+    <div class="feature-art moon-art"></div>
+    <div class="feature-content"><h3><span>◎</span> 蹲站子</h3><p>想找的站点还没收录？<br>告诉我们，帮你蹲上架！</p><button class="soft-button" data-action="request">提交蹲站需求 <span>→</span></button></div>
+  </article>
+</section>
+
+<section class="section glass-panel progress-panel" id="progress">
+  <div class="section-heading compact-heading">
+    <div class="heading-rule"></div><div><h2>投稿进度 <small>· PROGRESS</small></h2></div><div class="heading-rule"></div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><span class="stat-icon">⌛</span><span>待寻找</span><strong id="statPending">0</strong></div>
+    <div class="stat-card"><span class="stat-icon">✥</span><span>正在核实</span><strong id="statChecking">0</strong></div>
+    <div class="stat-card"><span class="stat-icon">☑</span><span>已收录</span><strong id="statDone">0</strong></div>
+    <div class="stat-card"><span class="stat-icon">⊗</span><span>暂时无法找到</span><strong id="statUnavailable">0</strong></div>
+  </div>
+</section>
+<section class="bottom-note"><span>✧</span> 愿每一次灵感，都能在这里找到回响 <span>✧</span></section>
+</main>
+
+<nav class="bottom-dock" aria-label="底部导航">
+  <button class="dock-item active" data-target="home"><span>⌂</span><small>首页</small></button>
+  <button class="dock-item" data-target="collection"><span>▦</span><small>站点合集</small></button>
+  <button class="dock-item add-dock" data-action="submit"><span>＋</span><small>投稿</small></button>
+  <button class="dock-item" data-target="progress"><span>▤</span><small>动态</small><i class="notice-dot"></i></button>
+  <button class="dock-item" id="dockUser"><span>♙</span><small>我的</small></button>
+</nav>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <section class="modal glass-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+    <div class="modal-kicker">LIWO · API COLLECTION</div>
+    <h2 id="modalTitle">梨涡</h2>
+    <div id="modalBody"></div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="./app.js"></script>
+</body></html>

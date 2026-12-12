@@ -172,7 +172,6 @@ document.addEventListener("click",e=>{
 });
 $("collectionSearch")?.addEventListener("input",e=>{collectionQuery=e.target.value;renderCollection()});
 $("collectionCategories")?.addEventListener("click",e=>{const chip=e.target.closest("[data-category]");if(!chip)return;activeCategory=chip.dataset.category;renderCollection()});
-$("userBtn").addEventListener("click",async()=>{await checkAdmin();loginModal()});
 $("dockUser").addEventListener("click",async()=>{await checkAdmin();loginModal()});
 $("moonBtn")?.addEventListener("click",()=>{});
 db.auth.onAuthStateChange(()=>checkAdmin());

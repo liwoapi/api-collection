@@ -371,6 +371,28 @@ body:after{background:radial-gradient(ellipse at 50% 10%,rgba(255,250,255,.18),t
 
 
 .dashboard-hint{margin:16px 0 10px;text-align:center;font-size:12px;letter-spacing:.16em;color:rgba(255,246,253,.76)}
+
+/* Compact recent arrivals: quiet editorial list */
+.recent-panel{padding:13px 13px 11px!important;margin-bottom:12px!important}
+.recent-panel .section-heading{margin-bottom:9px!important;gap:7px}
+.recent-panel .section-heading h2{font-size:25px!important}
+.recent-panel .section-heading p{font-size:9px!important;letter-spacing:.22em}
+.recent-panel .heading-rule{max-width:48px}
+.recent-panel .site-list{display:flex;flex-direction:column;gap:0}
+.recent-panel .site-row{grid-template-columns:42px minmax(0,1fr) auto!important;gap:9px!important;min-height:0!important;padding:8px 2px!important;background:transparent!important;box-shadow:none!important;border-bottom:1px solid rgba(255,239,250,.22)!important}
+.recent-panel .site-row:last-child{border-bottom:0!important}
+.recent-panel .site-thumb{width:40px!important;height:40px!important;border-radius:11px!important}
+.recent-panel .site-name{font-size:14px!important}
+.recent-panel .site-desc{font-size:11px!important;margin-top:1px!important}
+.recent-panel .site-date{font-size:10px!important}
+.recent-panel .collection-links{gap:5px!important;margin-top:3px!important}
+.recent-panel .collection-link{font-size:10px!important;padding:3px 8px!important;min-height:0!important}
+.recent-panel .outline-action{margin-top:8px!important;padding:7px 14px!important;font-size:12px!important}
+.recent-panel .empty-state{min-height:86px!important;padding:12px!important;margin-top:5px!important}
+.recent-panel .empty-state strong{font-size:15px!important}
+.recent-panel .empty-state span{font-size:11px!important}
+@media(max-width:390px){.recent-panel{padding:11px 10px 9px!important}.recent-panel .section-heading h2{font-size:23px!important}.recent-panel .site-row{grid-template-columns:38px minmax(0,1fr) auto!important;gap:7px!important}.recent-panel .site-thumb{width:36px!important;height:36px!important}.recent-panel .site-name{font-size:13px!important}.recent-panel .site-desc{font-size:10px!important}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>

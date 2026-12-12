@@ -41,7 +41,8 @@ function renderCollection(){
 function renderSites(rows){
  const host=$("recentList");
  if(!host)return;
- const recent=(Array.isArray(rows)?rows:[]).slice().sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,6);
+ const legacyImportCutoff=Date.parse("2026-12-12T05:50:51.543231Z");
+ const recent=(Array.isArray(rows)?rows:[]).filter(x=>x.created_at&&new Date(x.created_at).getTime()>legacyImportCutoff).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,3);
  $("latestCount").textContent=String(recent.length);
  if(!recent.length){host.innerHTML=emptyRow();return}
  host.innerHTML=recent.map(row=>{

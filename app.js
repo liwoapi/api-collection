@@ -45,9 +45,25 @@ function renderSites(rows){
 }
 
 async function loadSites(){
- const {data,error}=await db.from("api_sites").select("id,name,description,website_url,endpoint_url,category,icon_url,created_at").eq("status","published").order("created_at",{ascending:false}).limit(500);
- if(error){console.error(error);allSites=[];renderSites([]);renderCollection();return}
- allSites=data||[];renderSites(allSites);renderCollection();
+ const host=$("collectionList");
+ if(host)host.innerHTML='<div class="collection-empty"><span>✧</span><strong>正在载入 109 条站点资料…</strong></div>';
+ try{
+  const {data,error}=await db.from("api_sites").select("*").eq("status","published").order("created_at",{ascending:false}).limit(500);
+  if(error)throw error;
+  allSites=Array.isArray(data)?data:[];
+  renderSites(allSites);
+  renderCollection();
+  if(!allSites.length){
+   console.error("api_sites returned no published rows");
+   if(host)host.innerHTML='<div class="collection-empty"><span>✧</span><strong>暂时没有读取到站点</strong><p>数据库连接成功，但公开查询没有返回已发布资料。</p></div>';
+  }
+ }catch(error){
+  console.error("站点读取失败：",error);
+  allSites=[];
+  renderSites([]);
+  renderCollection();
+  if(host)host.innerHTML='<div class="collection-empty"><span>!</span><strong>站点载入失败</strong><p>'+esc(error.message||"请检查网络连接后重试")+'</p><button class="outline-action" onclick="location.reload()">重新载入</button></div>';
+ }
 }
 async function loadStats(){
  const {data,error}=await db.rpc("get_public_stats");

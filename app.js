@@ -140,7 +140,7 @@ async function checkAdmin(){
   isAdmin=!!adminRow;
   const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut){inboxShortcut.hidden=false;inboxShortcut.dataset.action=isAdmin?"inbox":"submission-info";inboxShortcut.innerHTML=isAdmin?'✉ 收到的投稿 <span id="pendingSubmissionCount">（待处理…）</span>':"✧ 投稿须知";if(isAdmin)loadAdminSubmissionCount();}
   return isAdmin;
- }catch(error){isAdmin=false;const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut)inboxShortcut.hidden=true;console.error("checkAdmin failed",error);return false}
+ }catch(error){isAdmin=false;const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut){inboxShortcut.hidden=false;inboxShortcut.textContent="✧ 投稿须知";inboxShortcut.dataset.action="submission-info";}console.error("checkAdmin failed",error);return false}
 }
 async function loadAdminSubmissionCount(){
  const {count,error}=await db.from("api_submissions").select("id",{count:"exact",head:true}).eq("status","pending");

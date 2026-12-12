@@ -58,7 +58,7 @@ async function loadSites(){
  const host=$("collectionList");
  if(host)host.innerHTML='<div class="collection-empty"><span>✧</span><strong>正在载入 109 条站点资料…</strong></div>';
  try{
-  const {data,error}=await db.from("api_sites").select("id,name,description,website_url,endpoint_url,category,icon_url,is_featured,status,created_at").eq("status","published").order("created_at",{ascending:false}).limit(500);
+  const {data,error}=await db.from("api_sites").select("id,name,description,website_url,endpoint_url,category,icon_url,is_featured,status,created_at,sort_order").eq("status","published").order("sort_order",{ascending:true,nullsFirst:false}).order("created_at",{ascending:false}).limit(500);
   if(error)throw error;
   allSites=Array.isArray(data)?data:[];
   const total=$("dashTotal");if(total)total.textContent=String(allSites.length);
@@ -107,11 +107,11 @@ function searchModal(){
  });
 }
 function loginModal(){
- const adminPanel='<div class="admin-summary"><strong>站点管理</strong><span>共 '+allSites.length+' 条已收录</span></div><details class="admin-add-details"><summary>＋ 新增站点</summary><form class="form-stack" id="adminSiteForm"><label>站点名称<input name="name" required maxlength="100"></label><label>网站地址<input name="website_url" type="url" required placeholder="https://"></label><label>URL 地址<input name="endpoint_url" type="url" placeholder="https://"></label><label>分类<input name="category" value="API站点" maxlength="60"></label><label>简介<textarea name="description" maxlength="500"></textarea></label><label>缩略图地址（选填）<input name="icon_url" type="url" placeholder="https://"></label><button class="form-submit">新增站点</button></form></details><div class="admin-list-head"><strong>已收录站点</strong><span>选择条目即可编辑</span></div><input id="adminSiteSearch" class="admin-site-search" type="search" placeholder="搜索站点名称或简介…"><div class="admin-sites-list" id="adminSitesList">'+allSites.map(x=>'<div class="admin-site-row" data-admin-search="'+esc((x.name||"")+" "+(x.description||""))+'"><span class="admin-site-name">'+esc(x.name)+'</span><button type="button" class="outline-action" data-edit-site="'+esc(x.id)+'">编辑</button></div>').join('')+'</div><button class="outline-action admin-signout" id="signOutBtn">退出管理员</button>';
+ const adminPanel='<div class="admin-summary"><strong>站点管理</strong><span>共 '+allSites.length+' 条已收录</span></div><details class="admin-add-details"><summary>＋ 新增站点</summary><form class="form-stack" id="adminSiteForm"><label>站点名称<input name="name" required maxlength="100"></label><label>网站地址<input name="website_url" type="url" required placeholder="https://"></label><label>URL 地址<input name="endpoint_url" type="url" placeholder="https://"></label><label>分类<input name="category" value="API站点" maxlength="60"></label><label>简介<textarea name="description" maxlength="500"></textarea></label><label>缩略图地址（选填）<input name="icon_url" type="url" placeholder="https://"></label><button class="form-submit">新增站点</button></form></details><div class="admin-list-head"><strong>已收录站点</strong><span>选择条目即可编辑</span></div><input id="adminSiteSearch" class="admin-site-search" type="search" placeholder="搜索站点名称或简介…"><div class="admin-sites-list" id="adminSitesList">'+allSites.map(x=>'<div class="admin-site-row" data-admin-search="'+esc((x.name||"")+" "+(x.description||""))+'"><span class="admin-site-name">'+esc(x.name)+'</span><div class="admin-row-actions"><button type="button" class="admin-move" data-move-site="'+esc(x.id)+'" data-direction="-1" aria-label="上移">↑</button><button type="button" class="admin-move" data-move-site="'+esc(x.id)+'" data-direction="1" aria-label="下移">↓</button><button type="button" class="outline-action" data-edit-site="'+esc(x.id)+'">编辑</button></div></div>').join('')+'</div><button class="outline-action admin-signout" id="signOutBtn">退出管理员</button>';
  openModal(isAdmin?"管理员中心":"管理员登录",isAdmin?adminPanel:'<p class="modal-copy">此入口仅供站点管理员使用。</p><form class="form-stack" id="loginForm"><label>管理员邮箱<input name="email" type="email" required autocomplete="username"></label><label>密码<input name="password" type="password" required autocomplete="current-password"></label><button class="form-submit" id="loginSubmit">登录</button><p class="modal-copy" id="loginError" role="alert"></p></form>');
  if(isAdmin){
   $("adminSiteSearch").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll("#adminSitesList .admin-site-row").forEach(row=>{row.hidden=!row.dataset.adminSearch.toLowerCase().includes(q)})});
-  $("adminSiteForm").addEventListener("submit",async e=>{e.preventDefault();const payload=Object.fromEntries(new FormData(e.currentTarget).entries());const {error}=await db.from("api_sites").insert({...payload,status:"published"});if(error){toast("发布失败："+error.message);console.error(error);return}toast("站点已新增");await loadSites();loginModal();loadStats()});
+  $("adminSiteForm").addEventListener("submit",async e=>{e.preventDefault();const payload=Object.fromEntries(new FormData(e.currentTarget).entries());const nextOrder=(allSites.reduce((m,x)=>Math.max(m,Number(x.sort_order)||0),0)+1);const {error}=await db.from("api_sites").insert({...payload,status:"published",sort_order:nextOrder});if(error){toast("发布失败："+error.message);console.error(error);return}toast("站点已新增");await loadSites();loginModal();loadStats()});
   $("signOutBtn").addEventListener("click",async()=>{const {error}=await db.auth.signOut();if(error){toast("退出失败："+error.message);return}isAdmin=false;closeModal();toast("已退出")});
  }else{
   $("loginForm").addEventListener("submit",async e=>{
@@ -141,6 +141,19 @@ async function checkAdmin(){
 }
 function simpleModal(title,body){openModal(title,'<div class="modal-copy">'+body+'</div>')}
 document.addEventListener("click",e=>{
+ const move=e.target.closest("[data-move-site]");
+ if(move&&isAdmin){
+  const ordered=allSites.slice().sort((a,b)=>(Number(a.sort_order)||999999)-(Number(b.sort_order)||999999));
+  const i=ordered.findIndex(x=>String(x.id)===move.dataset.moveSite),j=i+Number(move.dataset.direction);
+  if(i<0||j<0||j>=ordered.length)return;
+  const first=ordered[i],second=ordered[j],firstOrder=Number(first.sort_order)||i+1,secondOrder=Number(second.sort_order)||j+1;
+  const results=await Promise.all([
+   db.from("api_sites").update({sort_order:secondOrder}).eq("id",first.id),
+   db.from("api_sites").update({sort_order:firstOrder}).eq("id",second.id)
+  ]);
+  const failed=results.find(x=>x.error);if(failed){toast("排序失败："+failed.error.message);return}
+  toast("站点顺序已调整");await loadSites();loginModal();return;
+ }
  const edit=e.target.closest("[data-edit-site]");
  if(edit&&isAdmin){
   const row=allSites.find(x=>String(x.id)===edit.dataset.editSite);if(!row)return;
@@ -157,14 +170,10 @@ document.addEventListener("click",e=>{
  else if(action==="about")simpleModal("关于梨涡","梨涡 · API 合集，收集值得收藏的 AI、创作与效率工具。希望每一次灵感，都能在这里找到回响。");
  else if(action==="my-submissions")simpleModal("我的投稿","投稿提交后会进入审核队列。当前版本先开放投稿与需求登记；个人投稿查询入口将在下一阶段接入。");
 });
-$("searchBtn").addEventListener("click",searchModal);
 $("collectionSearch")?.addEventListener("input",e=>{collectionQuery=e.target.value;renderCollection()});
 $("collectionCategories")?.addEventListener("click",e=>{const chip=e.target.closest("[data-category]");if(!chip)return;activeCategory=chip.dataset.category;renderCollection()});
 $("userBtn").addEventListener("click",async()=>{await checkAdmin();loginModal()});
 $("dockUser").addEventListener("click",async()=>{await checkAdmin();loginModal()});
-$("noticeBtn").addEventListener("click",()=>simpleModal("消息通知","目前没有新的系统通知。"));
-$("menuBtn").addEventListener("click",()=>simpleModal("快速导航","使用页面中的八宫格导航，快速前往站点合集、最近收录、推荐站点、蹲站子与投稿进度。"));
 $("moonBtn")?.addEventListener("click",()=>{});
-document.querySelectorAll(".moon-btn").forEach(x=>x.addEventListener("click",()=>toast("当前为固定黑夜主题")));
 db.auth.onAuthStateChange(()=>checkAdmin());
 Promise.all([loadSites(),loadStats(),checkAdmin()]);

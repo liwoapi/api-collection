@@ -527,6 +527,87 @@ body:after{background:radial-gradient(ellipse at 50% 12%,transparent 0,rgba(12,8
 .petal-field:before{opacity:.48!important;filter:drop-shadow(0 0 3px rgba(255,245,255,.38))!important}
 @keyframes dreamglassGlow{0%,100%{box-shadow:0 9px 28px rgba(12,7,29,.12),0 0 12px rgba(235,222,247,.04),inset 0 1px 0 rgba(255,255,255,.22)}50%{box-shadow:0 9px 28px rgba(12,7,29,.12),0 0 19px rgba(235,222,247,.09),inset 0 1px 0 rgba(255,255,255,.28)}}
 
+
+/* Dreamlike garden atmosphere — preserve reference palette */
+/* Keep the reference image's natural color. Do not add a global tint or brightness filter. */
+body:before{
+ background:linear-gradient(180deg,rgba(15,9,31,.08),rgba(15,9,31,.24)),url("./assets/night-garden.webp?v=485d44e") center top/cover no-repeat!important;
+ filter:saturate(.94)!important;
+}
+body:after{background:none!important}
+.ambient{background:none!important;pointer-events:none}
+.glass-panel,.ornate-dashboard,.section.glass-panel,.feature-card,.collection-card,.progress-panel,.recent-panel,.modal{
+ background:linear-gradient(135deg,rgba(160,145,174,.23),rgba(135,121,155,.16) 48%,rgba(170,151,178,.20))!important;
+ border-color:rgba(255,247,255,.56)!important;
+ box-shadow:0 10px 28px rgba(28,18,43,.13),0 0 18px rgba(255,236,250,.10),inset 0 1px 0 rgba(255,255,255,.30),inset 0 0 20px rgba(255,246,255,.055)!important;
+ -webkit-backdrop-filter:blur(7px) saturate(1)!important;
+ backdrop-filter:blur(7px) saturate(1)!important;
+}
+.feature-card{background:linear-gradient(135deg,rgba(166,149,178,.20),rgba(135,121,155,.13))!important}
+.collection-card{background:linear-gradient(135deg,rgba(87,72,109,.25),rgba(91,77,112,.18))!important}
+.bottom-dock{
+ background:linear-gradient(110deg,rgba(75,65,91,.78),rgba(108,94,122,.72),rgba(75,65,91,.78))!important;
+ -webkit-backdrop-filter:blur(10px) saturate(1.02)!important;backdrop-filter:blur(10px) saturate(1.02)!important;
+ border-color:rgba(255,247,255,.62)!important;
+ box-shadow:0 9px 28px rgba(20,12,34,.17),0 0 18px rgba(255,236,250,.12),inset 0 1px 0 rgba(255,255,255,.28)!important;
+}
+.glass-panel:before,.feature-card:before,.collection-card:before{opacity:.55!important}
+.ornate-dashboard,.recent-panel,.collection-panel,.progress-panel,.feature-card{
+ animation:pearFloat 7.5s ease-in-out infinite;
+ transform-origin:50% 50%;
+}
+.feature-card:nth-child(2){animation-delay:-3.7s}
+.progress-panel{animation-delay:-2.2s}
+.recent-panel{animation-delay:-4.4s}
+@keyframes pearFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-3px,0)}}
+/* Fine starlight: tiny points, restrained twinkle, no palette wash */
+.petal-field:before{
+ opacity:.62!important;
+ background-image:
+ radial-gradient(circle at 7% 17%,rgba(255,249,230,.95) 0 1px,transparent 2px),
+ radial-gradient(circle at 18% 42%,rgba(255,247,255,.9) 0 1px,transparent 2.4px),
+ radial-gradient(circle at 34% 12%,rgba(255,246,226,.88) 0 1.2px,transparent 2.8px),
+ radial-gradient(circle at 51% 29%,rgba(255,250,255,.9) 0 1px,transparent 2.4px),
+ radial-gradient(circle at 69% 16%,rgba(255,246,226,.9) 0 1px,transparent 2.5px),
+ radial-gradient(circle at 88% 38%,rgba(255,250,255,.92) 0 1px,transparent 2.6px),
+ radial-gradient(circle at 26% 78%,rgba(255,248,230,.85) 0 1px,transparent 2.5px),
+ radial-gradient(circle at 78% 83%,rgba(255,248,255,.9) 0 1px,transparent 2.5px)!important;
+ animation:pearTwinkle 5.8s ease-in-out infinite alternate;
+}
+@keyframes pearTwinkle{from{opacity:.28;filter:drop-shadow(0 0 1px rgba(255,247,255,.25))}to{opacity:.76;filter:drop-shadow(0 0 5px rgba(255,247,255,.7))}}
+/* Delicate flowering branches along the outer edges */
+.site-shell:before,.site-shell:after{
+ content:"";position:fixed;z-index:1;top:12vh;width:78px;height:260px;pointer-events:none;opacity:.24;
+ background:
+ radial-gradient(ellipse at 27% 13%,rgba(255,232,246,.95) 0 3px,transparent 4px),
+ radial-gradient(ellipse at 42% 19%,rgba(255,239,248,.9) 0 4px,transparent 5px),
+ radial-gradient(ellipse at 19% 25%,rgba(255,230,244,.85) 0 3px,transparent 4px),
+ radial-gradient(ellipse at 55% 34%,rgba(255,239,249,.9) 0 4px,transparent 5px),
+ radial-gradient(ellipse at 34% 43%,rgba(255,231,246,.9) 0 3px,transparent 4px),
+ linear-gradient(112deg,transparent 47%,rgba(225,204,225,.75) 48%,rgba(225,204,225,.75) 49%,transparent 50%);
+ filter:drop-shadow(0 0 5px rgba(255,232,248,.45));
+}
+.site-shell:before{left:0;transform:rotate(-8deg)}
+.site-shell:after{right:0;transform:scaleX(-1) rotate(-8deg);top:34vh;opacity:.18}
+/* Water caustics and ripples stay near the lower background */
+.ambient:before{
+ content:"";position:fixed;left:-15%;right:-15%;bottom:2vh;height:27vh;pointer-events:none;opacity:.16;
+ background:repeating-radial-gradient(ellipse at 50% 100%,transparent 0 23px,rgba(255,239,250,.42) 24px 25px,transparent 27px 48px);
+ mask-image:linear-gradient(0deg,#000,transparent 88%);
+ animation:waterDrift 18s ease-in-out infinite alternate;
+}
+@keyframes waterDrift{from{transform:translateX(-2%) scaleY(.88)}to{transform:translateX(2%) scaleY(1.08)}}
+/* Refine icon scale and alignment */
+.nav-icon{font-size:26px!important;line-height:1!important;filter:drop-shadow(0 0 4px rgba(255,225,246,.48))!important}
+.dock-item>span{font-size:24px!important;line-height:1.1!important}
+.add-dock>span{width:37px!important;height:37px!important;font-size:27px!important}
+.stat-icon{font-size:20px!important;text-shadow:0 0 7px rgba(245,216,239,.48)!important}
+.site-thumb{width:52px!important;height:48px!important;border-radius:12px!important}
+@media(prefers-reduced-motion:reduce){
+ .ornate-dashboard,.recent-panel,.collection-panel,.progress-panel,.feature-card{animation:none!important}
+ .petal-field:before,.ambient:before{animation:none!important}
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -633,5 +714,5 @@ body:after{background:radial-gradient(ellipse at 50% 12%,transparent 0,rgba(12,8
   </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script src="./app.js?v=liwo-admin-sort-refined-20261212-12"></script>
+<script src="./app.js?v=liwo-dreamgarden-reference-20261212-15"></script>
 </body></html>

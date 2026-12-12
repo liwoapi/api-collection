@@ -930,6 +930,43 @@ body:after{
   filter:drop-shadow(0 0 5px rgba(255,224,164,.72))!important;
 }
 
+
+/* Restore legibility inside individual API listing cards; keep gold for section headings. */
+.collection-card,.collection-card *,.site-row,.site-row *{
+  text-shadow:none!important;
+}
+.collection-card .collection-info>strong,
+.collection-card .site-name,
+.site-row .site-name{
+  color:#49364f!important;
+  font-weight:700!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.38)!important;
+}
+.collection-card .collection-info p,
+.collection-card .site-desc,
+.site-row .site-desc,
+.site-row .site-date{
+  color:#59485f!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.28)!important;
+}
+.collection-card .collection-flag{
+  color:#58445f!important;
+  background:rgba(255,244,255,.42)!important;
+  border-color:rgba(100,72,111,.42)!important;
+  text-shadow:none!important;
+}
+.collection-card .collection-link,
+.site-row .collection-link{
+  color:#51405a!important;
+  background:rgba(255,244,255,.38)!important;
+  border-color:rgba(101,75,111,.48)!important;
+  text-shadow:none!important;
+}
+.collection-card .collection-arrow{
+  color:#755b7d!important;
+  text-shadow:0 0 4px rgba(255,255,255,.6)!important;
+}
+
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>

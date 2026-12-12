@@ -967,6 +967,47 @@ body:after{
   text-shadow:0 0 4px rgba(255,255,255,.6)!important;
 }
 
+
+/* Slightly clearer glass, with warm ivory-gold text like the reference screenshot. */
+.glass-panel,.ornate-dashboard,.section.glass-panel,.progress-panel,.recent-panel,.collection-panel,.modal,.nav-panel{
+  background:linear-gradient(135deg,rgba(190,164,198,.56),rgba(174,153,190,.51) 48%,rgba(197,171,199,.54))!important;
+}
+.feature-card{
+  background:linear-gradient(135deg,rgba(190,164,198,.31),rgba(174,153,190,.25))!important;
+}
+.collection-card{
+  background:linear-gradient(135deg,rgba(169,145,184,.34),rgba(183,158,192,.30))!important;
+}
+.bottom-dock{
+  background:linear-gradient(110deg,rgba(150,127,162,.60),rgba(174,151,183,.55),rgba(150,127,162,.60))!important;
+}
+/* Listing copy uses soft ivory rather than dark purple or bright glowing gold. */
+.collection-card,.collection-card *,.site-row,.site-row *{
+  text-shadow:0 1px 2px rgba(63,43,69,.38)!important;
+}
+.collection-card .collection-info>strong,.collection-card .site-name,.site-row .site-name{
+  color:#fff0d6!important;
+  font-weight:700!important;
+  text-shadow:0 0 5px rgba(255,239,207,.38),0 1px 2px rgba(63,43,69,.48)!important;
+}
+.collection-card .collection-info p,.collection-card .site-desc,.site-row .site-desc,.site-row .site-date{
+  color:#f0e5df!important;
+}
+.collection-card .collection-flag{
+  color:#f7eadb!important;
+  background:rgba(255,245,247,.17)!important;
+  border-color:rgba(255,238,224,.52)!important;
+}
+.collection-card .collection-link,.site-row .collection-link{
+  color:#fff0d6!important;
+  background:rgba(255,245,247,.16)!important;
+  border-color:rgba(255,238,224,.58)!important;
+}
+.collection-card .collection-arrow{
+  color:#ffedcf!important;
+  text-shadow:0 0 6px rgba(255,239,207,.60)!important;
+}
+
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>

@@ -107,7 +107,7 @@ function searchModal(){
  });
 }
 function loginModal(){
- const adminPanel='<div class="admin-summary"><strong>站点管理</strong><span>共 '+allSites.length+' 条已收录</span></div><details class="admin-add-details"><summary>＋ 新增站点</summary><form class="form-stack" id="adminSiteForm"><label>站点名称<input name="name" required maxlength="100"></label><label>网站地址<input name="website_url" type="url" required placeholder="https://"></label><label>URL 地址<input name="endpoint_url" type="url" placeholder="https://"></label><label>分类<input name="category" value="API站点" maxlength="60"></label><label>简介<textarea name="description" maxlength="500"></textarea></label><label>缩略图地址（选填）<input name="icon_url" type="url" placeholder="https://"></label><button class="form-submit">新增站点</button></form></details><div class="admin-list-head"><strong>已收录站点</strong><span>选择条目即可编辑</span></div><input id="adminSiteSearch" class="admin-site-search" type="search" placeholder="搜索站点名称或简介…"><div class="admin-sites-list" id="adminSitesList">'+allSites.map(x=>'<div class="admin-site-row" data-admin-search="'+esc((x.name||"")+" "+(x.description||""))+'"><span class="admin-site-name">'+esc(x.name)+'</span><div class="admin-row-actions"><button type="button" class="admin-move" data-move-site="'+esc(x.id)+'" data-direction="-1" aria-label="上移">↑</button><button type="button" class="admin-move" data-move-site="'+esc(x.id)+'" data-direction="1" aria-label="下移">↓</button><button type="button" class="outline-action" data-edit-site="'+esc(x.id)+'">编辑</button></div></div>').join('')+'</div><button class="outline-action admin-signout" id="signOutBtn">退出管理员</button>';
+ const adminPanel='<div class="admin-summary"><strong>站点管理</strong><span>共 '+allSites.length+' 条已收录</span></div><details class="admin-add-details"><summary>＋ 新增站点</summary><form class="form-stack" id="adminSiteForm"><label>站点名称<input name="name" required maxlength="100"></label><label>网站地址<input name="website_url" type="url" required placeholder="https://"></label><label>URL 地址<input name="endpoint_url" type="url" placeholder="https://"></label><label>分类<input name="category" value="API站点" maxlength="60"></label><label>简介<textarea name="description" maxlength="500"></textarea></label><label>缩略图地址（选填）<input name="icon_url" type="url" placeholder="https://"></label><button class="form-submit">新增站点</button></form></details><div class="admin-list-head"><strong>已收录站点</strong><span>选择条目即可编辑</span></div><input id="adminSiteSearch" class="admin-site-search" type="search" placeholder="搜索站点名称或简介…"><div class="admin-sites-list" id="adminSitesList">'+allSites.map(x=>'<div class="admin-site-row" data-admin-search="'+esc((x.name||"")+" "+(x.description||""))+'"><span class="admin-site-name">'+esc(x.name)+'</span><div class="admin-row-actions"><button type="button" class="admin-move" data-move-site="'+esc(x.id)+'" data-direction="-1" aria-label="上移">↑</button><button type="button" class="admin-move" data-move-site="'+esc(x.id)+'" data-direction="1" aria-label="下移">↓</button><button type="button" class="outline-action" data-edit-site="'+esc(x.id)+'">编辑</button><button type="button" class="outline-action admin-delete" data-delete-site="'+esc(x.id)+'">删除</button></div></div>').join('')+'</div><button class="outline-action admin-signout" id="signOutBtn">退出管理员</button>';
  openModal(isAdmin?"管理员中心":"管理员登录",isAdmin?adminPanel:'<p class="modal-copy">此入口仅供站点管理员使用。</p><form class="form-stack" id="loginForm"><label>管理员邮箱<input name="email" type="email" required autocomplete="username"></label><label>密码<input name="password" type="password" required autocomplete="current-password"></label><button class="form-submit" id="loginSubmit">登录</button><p class="modal-copy" id="loginError" role="alert"></p></form>');
  if(isAdmin){
   $("adminSiteSearch").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll("#adminSitesList .admin-site-row").forEach(row=>{row.hidden=!row.dataset.adminSearch.toLowerCase().includes(q)})});
@@ -141,6 +141,18 @@ async function checkAdmin(){
 }
 function simpleModal(title,body){openModal(title,'<div class="modal-copy">'+body+'</div>')}
 document.addEventListener("click",async e=>{
+ const remove=e.target.closest("[data-delete-site]");
+ if(remove&&isAdmin){
+  const row=allSites.find(x=>String(x.id)===remove.dataset.deleteSite);
+  if(!row)return;
+  const confirmed=window.confirm('确定永久删除「'+row.name+'」吗？此操作不可撤销，关联的站点更新记录也会一并删除。');
+  if(!confirmed)return;
+  remove.disabled=true;remove.textContent="删除中…";
+  const {error}=await db.from("api_sites").delete().eq("id",row.id);
+  if(error){remove.disabled=false;remove.textContent="删除";toast("删除失败："+error.message);console.error("删除站点失败：",error);return}
+  toast("已删除站点："+row.name);
+  await loadSites();loadStats();loginModal();return;
+ }
  const move=e.target.closest("[data-move-site]");
  if(move&&isAdmin){
   const ordered=allSites.slice().sort((a,b)=>(Number(a.sort_order)||999999)-(Number(b.sort_order)||999999));

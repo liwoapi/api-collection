@@ -132,13 +132,40 @@ async function checkAdmin(){
  try{
   const {data:{user},error:userError}=await db.auth.getUser();
   if(userError)throw userError;
-  if(!user){isAdmin=false;const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut){inboxShortcut.hidden=false;inboxShortcut.textContent="✧ 投稿须知";inboxShortcut.dataset.action="submission-info";}const recentBtn=$("dashboardRecentBtn");if(recentBtn){recentBtn.dataset.target="recent";recentBtn.dataset.action="";recentBtn.textContent="✧ 最近收录";}const recentSection=$("recent");if(recentSection)recentSection.hidden=false;return false}
+  if(!user){isAdmin=false;const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut){inboxShortcut.hidden=false;inboxShortcut.textContent="✧ 投稿须知";inboxShortcut.dataset.action="submission-info";}const recentBtn=$("dashboardRecentBtn");if(recentBtn){recentBtn.dataset.target="recent";recentBtn.dataset.action="";recentBtn.textContent="✧ 最近收录";}renderRecentSectionForRole(false);return false}
   const {data:adminRow,error:adminError}=await db.from("site_admins").select("user_id").eq("user_id",user.id).maybeSingle();
   if(adminError)throw new Error("管理员权限读取失败："+adminError.message);
   isAdmin=!!adminRow;
-  const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut){inboxShortcut.hidden=false;inboxShortcut.dataset.action=isAdmin?"inbox":"submission-info";inboxShortcut.innerHTML=isAdmin?'✉ 收到的投稿 <span id="pendingSubmissionCount">（待处理…）</span>':"✧ 投稿须知";if(isAdmin)loadAdminSubmissionCount();}const recentBtn=$("dashboardRecentBtn");if(recentBtn){recentBtn.dataset.target=isAdmin?"": "recent";recentBtn.dataset.action=isAdmin?"admin-requests":"";recentBtn.textContent=isAdmin?"✧ 蹲站子":"✧ 最近收录";}const recentSection=$("recent");if(recentSection)recentSection.hidden=isAdmin;
+  const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut){inboxShortcut.hidden=false;inboxShortcut.dataset.action=isAdmin?"inbox":"submission-info";inboxShortcut.innerHTML=isAdmin?'✉ 收到的投稿 <span id="pendingSubmissionCount">（待处理…）</span>':"✧ 投稿须知";if(isAdmin)loadAdminSubmissionCount();}const recentBtn=$("dashboardRecentBtn");if(recentBtn){recentBtn.dataset.target=isAdmin?"": "recent";recentBtn.dataset.action=isAdmin?"admin-requests":"";recentBtn.textContent=isAdmin?"✧ 蹲站子":"✧ 最近收录";}renderRecentSectionForRole(isAdmin);
   return isAdmin;
- }catch(error){isAdmin=false;const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut){inboxShortcut.hidden=false;inboxShortcut.textContent="✧ 投稿须知";inboxShortcut.dataset.action="submission-info";}const recentBtn=$("dashboardRecentBtn");if(recentBtn){recentBtn.dataset.target="recent";recentBtn.dataset.action="";recentBtn.textContent="✧ 最近收录";}const recentSection=$("recent");if(recentSection)recentSection.hidden=false;console.error("checkAdmin failed",error);return false}
+ }catch(error){isAdmin=false;const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut){inboxShortcut.hidden=false;inboxShortcut.textContent="✧ 投稿须知";inboxShortcut.dataset.action="submission-info";}const recentBtn=$("dashboardRecentBtn");if(recentBtn){recentBtn.dataset.target="recent";recentBtn.dataset.action="";recentBtn.textContent="✧ 最近收录";}renderRecentSectionForRole(false);console.error("checkAdmin failed",error);return false}
+}
+async function renderRecentSectionForRole(admin){
+ const section=$("recent");if(!section)return;
+ section.hidden=false;
+ const heading=section.querySelector(".section-heading h2");
+ const sub=section.querySelector(".section-heading p");
+ const pill=section.querySelector(".latest-pill");
+ const host=$("recentList");
+ const footer=section.querySelector(".outline-action");
+ if(!admin){
+  if(heading)heading.textContent="最近收录";
+  if(sub)sub.textContent="RECENTLY ADDED";
+  if(pill)pill.innerHTML='最新 <b id="latestCount">0</b> 条';
+  if(footer){footer.dataset.target="collection";footer.dataset.action="";footer.innerHTML='查看全部更新 <span>→</span>'}
+  renderSites(allSites);return;
+ }
+ if(heading)heading.textContent="蹲站需求";
+ if(sub)sub.textContent="SITE REQUESTS";
+ if(pill)pill.innerHTML='最新 <b>…</b> 条';
+ if(footer){footer.dataset.target="";footer.dataset.action="admin-requests";footer.innerHTML='管理全部需求 <span>→</span>'}
+ if(host)host.innerHTML='<div class="empty-state"><span class="empty-star">✧</span><strong>正在整理大家的蹲站需求…</strong></div>';
+ const {data,error}=await db.from("site_requests").select("id,site_name,details,contact,status,created_at").order("created_at",{ascending:false}).limit(3);
+ if(error){if(host)host.innerHTML='<div class="empty-state"><strong>需求读取失败</strong><span>'+esc(error.message)+'</span></div>';return}
+ const countEl=pill?.querySelector("b");if(countEl)countEl.textContent=String(data?.length||0);
+ const labels={pending:"待处理",searching:"寻找中",found:"已找到",unavailable:"暂无法找到"};
+ if(!data?.length){if(host)host.innerHTML='<div class="empty-state"><span class="empty-star">✧</span><strong>暂时还没有蹲站需求</strong><span>用户提交的新需求会显示在这里。</span></div>';return}
+ if(host)host.innerHTML=data.map(row=>'<article class="site-row admin-request-preview"><div class="site-thumb placeholder">◎</div><div class="site-meta"><div class="site-name">'+esc(row.site_name)+'</div><div class="site-desc">'+esc(row.details||"暂无补充说明")+'</div><div class="collection-links"><span class="collection-flag">'+esc(labels[row.status]||row.status)+'</span></div></div><time class="site-date">'+new Date(row.created_at).toLocaleDateString("zh-CN",{month:"2-digit",day:"2-digit"})+'</time></article>').join("");
 }
 async function loadAdminSiteRequests(){
  if(!isAdmin)return;

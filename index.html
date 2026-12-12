@@ -716,6 +716,47 @@ body:after{
 @keyframes fireflyFloat{from{background-position:0 0,0 0,0 0;opacity:.12}to{background-position:52px -38px,-48px 38px,38px -44px;opacity:.5}}
 @media(prefers-reduced-motion:reduce){.moving-moon,.garden-branch,.garden-star,.drifting-petal,.pond-ripples,.pond-fish,.ambient:before,.ambient:after{animation:none!important}}
 
+
+/* day-night-cycle-v1: a continuous moon-to-sun-to-moon journey; preserve the garden artwork and palette */
+.living-garden{isolation:isolate}
+.living-garden:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,218,190,.0) 0%,rgba(255,220,193,.0) 38%,rgba(247,203,188,.0) 72%,rgba(255,222,201,.0) 100%);animation:skyDayNight 72s linear infinite}
+.living-garden:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 16%,rgba(255,218,181,.0),transparent 65%);animation:ambientDayNight 72s linear infinite}
+.moving-moon,.moving-sun{z-index:2;top:7%;left:0;width:clamp(58px,13vw,94px);position:absolute;aspect-ratio:1;border-radius:50%;will-change:left,transform,opacity}
+.moving-moon{animation:moonDayRoute 72s linear infinite!important}
+.moving-sun{background:radial-gradient(circle at 36% 32%,#fff8dc 0 18%,#ffe5ad 42%,#f8c987 68%,rgba(244,184,129,.25) 100%);box-shadow:0 0 22px 9px rgba(255,222,167,.32),0 0 62px 25px rgba(255,205,145,.2),0 0 120px 42px rgba(255,196,137,.12);animation:sunDayRoute 72s linear infinite}
+@keyframes moonDayRoute{
+  0%{left:-12%;top:13%;opacity:0;transform:scale(.78)}
+  5%{opacity:1}
+  39%{left:106%;top:6%;opacity:1;transform:scale(1.08)}
+  45%,100%{left:106%;top:6%;opacity:0;transform:scale(.82)}
+}
+@keyframes sunDayRoute{
+  0%,48%{left:-12%;top:15%;opacity:0;transform:scale(.8)}
+  53%{opacity:1}
+  88%{left:106%;top:8%;opacity:1;transform:scale(1.12)}
+  94%,100%{left:106%;top:8%;opacity:0;transform:scale(.82)}
+}
+@keyframes skyDayNight{
+  0%,5%,94%,100%{opacity:0}
+  18%{opacity:.12}
+  28%,68%{opacity:.42}
+  82%{opacity:.18}
+}
+@keyframes ambientDayNight{
+  0%,5%,94%,100%{opacity:0}
+  25%{opacity:.18}
+  52%,70%{opacity:.34}
+  86%{opacity:.12}
+}
+/* Keep the existing mauve/lilac RGB palette; reduce only panel fill alpha. */
+.glass-panel,.ornate-dashboard,.section.glass-panel,.progress-panel,.recent-panel,.collection-panel,.modal{
+ background:linear-gradient(135deg,rgba(224,211,226,.075),rgba(194,181,207,.052) 48%,rgba(226,207,223,.068))!important;
+}
+.feature-card{background:linear-gradient(135deg,rgba(220,205,224,.075),rgba(193,179,208,.052))!important}
+.collection-card{background:linear-gradient(135deg,rgba(194,179,210,.075),rgba(174,162,197,.052))!important}
+.bottom-dock{background:linear-gradient(110deg,rgba(104,88,119,.38),rgba(145,126,153,.30),rgba(104,88,119,.38))!important}
+@media(prefers-reduced-motion:reduce){.moving-moon,.moving-sun,.living-garden:before,.living-garden:after{animation:none!important}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -723,6 +764,7 @@ body:after{
 <div class="ambient"><!-- Living courtyard: moon, branches, drifting petals, stars, water and fish -->
 <div class="living-garden" aria-hidden="true">
   <span class="moving-moon"></span>
+  <span class="moving-sun" aria-hidden="true"></span>
   <span class="garden-branch branch-left"></span><span class="garden-branch branch-right"></span>
   <span class="garden-star star-a">✦</span><span class="garden-star star-b">✧</span><span class="garden-star star-c">✦</span><span class="garden-star star-d">✧</span><span class="garden-star star-e">✦</span><span class="garden-star star-f">✧</span><span class="garden-star star-g">✦</span><span class="garden-star star-h">✧</span>
   <span class="drifting-petal petal-a"></span><span class="drifting-petal petal-b"></span><span class="drifting-petal petal-c"></span><span class="drifting-petal petal-d"></span><span class="drifting-petal petal-e"></span>

@@ -3,6 +3,7 @@ const SUPABASE_KEY="sb_publishable_-oEMz9nVKncU6UCAxt6XDg_TRfopUNd";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let isAdmin=false,allSites=[],activeCategory='全部',collectionQuery='';
+let adminCheckVersion=0;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
 function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modalBackdrop").classList.add("open")}
@@ -129,17 +130,23 @@ function loginModal(){
  }
 }
 async function checkAdmin(){
+ const checkVersion=++adminCheckVersion;
  try{
   const {data:{user},error:userError}=await db.auth.getUser();
   if(userError)throw userError;
-  if(!user){isAdmin=false;document.body.classList.remove("is-admin");return false}
+  if(!user){
+   if(checkVersion!==adminCheckVersion)return isAdmin;
+   isAdmin=false;document.body.classList.remove("is-admin");return false;
+  }
   const {data:adminRow,error:adminError}=await db.from("site_admins").select("user_id").eq("user_id",user.id).maybeSingle();
   if(adminError)throw new Error("管理员权限验证失败："+adminError.message);
+  if(checkVersion!==adminCheckVersion)return isAdmin;
   isAdmin=!!adminRow;
   document.body.classList.toggle("is-admin",isAdmin);
   if(isAdmin)loadAdminSubmissionCount();
   return isAdmin;
  }catch(error){
+  if(checkVersion!==adminCheckVersion)return isAdmin;
   isAdmin=false;document.body.classList.remove("is-admin");
   console.error("checkAdmin failed",error);return false;
  }
@@ -279,7 +286,7 @@ document.addEventListener("click",async e=>{
  const action=e.target.closest("[data-action]")?.dataset.action;
  if(action==="submit")submitForm();
  else if(action==="submission-info")simpleModal("投稿须知","发现值得收藏的工具，可以点击首页「立即投稿」填写工具名称、官网官网地址和站点简介。提交后会进入管理员审核队列；审核通过后正式收录到站点名称合集。请尽量填写准确的网址与有效介绍，避免重复投稿。感谢你一起完善梨涡。");
- else if(action==="submission-process")simpleModal("投稿流程","填写工具名称、官网地址及必要的介绍资料后提交。投稿会进入待审核队列；管理员核对链接与内容，必要时会补充核实。审核通过后，站点将正式展示在站点合集；未通过的投稿不会公开收录。");
+ else if(action==="submission-process")simpleModal("投稿须知与流程","请提交真实有效的工具名称、官网地址及简明介绍，尽量避免重复投稿。提交后进入待审核队列，管理员会核对链接与资料；如有必要，可能需要补充信息。审核通过后，站点将正式收录至站点合集；未通过的投稿不会公开展示。");
  else if(action==="request-process")simpleModal("蹲站流程","提交希望收录的站点名称，并尽量附上官网线索、相关链接或补充说明。需求登记后进入处理队列，管理员会安排查找并核验站点信息。确认可用后收录至站点合集；暂未找到的需求也会更新处理状态。通常会在 1–3 个工作日内启动初步处理，实际进度以核验情况为准。");
  else if(action==="inbox"){if(isAdmin){openModal("收到的投稿",'<div id="adminSubmissions" class="admin-submissions"></div>');loadAdminSubmissions();}}
  else if(action==="admin-requests"){if(isAdmin)loadAdminSiteRequests();}

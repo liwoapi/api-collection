@@ -16,7 +16,7 @@ function renderSites(rows){
  if(!rows.length){host.innerHTML=emptyRow();$("latestCount").textContent="0";return}
  $("latestCount").textContent=String(Math.min(rows.length,10));
  host.innerHTML=rows.slice(0,5).map(row=>{
-  const thumb=row.icon_url?'<img class="site-thumb" src="'+esc(row.icon_url)+'" alt="" loading="lazy" onerror="this.outerHTML=\'<div class="site-thumb placeholder">✧</div>\'">':'<div class="site-thumb placeholder">✧</div>';
+  const thumb=row.icon_url?'<img class="site-thumb" src="'+esc(row.icon_url)+'" alt="" loading="lazy" onerror="this.style.display='none'"site-thumb placeholder">✧</div>\'">':'<div class="site-thumb placeholder">✧</div>';
   const date=row.created_at?new Date(row.created_at).toLocaleDateString("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit"}):"";
   return '<a class="site-row" href="'+esc(row.website_url)+'" target="_blank" rel="noopener noreferrer">'+thumb+'<div class="site-meta"><div class="site-name">'+esc(row.name)+'</div><div class="site-desc">'+esc(row.description||row.category||"值得收藏的好用站点")+'</div></div><span class="site-date">'+date+'</span><span class="new-pill">新收录</span></a>'
  }).join("");

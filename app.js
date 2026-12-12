@@ -132,13 +132,17 @@ async function checkAdmin(){
  try{
   const {data:{user},error:userError}=await db.auth.getUser();
   if(userError)throw userError;
-  if(!user){isAdmin=false;const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut){inboxShortcut.hidden=false;inboxShortcut.textContent="✧ 投稿须知";inboxShortcut.dataset.action="submission-info";}const recentBtn=$("dashboardRecentBtn");if(recentBtn){recentBtn.dataset.target="recent";recentBtn.dataset.action="";recentBtn.textContent="✧ 最近收录";}renderRecentSectionForRole(false);return false}
+  if(!user){isAdmin=false;document.body.classList.remove("is-admin");return false}
   const {data:adminRow,error:adminError}=await db.from("site_admins").select("user_id").eq("user_id",user.id).maybeSingle();
   if(adminError)throw new Error("管理员权限读取失败："+adminError.message);
   isAdmin=!!adminRow;
-  const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut){inboxShortcut.hidden=false;inboxShortcut.dataset.action=isAdmin?"inbox":"submission-info";inboxShortcut.innerHTML=isAdmin?'✉ 收到的投稿 <span id="pendingSubmissionCount">（待处理…）</span>':"✧ 投稿须知";if(isAdmin)loadAdminSubmissionCount();}const recentBtn=$("dashboardRecentBtn");if(recentBtn){recentBtn.dataset.target=isAdmin?"": "recent";recentBtn.dataset.action=isAdmin?"admin-requests":"";recentBtn.textContent=isAdmin?"✧ 蹲站子":"✧ 最近收录";}renderRecentSectionForRole(isAdmin);
+  document.body.classList.toggle("is-admin",isAdmin);
+  if(isAdmin)loadAdminSubmissionCount();
   return isAdmin;
- }catch(error){isAdmin=false;const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut){inboxShortcut.hidden=false;inboxShortcut.textContent="✧ 投稿须知";inboxShortcut.dataset.action="submission-info";}const recentBtn=$("dashboardRecentBtn");if(recentBtn){recentBtn.dataset.target="recent";recentBtn.dataset.action="";recentBtn.textContent="✧ 最近收录";}renderRecentSectionForRole(false);console.error("checkAdmin failed",error);return false}
+ }catch(error){
+  isAdmin=false;document.body.classList.remove("is-admin");
+  console.error("checkAdmin failed",error);return false;
+ }
 }
 async function renderRecentSectionForRole(admin){
  const section=$("recent");if(!section)return;

@@ -411,6 +411,30 @@ body:after{background:radial-gradient(ellipse at 50% 10%,rgba(255,250,255,.18),t
   <div class="dashboard-actions"><button data-target="recent">✧ 最近收录</button><button data-action="submit">＋ 分享投稿</button></div>
   <div class="dashboard-ornament">❧　✧　❀　✧　❧</div>
 </section>
+
+<section class="feature-grid" id="recommend">
+  <article class="feature-card recommend-card">
+    <div class="feature-art lantern-art"></div>
+    <div class="feature-content"><h3><span>♛</span> 推荐站点</h3><p>发现好用的站点？<br>分享给大家吧。</p><button class="soft-button" data-action="submit">立即投稿 <span>→</span></button></div>
+  </article>
+  <article class="feature-card request-card">
+    <div class="feature-art moon-art"></div>
+    <div class="feature-content"><h3><span>◎</span> 蹲站子</h3><p>想找的站点还没收录？<br>告诉我们，帮你蹲上架！</p><button class="soft-button" data-action="request">提交蹲站需求 <span>→</span></button></div>
+  </article>
+</section>
+
+<section class="section glass-panel progress-panel" id="progress">
+  <div class="section-heading compact-heading">
+    <div class="heading-rule"></div><div><h2>投稿进度 <small>· PROGRESS</small></h2></div><div class="heading-rule"></div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><span class="stat-icon">⌛</span><span>待寻找</span><strong id="statPending">0</strong></div>
+    <div class="stat-card"><span class="stat-icon">✥</span><span>正在核实</span><strong id="statChecking">0</strong></div>
+    <div class="stat-card"><span class="stat-icon">☑</span><span>已收录</span><strong id="statDone">0</strong></div>
+    <div class="stat-card"><span class="stat-icon">⊗</span><span>暂时无法找到</span><strong id="statUnavailable">0</strong></div>
+  </div>
+</section>
+
 \n<section class="nav-panel glass-panel" aria-label="主导航">
   <button class="nav-tile" data-target="collection"><span class="nav-icon">♧</span><span>站点合集</span></button>
   <button class="nav-tile active" data-target="recent"><span class="nav-icon">★</span><span>最近收录</span></button>
@@ -442,28 +466,9 @@ body:after{background:radial-gradient(ellipse at 50% 10%,rgba(255,250,255,.18),t
   <div class="collection-grid" id="collectionList"><div class="collection-empty"><span>✧</span><strong>正在整理站点合集</strong></div></div>
 </section>
 
-<section class="feature-grid" id="recommend">
-  <article class="feature-card recommend-card">
-    <div class="feature-art lantern-art"></div>
-    <div class="feature-content"><h3><span>♛</span> 推荐站点</h3><p>发现好用的站点？<br>分享给大家吧。</p><button class="soft-button" data-action="submit">立即投稿 <span>→</span></button></div>
-  </article>
-  <article class="feature-card request-card">
-    <div class="feature-art moon-art"></div>
-    <div class="feature-content"><h3><span>◎</span> 蹲站子</h3><p>想找的站点还没收录？<br>告诉我们，帮你蹲上架！</p><button class="soft-button" data-action="request">提交蹲站需求 <span>→</span></button></div>
-  </article>
-</section>
 
-<section class="section glass-panel progress-panel" id="progress">
-  <div class="section-heading compact-heading">
-    <div class="heading-rule"></div><div><h2>投稿进度 <small>· PROGRESS</small></h2></div><div class="heading-rule"></div>
-  </div>
-  <div class="stats-grid">
-    <div class="stat-card"><span class="stat-icon">⌛</span><span>待寻找</span><strong id="statPending">0</strong></div>
-    <div class="stat-card"><span class="stat-icon">✥</span><span>正在核实</span><strong id="statChecking">0</strong></div>
-    <div class="stat-card"><span class="stat-icon">☑</span><span>已收录</span><strong id="statDone">0</strong></div>
-    <div class="stat-card"><span class="stat-icon">⊗</span><span>暂时无法找到</span><strong id="statUnavailable">0</strong></div>
-  </div>
-</section>
+
+
 
 </main>
 

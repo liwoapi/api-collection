@@ -1252,6 +1252,27 @@ body:not(.is-admin) .home-actions .feature-actions .soft-button{display:flex;ali
 body:not(.is-admin) .home-actions .feature-actions .soft-button span{font-size:9px;margin-left:2px;}
 body:not(.is-admin) .home-actions .feature-content{padding:16px 10px 18px;}
 @media(max-width:390px){body:not(.is-admin) .home-actions{column-gap:9px;}body:not(.is-admin) .home-actions .feature-content h3{font-size:19px;}body:not(.is-admin) .home-actions .feature-content p{font-size:11px;line-height:1.75;}}
+
+/* Force the two guest actions to remain on one horizontal row on mobile. */
+#homeActions .guest-only .feature-actions{
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ align-items:center!important;justify-content:stretch!important;gap:6px!important;
+ width:100%!important;
+}
+#homeActions .guest-only .feature-actions>button.soft-button{
+ display:flex!important;flex:1 1 0!important;flex-basis:0!important;
+ width:0!important;min-width:0!important;max-width:none!important;
+ height:34px!important;min-height:34px!important;
+ padding:5px 2px!important;margin:0!important;
+ align-items:center!important;justify-content:center!important;
+ font-size:10px!important;line-height:1!important;letter-spacing:0!important;
+ white-space:nowrap!important;word-break:keep-all!important;
+}
+#homeActions .guest-only .feature-actions>button.soft-button span{display:none!important}
+@media(max-width:390px){
+ #homeActions .guest-only .feature-actions{gap:5px!important}
+ #homeActions .guest-only .feature-actions>button.soft-button{font-size:9px!important;height:32px!important;min-height:32px!important}
+}
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1291,11 +1312,11 @@ body:not(.is-admin) .home-actions .feature-content{padding:16px 10px 18px;}
 <section class="feature-grid home-actions" id="homeActions">
   <article class="feature-card recommend-card guest-only">
     <div class="feature-art lantern-art"></div>
-    <div class="feature-content"><h3><span>♛</span> 推荐投稿</h3><p>发现好用的工具？欢迎提交站点名称、官网和简要介绍。<br>审核通过后将收录至站点合集。<br>投稿要求与处理步骤可查看投稿流程。</p><div class="feature-actions"><button class="soft-button" data-action="submit">提交投稿 <span>→</span></button><button class="soft-button secondary-soft-button" data-action="submission-process">投稿须知</button></div></div>
+    <div class="feature-content"><h3><span>♛</span> 推荐投稿</h3><p>发现值得分享的工具？提交名称、官网与简介，审核通过后即可收录。</p><div class="feature-actions"><button class="soft-button" data-action="submit">提交投稿 <span>→</span></button><button class="soft-button secondary-soft-button" data-action="submission-process">投稿须知</button></div></div>
   </article>
   <article class="feature-card request-card guest-only">
     <div class="feature-art moon-art"></div>
-    <div class="feature-content"><h3><span>◎</span> 蹲站心愿</h3><p>想找的站点尚未收录？<br>留下站点名称和相关线索，我们会跟进查找。</p><div class="feature-actions"><button class="soft-button" data-action="request">提交寻站 <span>→</span></button><button class="soft-button secondary-soft-button" data-action="request-process">处理流程</button></div></div>
+    <div class="feature-content"><h3><span>◎</span> 蹲站心愿</h3><p>想找的站点尚未收录？留下名称或线索，我们会跟进查找。</p><div class="feature-actions"><button class="soft-button" data-action="request">提交寻站 <span>→</span></button><button class="soft-button secondary-soft-button" data-action="request-process">处理流程</button></div></div>
   </article>
   <article class="feature-card admin-request-card admin-only">
     <div class="feature-art moon-art"></div>
@@ -1368,5 +1389,5 @@ body:not(.is-admin) .home-actions .feature-content{padding:16px 10px 18px;}
   </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script defer src="./app.js?v=20261213-copy-compact-5"></script>
+<script defer src="./app.js?v=20261213-buttons-inline-6"></script>
 </body></html>

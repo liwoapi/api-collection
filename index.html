@@ -1184,6 +1184,21 @@ body:after{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 3px 11px rgba(91,57,78,.17)!important;
 }
 
+
+/* Admin delete control: visible, compact and clearly separate from edit. */
+.admin-row-actions .admin-delete{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-width:48px!important;padding:6px 10px!important;color:#f7e4e8!important;
+ background:rgba(137,75,93,.58)!important;border:1px solid rgba(255,218,225,.78)!important;
+ border-radius:18px!important;text-shadow:none!important;opacity:1!important;visibility:visible!important;white-space:nowrap!important;
+}
+.admin-row-actions .admin-delete:disabled{opacity:.65!important}
+@media(max-width:480px){
+ .admin-site-row{flex-wrap:wrap!important}
+ .admin-site-name{flex-basis:100%!important}
+ .admin-row-actions{width:100%!important;justify-content:flex-end!important;flex-wrap:wrap!important}
+}
+
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1299,5 +1314,5 @@ body:after{
   </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script defer src="./app.js?v=liwo-garden-mauve-motion-20261212-18"></script>
+<script defer src="./app.js?v=admin-delete-fix-20261213-0208"></script>
 </body></html>

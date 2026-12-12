@@ -97,18 +97,38 @@ function searchModal(){
  });
 }
 function loginModal(){
- openModal(isAdmin?"管理员中心":"管理员登录",isAdmin?'<p class="modal-copy">管理员已登录。可以新增站点，投稿与蹲站申请会保留在审核列表。</p><form class="form-stack" id="adminSiteForm"><label>站点名称<input name="name" required maxlength="100"></label><label>网站地址<input name="website_url" type="url" required placeholder="https://"></label><label>分类<select name="category"><option>AI 工具</option><option>绘图</option><option>视频</option><option>语音</option><option>写作</option><option>其他</option></select></label><label>简介<textarea name="description" maxlength="500"></textarea></label><label>缩略图地址（选填）<input name="icon_url" type="url" placeholder="https://"></label><button class="form-submit">发布站点</button></form><button class="outline-action" id="signOutBtn">退出管理员</button>':'<p class="modal-copy">此入口仅供站点管理员使用。</p><form class="form-stack" id="loginForm"><label>管理员邮箱<input name="email" type="email" required autocomplete="username"></label><label>密码<input name="password" type="password" required autocomplete="current-password"></label><button class="form-submit">登录</button></form>');
+ openModal(isAdmin?"管理员中心":"管理员登录",isAdmin?'<p class="modal-copy">管理员已登录。可以新增站点，投稿与蹲站申请会保留在审核列表。</p><form class="form-stack" id="adminSiteForm"><label>站点名称<input name="name" required maxlength="100"></label><label>网站地址<input name="website_url" type="url" required placeholder="https://"></label><label>分类<select name="category"><option>AI 工具</option><option>绘图</option><option>视频</option><option>语音</option><option>写作</option><option>其他</option></select></label><label>简介<textarea name="description" maxlength="500"></textarea></label><label>缩略图地址（选填）<input name="icon_url" type="url" placeholder="https://"></label><button class="form-submit">发布站点</button></form><button class="outline-action" id="signOutBtn">退出管理员</button>':'<p class="modal-copy">此入口仅供站点管理员使用。</p><form class="form-stack" id="loginForm"><label>管理员邮箱<input name="email" type="email" required autocomplete="username"></label><label>密码<input name="password" type="password" required autocomplete="current-password"></label><button class="form-submit" id="loginSubmit">登录</button><p class="modal-copy" id="loginError" role="alert"></p></form>');
  if(isAdmin){
-  $("adminSiteForm").addEventListener("submit",async e=>{e.preventDefault();const payload=Object.fromEntries(new FormData(e.currentTarget).entries());const {error}=await db.from("api_sites").insert({...payload,status:"published"});if(error){toast("发布失败");console.error(error);return}closeModal();toast("站点已发布");loadSites();loadStats()});
-  $("signOutBtn").addEventListener("click",async()=>{await db.auth.signOut();isAdmin=false;closeModal();toast("已退出")});
+  $("adminSiteForm").addEventListener("submit",async e=>{e.preventDefault();const payload=Object.fromEntries(new FormData(e.currentTarget).entries());const {error}=await db.from("api_sites").insert({...payload,status:"published"});if(error){toast("发布失败："+error.message);console.error(error);return}closeModal();toast("站点已发布");loadSites();loadStats()});
+  $("signOutBtn").addEventListener("click",async()=>{const {error}=await db.auth.signOut();if(error){toast("退出失败："+error.message);return}isAdmin=false;closeModal();toast("已退出")});
  }else{
-  $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const {error}=await db.auth.signInWithPassword({email:f.get("email"),password:f.get("password")});if(error){toast("登录失败，请检查账号密码");return}await checkAdmin();if(!isAdmin){await db.auth.signOut();toast("此账号没有管理员权限");return}loginModal()});
+  $("loginForm").addEventListener("submit",async e=>{
+   e.preventDefault();const form=e.currentTarget,button=$("loginSubmit"),err=$("loginError"),f=new FormData(form);
+   button.disabled=true;button.textContent="正在验证…";err.textContent="";
+   try{
+    const {error}=await db.auth.signInWithPassword({email:String(f.get("email")).trim(),password:String(f.get("password"))});
+    if(error){err.textContent="登录失败："+error.message;return}
+    const allowed=await checkAdmin();
+    if(!allowed){await db.auth.signOut();err.textContent="账号密码正确，但此账号尚未获得管理员权限。";return}
+    loginModal();
+   }catch(ex){err.textContent="验证过程出错："+(ex?.message||"未知错误");}
+   finally{button.disabled=false;button.textContent="登录"}
+  });
  }
 }
 async function checkAdmin(){
- const {data:{user}}=await db.auth.getUser();if(!user){isAdmin=false;return}
- const [a,s]=await Promise.all([db.from("api_admins").select("user_id").eq("user_id",user.id).maybeSingle(),db.from("site_admins").select("user_id").eq("user_id",user.id).maybeSingle()]);
- isAdmin=!!(a.data||s.data);
+ try{
+  const {data:{user},error:userError}=await db.auth.getUser();
+  if(userError)throw userError;
+  if(!user){isAdmin=false;return false}
+  const [a,s]=await Promise.all([
+   db.from("api_admins").select("user_id").eq("user_id",user.id).maybeSingle(),
+   db.from("site_admins").select("user_id").eq("user_id",user.id).maybeSingle()
+  ]);
+  if(a.error&&s.error)throw new Error("管理员权限读取失败："+a.error.message+"；"+s.error.message);
+  isAdmin=!!(a.data||s.data);
+  return isAdmin;
+ }catch(error){isAdmin=false;console.error("checkAdmin failed",error);return false}
 }
 function simpleModal(title,body){openModal(title,'<div class="modal-copy">'+body+'</div>')}
 document.addEventListener("click",e=>{

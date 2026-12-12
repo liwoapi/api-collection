@@ -684,6 +684,38 @@ body:after{
 .feature-card{background-color:rgba(193,177,203,.065)!important}.collection-card{background-color:rgba(137,121,154,.09)!important}
 @media(prefers-reduced-motion:reduce){.moving-moon,.garden-branch,.garden-star,.drifting-petal,.pond-ripples,.pond-fish{animation:none!important}}
 
+
+/* Motion pass 2: keep every existing hue; change only glass alpha and motion amplitude. */
+/* Same mauve/lilac RGB values as the current panels; alpha only is reduced. */
+.glass-panel,.ornate-dashboard,.section.glass-panel,.progress-panel,.recent-panel,.collection-panel,.modal{
+ background:linear-gradient(135deg,rgba(224,211,226,.105),rgba(194,181,207,.075) 48%,rgba(226,207,223,.095))!important;
+}
+.feature-card{background:linear-gradient(135deg,rgba(220,205,224,.10),rgba(193,179,208,.075))!important}
+.collection-card{background:linear-gradient(135deg,rgba(194,179,210,.10),rgba(174,162,197,.075))!important}
+.bottom-dock{background:linear-gradient(110deg,rgba(104,88,119,.48),rgba(145,126,153,.40),rgba(104,88,119,.48))!important}
+/* Increase visible movement without changing the garden image, hue, saturation or brightness. */
+.moving-moon{animation:moonVoyage 15s ease-in-out infinite alternate!important}
+@keyframes moonVoyage{0%{transform:translate3d(-56px,34px,0) scale(.88);opacity:.7}50%{opacity:1}100%{transform:translate3d(66px,-28px,0) scale(1.12);opacity:.86}}
+.branch-left{animation:branchSway 5.5s ease-in-out infinite alternate!important}
+.branch-right{animation:branchSwayRight 6.5s ease-in-out infinite alternate!important}
+@keyframes branchSway{from{transform:rotate(-13deg)}to{transform:rotate(10deg)}}
+@keyframes branchSwayRight{from{transform:scaleX(-1) rotate(-18deg)}to{transform:scaleX(-1) rotate(7deg)}}
+.drifting-petal{width:15px;height:22px;animation-duration:11s!important}
+.petal-a{animation-duration:11s!important}.petal-b{animation-duration:14s!important}.petal-c{animation-duration:12s!important}.petal-d{animation-duration:15s!important}.petal-e{animation-duration:13s!important}
+@keyframes petalJourney{0%{translate:-8px -8vh;rotate:0deg;opacity:0}10%{opacity:1}35%{translate:72px 32vh;rotate:190deg}68%{translate:-36px 68vh;rotate:370deg;opacity:.9}100%{translate:45px 112vh;rotate:590deg;opacity:0}}
+.garden-star{font-size:15px;animation-duration:1.9s!important}
+.pond-ripples{width:180px;height:48px;border-width:1.5px;animation-duration:3.4s!important}
+@keyframes rippleExpand{0%{transform:scale(.18);opacity:0}15%{opacity:.72}100%{transform:scale(2.1);opacity:0}}
+.pond-fish{width:36px;height:17px;animation-duration:15s!important}
+.pond-fish:before{right:-10px;top:3px;border-top-width:6px;border-bottom-width:6px;border-left-width:11px}
+.fish-a{animation-duration:15s!important}.fish-b{animation-duration:18s!important}.fish-c{animation-duration:16s!important}
+@keyframes fishSwim{0%{left:-14%;translate:0 0}25%{translate:0 -19px}48%{translate:0 7px}50%{left:110%;translate:0 0}51%{scale:-1 1}75%{translate:0 -15px}100%{left:-14%;translate:0 0;scale:-1 1}}
+.ambient:before{opacity:.34!important;animation:waterGlide 9s ease-in-out infinite alternate!important}
+@keyframes waterGlide{0%{transform:translateX(-5%) scaleY(.72)}100%{transform:translateX(5%) scaleY(1.3)}}
+.ambient:after{opacity:.26!important;animation:fireflyFloat 10s linear infinite alternate!important}
+@keyframes fireflyFloat{from{background-position:0 0,0 0,0 0;opacity:.12}to{background-position:52px -38px,-48px 38px,38px -44px;opacity:.5}}
+@media(prefers-reduced-motion:reduce){.moving-moon,.garden-branch,.garden-star,.drifting-petal,.pond-ripples,.pond-fish,.ambient:before,.ambient:after{animation:none!important}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>

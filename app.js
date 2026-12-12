@@ -82,7 +82,7 @@ async function approveSubmission(id){const x=await api('/rest/v1/api_submissions
 
 $('openSubmit').onclick=openSubmission;$('openRequest').onclick=openRequest;$('cancelRequest').onclick=closeRequest;$('requestBack').onclick=e=>{if(e.target===$('requestBack'))closeRequest()};$('requestForm').onsubmit=sendRequest;$('showUpdates').onclick=()=>$('updatesSection').scrollIntoView({behavior:'smooth',block:'start'});$('cancelSubmit').onclick=closeSubmission;$('submitBack').onclick=e=>{if(e.target===$('submitBack'))closeSubmission()};$('submitForm').onsubmit=sendSubmission;$('refreshSubmissions').onclick=loadSubmissions;
 const oldLogin=login;login=async function(){await oldLogin();if(isAdmin){loadSubmissions();loadSiteRequests()}};
-document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>{const el=$(b.dataset.jump);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.dream-nav-item,.dock-item').forEach(x=>x.classList.toggle('active',x.dataset.jump===b.dataset.jump))}));
+document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>{const el=$(b.dataset.jump);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.nav-tile,.dock-item').forEach(x=>x.classList.toggle('active',x.dataset.jump===b.dataset.jump))}));
 document.querySelectorAll('[data-action="submit"]').forEach(b=>b.addEventListener('click',openSubmission));
 document.querySelectorAll('[data-action="request"]').forEach(b=>b.addEventListener('click',openRequest));
 

@@ -1269,13 +1269,13 @@ body.is-admin .home-actions{grid-template-columns:1fr 1fr}
 <section class="ornate-dashboard glass-panel" id="dashboard">
   <div class="dashboard-kicker">✦ PEAR BLOSSOM · API DIRECTORY ✦</div>
   <h1>梨涡 <span>· API 合集</span></h1>
-  <p class="dashboard-subtitle">甄选实用工具，收纳每一份值得珍藏的灵感。</p>
+  <p class="dashboard-subtitle">整理实用工具与 API 资源，让查找和使用更简单。</p>
   <div class="dashboard-stats">
     <div><strong id="dashTotal">109</strong><span>收录站点</span></div>
     <i></i><div><strong>0</strong><span>我的收藏</span></div>
-    <i></i><div><strong id="dashApiCount">0</strong><span>可用 URL</span></div>
+    <i></i><div><strong id="dashApiCount">0</strong><span>已收录接口</span></div>
   </div>
-  <p class="dashboard-hint">按名称检索，按类别浏览，发现更多可能。</p>
+  <p class="dashboard-hint">搜索站点名称，按类别筛选，快速找到所需资源。</p>
   
   <div class="dashboard-actions" hidden></div>
   <div class="dashboard-ornament">❧　✧　❀　✧　❧</div>
@@ -1284,19 +1284,19 @@ body.is-admin .home-actions{grid-template-columns:1fr 1fr}
 <section class="feature-grid home-actions" id="homeActions">
   <article class="feature-card recommend-card guest-only">
     <div class="feature-art lantern-art"></div>
-    <div class="feature-content"><h3><span>♛</span> 推荐投稿</h3><p>发现实用工具，欢迎提交名称、官网及相关介绍。<br>审核通过后将收录至站点合集。<br>投稿要求与处理步骤可查看投稿流程。</p><div class="feature-actions"><button class="soft-button" data-action="submit">提交投稿 <span>→</span></button><button class="soft-button secondary-soft-button" data-action="submission-process">投稿须知与流程</button></div></div>
+    <div class="feature-content"><h3><span>♛</span> 推荐投稿</h3><p>发现好用的工具？欢迎提交站点名称、官网和简要介绍。<br>审核通过后将收录至站点合集。<br>投稿要求与处理步骤可查看投稿流程。</p><div class="feature-actions"><button class="soft-button" data-action="submit">提交投稿 <span>→</span></button><button class="soft-button secondary-soft-button" data-action="submission-process">投稿须知与流程</button></div></div>
   </article>
   <article class="feature-card request-card guest-only">
     <div class="feature-art moon-art"></div>
-    <div class="feature-content"><h3><span>◎</span> 蹲站心愿</h3><p>想找的工具尚未收录？<br>留下名称与线索，我们会跟进查找。</p><div class="feature-actions"><button class="soft-button" data-action="request">提交寻站需求 <span>→</span></button><button class="soft-button secondary-soft-button" data-action="request-process">蹲站流程</button></div></div>
+    <div class="feature-content"><h3><span>◎</span> 蹲站心愿</h3><p>想找的站点尚未收录？<br>留下站点名称和相关线索，我们会跟进查找。</p><div class="feature-actions"><button class="soft-button" data-action="request">提交寻站需求 <span>→</span></button><button class="soft-button secondary-soft-button" data-action="request-process">蹲站流程</button></div></div>
   </article>
   <article class="feature-card admin-request-card admin-only">
     <div class="feature-art moon-art"></div>
-    <div class="feature-content"><h3><span>◎</span> 蹲站需求</h3><p>汇总用户提交的寻站需求，<br>跟进查找进度，及时反馈处理结果。</p><button class="soft-button" data-action="admin-requests">查看需求 <span>→</span></button></div>
+    <div class="feature-content"><h3><span>◎</span> 蹲站需求</h3><p>集中查看用户寻站需求，<br>更新查找进度并反馈处理结果。</p><button class="soft-button" data-action="admin-requests">查看需求 <span>→</span></button></div>
   </article>
   <article class="feature-card admin-inbox-card admin-only">
     <div class="feature-art lantern-art"></div>
-    <div class="feature-content"><h3><span>✉</span> 收到的投稿</h3><p>查看新收到的站点推荐，<br>核实资料后完成审核与收录。</p><button class="soft-button" data-action="inbox">查看待审核投稿 <span>→</span></button><small id="adminInboxCount">待处理…</small></div>
+    <div class="feature-content"><h3><span>✉</span> 收到的投稿</h3><p>查看待审核的站点投稿，<br>核对资料后决定是否收录。</p><button class="soft-button" data-action="inbox">审核投稿 <span>→</span></button><small id="adminInboxCount">待处理…</small></div>
   </article>
 </section>
 
@@ -1332,7 +1332,7 @@ body.is-admin .home-actions{grid-template-columns:1fr 1fr}
 
 <section class="section glass-panel collection-panel" id="collection">
   <div class="section-heading"><div class="heading-rule"></div><div><h2>站点合集</h2><p>THE COLLECTION</p></div><div class="heading-rule"></div><span class="latest-pill">共 <b id="collectionCount">0</b> 个</span></div>
-  <div class="collection-tools"><input id="collectionSearch" class="collection-search" type="search" placeholder="搜索名称、分类或相关关键词" autocomplete="off"><span class="collection-search-icon">⌕</span></div>
+  <div class="collection-tools"><input id="collectionSearch" class="collection-search" type="search" placeholder="搜索站点名称、分类或关键词" autocomplete="off"><span class="collection-search-icon">⌕</span></div>
   <div class="category-list" id="collectionCategories"></div>
   <div class="collection-grid" id="collectionList"><div class="collection-empty"><span>✧</span><strong>正在载入站点资料…</strong></div></div>
 </section>

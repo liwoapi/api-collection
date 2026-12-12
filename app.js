@@ -61,7 +61,7 @@ async function loadSites(){
   const {data,error}=await db.from("api_sites").select("id,name,description,website_url,endpoint_url,category,icon_url,is_featured,status,created_at,sort_order").eq("status","published").order("sort_order",{ascending:true,nullsFirst:false}).order("created_at",{ascending:false}).limit(500);
   if(error)throw error;
   allSites=Array.isArray(data)?data:[];
-  const total=$("dashTotal");if(total)total.textContent=String(allSites.length);
+  const total=$("dashTotal");if(total)total.textContent=String(allSites.length);const apiCount=$("dashApiCount");if(apiCount)apiCount.textContent=String(allSites.filter(x=>typeof x.endpoint_url==="string"&&x.endpoint_url.trim()!=="").length);
   renderSites(allSites);
   renderCollection();
   if(!allSites.length){

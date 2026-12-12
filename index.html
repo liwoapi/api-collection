@@ -1274,57 +1274,6 @@ body:not(.is-admin) .home-actions .feature-content{padding:16px 10px 18px;}
  #homeActions .guest-only .feature-actions>button.soft-button{font-size:9px!important;height:32px!important;min-height:32px!important}
 }
 
-/* Contrast refresh: deepen the garden and glass surfaces while retaining the pear-blossom palette. */
-body:before{
- background:linear-gradient(180deg,rgba(21,15,42,.16),rgba(20,15,40,.48)),url("./assets/night-garden.webp?v=485d44e") center top/cover fixed no-repeat!important;
- filter:saturate(1.12) brightness(1.08)!important;
-}
-body:after{
- background:radial-gradient(ellipse at 50% 8%,rgba(240,212,255,.16),transparent 44%),linear-gradient(90deg,rgba(12,8,29,.3),transparent 20%,transparent 80%,rgba(12,8,29,.3))!important;
- opacity:1!important;
-}
-.glass-panel,.feature-card,.ornate-dashboard,.progress-panel,.recent-panel,.collection-panel{
- background:linear-gradient(145deg,rgba(73,48,86,.78),rgba(53,36,70,.76))!important;
- border-color:rgba(255,232,242,.62)!important;
- box-shadow:inset 0 1px 0 rgba(255,248,252,.20),inset 0 0 24px rgba(238,204,229,.08),0 8px 24px rgba(20,10,32,.22)!important;
-}
-.site-shell,.site-shell p,.site-shell span,.site-shell strong,.site-shell small,
-.site-shell label,.site-shell button,.site-shell h1,.site-shell h2,.site-shell h3,.site-shell h4,
-.modal,.modal h2,.modal p,.modal label{
- color:#fff3f5!important;
- text-shadow:0 1px 3px rgba(30,15,42,.72)!important;
-}
-.site-shell h1,.site-shell h2,.site-shell h3,.section-heading h2,
-.dashboard-stats strong,.feature-card h3{
- color:#ffe2e9!important;
- text-shadow:0 1px 3px rgba(34,17,47,.78),0 0 12px rgba(255,222,237,.16)!important;
-}
-.site-shell .dashboard-kicker,.site-shell .section-heading p,
-.site-shell .dashboard-subtitle,.site-shell .dashboard-hint,
-.site-shell .bottom-note{
- color:#fff0f5!important;
- text-shadow:0 1px 4px rgba(30,15,42,.82)!important;
-}
-.dashboard-stats span,.feature-content p,.stat-card span:nth-child(2),
-.collection-card .collection-info p,.collection-card .site-desc,.site-row .site-desc,.site-row .site-date{
- color:#f5e8ef!important;
-}
-.feature-content .soft-button,.feature-card .soft-button{
- color:#503447!important;
- background:linear-gradient(110deg,#f8dce6,#e9bfd2 54%,#f5d5e2)!important;
- border:1px solid rgba(255,247,250,.96)!important;
- text-shadow:none!important;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 3px 12px rgba(23,12,35,.28)!important;
-}
-.bottom-dock{
- background:linear-gradient(145deg,rgba(57,37,73,.94),rgba(42,28,59,.96))!important;
- border-color:rgba(255,233,244,.68)!important;
- box-shadow:0 -5px 24px rgba(18,9,30,.32),inset 0 1px 0 rgba(255,255,255,.22)!important;
-}
-.bottom-dock .dock-item,.bottom-dock .dock-item small{color:#fff0f5!important;text-shadow:0 1px 3px rgba(24,12,36,.8)!important}
-.dashboard-search{background:rgba(35,23,49,.82)!important;border-color:rgba(255,232,244,.72)!important}
-.dashboard-search input,.dashboard-search input::placeholder{color:#fff5f8!important}
-
 /* Admin homepage cards: align primary actions on the same baseline. */
 body.is-admin #homeActions .admin-only .feature-content{
  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
@@ -1340,21 +1289,6 @@ body.is-admin #homeActions .admin-inbox-card small{
  min-height:14px;margin-top:8px!important;line-height:14px;
 }
 
-/* Restore the original translucent plum-glass surfaces. */
-.glass-panel,.progress-panel,.recent-panel,.collection-panel{
- background:linear-gradient(135deg,rgba(47,34,73,.82),rgba(40,30,66,.78) 48%,rgba(54,37,78,.76))!important;
- border-color:rgba(255,221,247,.66)!important;
- box-shadow:0 0 0 1px rgba(255,227,249,.13),0 0 22px rgba(238,173,239,.24),0 14px 34px rgba(5,3,20,.34),inset 0 0 28px rgba(238,192,246,.1)!important;
-}
-.feature-card{
- background:linear-gradient(135deg,rgba(47,33,69,.91),rgba(48,32,70,.72))!important;
- border-color:rgba(255,220,244,.68)!important;
-}
-.bottom-dock{
- background:linear-gradient(110deg,rgba(49,34,72,.91),rgba(87,56,103,.85),rgba(47,31,69,.92))!important;
- border-color:rgba(255,227,249,.78)!important;
- box-shadow:0 0 25px rgba(238,180,240,.38),inset 0 0 22px rgba(247,209,249,.12)!important;
-}
 /* Admin cards: anchor both action buttons to the same horizontal line. */
 body.is-admin #homeActions .admin-only .feature-content{
  position:relative!important;min-height:220px!important;height:100%!important;
@@ -1487,5 +1421,5 @@ body.is-admin #homeActions .admin-inbox-card small{
   </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script defer src="./app.js?v=20261213-color-and-admin-align-13"></script>
+<script defer src="./app.js?v=20261213-pre-contrast-palette-14"></script>
 </body></html>

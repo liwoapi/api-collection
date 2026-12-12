@@ -609,50 +609,50 @@ body:after{background:none!important}
 }
 
 
-/* Pavilion moon-garden detail — lighten glass, not the image palette */
-/* The background image remains the color reference: no hue, saturation or exposure shift. */
-body:before{background:url("./assets/night-garden.webp?v=485d44e") center top/cover no-repeat!important;filter:none!important}
-body:after{background:linear-gradient(180deg,rgba(18,12,32,.015),rgba(18,12,32,.07) 68%,rgba(18,12,32,.13))!important}
-.ambient{background:none!important}
-.glass-panel,.ornate-dashboard,.section.glass-panel,.feature-card,.collection-card,.progress-panel,.recent-panel,.modal{
- background:linear-gradient(135deg,rgba(205,190,211,.18),rgba(183,170,198,.10) 48%,rgba(220,198,216,.15))!important;
- border-color:rgba(255,248,255,.60)!important;
- box-shadow:0 8px 25px rgba(22,14,34,.10),0 0 18px rgba(255,242,252,.11),inset 0 1px 0 rgba(255,255,255,.32),inset 0 0 22px rgba(255,246,255,.045)!important;
- -webkit-backdrop-filter:blur(5px) saturate(1)!important;backdrop-filter:blur(5px) saturate(1)!important;
+
+/* Dream garden v2: restore the muted mauve reference; animate the scene, not the palette. */
+body:before{
+ background:linear-gradient(180deg,rgba(24,17,38,.12),rgba(25,18,39,.22)),url("./assets/night-garden.webp?v=485d44e") center top/cover no-repeat!important;
+ filter:saturate(.72) brightness(.94)!important;transform:scale(1.025);transform-origin:center top;
+ animation:gardenDrift 34s ease-in-out infinite alternate;
 }
-.feature-card{background:linear-gradient(135deg,rgba(205,190,211,.17),rgba(183,170,198,.09))!important}
-.collection-card{background:linear-gradient(135deg,rgba(139,121,157,.17),rgba(125,111,148,.11))!important}
-.bottom-dock{background:linear-gradient(110deg,rgba(84,72,101,.69),rgba(128,111,143,.58),rgba(84,72,101,.69))!important;backdrop-filter:blur(8px) saturate(1)!important;-webkit-backdrop-filter:blur(8px) saturate(1)!important}
-.ornate-dashboard,.feature-card,.progress-panel,.recent-panel,.collection-panel{animation:moonlitHover 9s ease-in-out infinite}
-.feature-card:nth-child(2){animation-delay:-4.5s}.progress-panel{animation-delay:-2.8s}.recent-panel{animation-delay:-5.2s}
-@keyframes moonlitHover{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-/* Distant pavilion silhouette: roof tiers, lifted eaves, columns and reflected light. */
-.ambient:after{
- content:"";position:fixed;z-index:0;left:50%;bottom:13vh;width:min(82vw,430px);height:190px;transform:translateX(-50%);pointer-events:none;opacity:.22;
+body:after{
  background:
- linear-gradient(90deg,transparent 7%,rgba(255,238,250,.72) 7.4%,transparent 8.1%,transparent 91.9%,rgba(255,238,250,.72) 92.4%,transparent 93%) 0 84px/100% 70px no-repeat,
- linear-gradient(90deg,transparent 15%,rgba(255,238,250,.62) 15.4%,transparent 16%,transparent 83.8%,rgba(255,238,250,.62) 84.2%,transparent 84.8%) 0 104px/100% 54px no-repeat,
- linear-gradient(180deg,transparent 0 45%,rgba(255,238,250,.65) 46% 47%,transparent 48%) 0 0/100% 150px no-repeat,
- linear-gradient(165deg,transparent 43%,rgba(255,238,250,.72) 44% 45%,transparent 46%) 0 20px/52% 70px no-repeat,
- linear-gradient(195deg,transparent 43%,rgba(255,238,250,.72) 44% 45%,transparent 46%) 48% 20px/52% 70px no-repeat,
- linear-gradient(90deg,transparent 23%,rgba(255,238,250,.56) 23.5% 24%,transparent 24.5% 75%,rgba(255,238,250,.56) 75.5% 76%,transparent 76.5%) 0 0/100% 165px no-repeat,
- radial-gradient(ellipse at 50% 100%,rgba(255,229,246,.23),transparent 65%);
- filter:drop-shadow(0 0 8px rgba(255,231,248,.32));
+ radial-gradient(ellipse at 50% 12%,rgba(255,237,249,.06) 0,transparent 42%),
+ linear-gradient(180deg,rgba(31,23,44,.03),rgba(31,23,44,.14) 72%,rgba(25,19,39,.25))!important;
+ animation:ambientGlow 18s ease-in-out infinite alternate;
 }
-.ambient:before{
- content:"";position:fixed;left:-12%;right:-12%;bottom:2vh;height:25vh;pointer-events:none;opacity:.18;
- background:repeating-radial-gradient(ellipse at 50% 100%,transparent 0 18px,rgba(255,244,251,.42) 19px 20px,transparent 22px 42px);
- mask-image:linear-gradient(0deg,#000,transparent 90%);animation:pondRipple 17s ease-in-out infinite alternate;
+@keyframes gardenDrift{0%{background-position:center top;transform:scale(1.025) translate3d(0,0,0)}100%{background-position:52% 2%;transform:scale(1.065) translate3d(0,-.6%,0)}}
+@keyframes ambientGlow{0%{opacity:.72}100%{opacity:1}}
+/* Glass is a pale, translucent veil: retain the mauve/lilac hue and show the garden through it. */
+.glass-panel,.ornate-dashboard,.section.glass-panel,.feature-card,.collection-card,.progress-panel,.recent-panel,.modal{
+ background:linear-gradient(135deg,rgba(224,211,226,.25),rgba(194,181,207,.19) 48%,rgba(226,207,223,.23))!important;
+ border-color:rgba(255,246,255,.62)!important;
+ box-shadow:0 8px 25px rgba(28,20,39,.12),0 0 18px rgba(255,239,252,.12),inset 0 1px 0 rgba(255,255,255,.34),inset 0 0 22px rgba(255,246,255,.07)!important;
+ -webkit-backdrop-filter:blur(3px) saturate(.92)!important;backdrop-filter:blur(3px) saturate(.92)!important;
 }
-@keyframes pondRipple{from{transform:translateX(-1.5%) scaleY(.9)}to{transform:translateX(1.5%) scaleY(1.08)}}
-/* Small fireflies and delicate blossom glints, kept near the margins. */
-.petal-field:before{opacity:.56!important;filter:drop-shadow(0 0 3px rgba(255,245,255,.42))!important}
-.petal-field:after{
- content:"✧　·　✦　　✧　·　✧";position:fixed;top:17vh;left:0;right:0;text-align:center;letter-spacing:2.6em;
- font-size:10px;color:rgba(255,246,255,.56);text-shadow:0 0 9px rgba(255,240,255,.85);pointer-events:none;animation:fireflyPulse 6s ease-in-out infinite alternate
-}
-@keyframes fireflyPulse{from{opacity:.18;transform:translateY(3px)}to{opacity:.68;transform:translateY(-4px)}}
-@media(prefers-reduced-motion:reduce){.ornate-dashboard,.feature-card,.progress-panel,.recent-panel,.collection-panel,.ambient:before,.petal-field:after{animation:none!important}}
+.feature-card{background:linear-gradient(135deg,rgba(220,205,224,.24),rgba(193,179,208,.17))!important}
+.collection-card{background:linear-gradient(135deg,rgba(194,179,210,.22),rgba(174,162,197,.16))!important}
+.bottom-dock{background:linear-gradient(110deg,rgba(104,88,119,.72),rgba(145,126,153,.62),rgba(104,88,119,.72))!important;backdrop-filter:blur(8px) saturate(.92)!important;-webkit-backdrop-filter:blur(8px) saturate(.92)!important}
+/* Moving mist and water-light reflections make the courtyard feel alive. */
+.ambient{background:
+ radial-gradient(ellipse 36% 12% at 16% 70%,rgba(255,239,251,.15),transparent 72%),
+ radial-gradient(ellipse 42% 15% at 84% 82%,rgba(221,195,232,.14),transparent 74%),
+ radial-gradient(ellipse 30% 10% at 52% 48%,rgba(255,242,252,.10),transparent 72%);
+ animation:mistTravel 26s ease-in-out infinite alternate}
+@keyframes mistTravel{0%{background-position:-8vw 0,8vw 0,0 0;opacity:.5}100%{background-position:8vw 2vh,-8vw -1vh,2vw 1vh;opacity:1}}
+.ambient:before{content:"";position:fixed;left:-18%;right:-18%;bottom:0;height:28vh;pointer-events:none;opacity:.2;
+ background:repeating-radial-gradient(ellipse at 50% 100%,transparent 0 20px,rgba(255,244,251,.32) 21px 22px,transparent 24px 48px);
+ mask-image:linear-gradient(0deg,#000,transparent 90%);animation:waterGlide 19s ease-in-out infinite alternate}
+@keyframes waterGlide{0%{transform:translateX(-2%) scaleY(.82)}100%{transform:translateX(2%) scaleY(1.12)}}
+.ambient:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;
+ background:radial-gradient(ellipse at 15% 22%,rgba(255,246,255,.55) 0 1px,transparent 3px),radial-gradient(ellipse at 78% 35%,rgba(255,246,255,.6) 0 1px,transparent 3px),radial-gradient(ellipse at 63% 76%,rgba(255,246,255,.55) 0 1px,transparent 3px);
+ background-size:190px 240px,230px 280px,260px 300px;animation:fireflyFloat 22s linear infinite alternate}
+@keyframes fireflyFloat{from{background-position:0 0,0 0,0 0;opacity:.12}to{background-position:24px -18px,-28px 20px,18px -24px;opacity:.34}}
+.ornate-dashboard,.feature-card,.progress-panel,.recent-panel,.collection-panel{animation:glassFloat 10s ease-in-out infinite}
+.feature-card:nth-child(2){animation-delay:-5s}.progress-panel{animation-delay:-3s}.recent-panel{animation-delay:-6s}
+@keyframes glassFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@media(prefers-reduced-motion:reduce){body:before,body:after,.ambient,.ambient:before,.ambient:after,.ornate-dashboard,.feature-card,.progress-panel,.recent-panel,.collection-panel{animation:none!important}}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -673,7 +673,7 @@ body:after{background:linear-gradient(180deg,rgba(18,12,32,.015),rgba(18,12,32,.
   <div class="dashboard-stats">
     <div><strong id="dashTotal">109</strong><span>收录站点</span></div>
     <i></i><div><strong>0</strong><span>我的收藏</span></div>
-    <i></i><div><strong>108</strong><span>可用 API</span></div>
+    <i></i><div><strong id="dashApiCount">0</strong><span>可用 URL</span></div>
   </div>
   <p class="dashboard-hint">在站点合集中探索 · 搜索、分类与筛选</p>
   
@@ -760,5 +760,5 @@ body:after{background:linear-gradient(180deg,rgba(18,12,32,.015),rgba(18,12,32,.
   </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script src="./app.js?v=liwo-pavilion-glasslight-20261212-16"></script>
+<script src="./app.js?v=liwo-garden-mauve-motion-20261212-17"></script>
 </body></html>

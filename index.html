@@ -322,11 +322,32 @@ body:after{
 .bottom-dock{background:linear-gradient(110deg,rgba(32,18,54,.96),rgba(93,54,109,.94),rgba(34,19,56,.96));border-color:#ffe9f8;box-shadow:0 0 0 3px rgba(255,224,249,.1),0 0 34px rgba(242,180,240,.58),inset 0 0 30px rgba(255,222,249,.22)}
 @media(max-width:390px){.site-shell:before{inset:7px 6px;border-radius:26px}.site-shell:after{font-size:14px}}
 
+
+/* LIWO — moonlit imperial garden, layered atmosphere */
+body:before{background:radial-gradient(ellipse at 50% 7%,rgba(255,224,248,.27),transparent 19%),radial-gradient(ellipse at 12% 24%,rgba(248,181,232,.24),transparent 26%),radial-gradient(ellipse at 88% 36%,rgba(210,166,245,.25),transparent 28%),radial-gradient(ellipse at 48% 73%,rgba(255,190,226,.17),transparent 33%),linear-gradient(180deg,rgba(17,7,35,.02),rgba(17,8,36,.08) 35%,rgba(12,6,30,.38)),url("./assets/night-garden.webp?v=485d44e") center center/cover fixed no-repeat;filter:saturate(1.55) contrast(1.13) brightness(1.13)}
+body:after{background:radial-gradient(circle at 10% 18%,#ffe9d7 0 1px,transparent 2px),radial-gradient(circle at 82% 14%,#ffe4f6 0 1px,transparent 2px),radial-gradient(circle at 30% 55%,#fff0d9 0 1px,transparent 2px),radial-gradient(circle at 91% 68%,#f8d9ff 0 1px,transparent 2px),radial-gradient(circle at 14% 84%,#ffe4f6 0 1px,transparent 2px),radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(12,5,29,.26) 100%),linear-gradient(90deg,rgba(15,7,32,.26),transparent 14%,transparent 86%,rgba(15,7,32,.26));box-shadow:inset 0 0 100px rgba(10,4,25,.34)}
+.petal-field{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;perspective:700px}
+.petal-field i{position:absolute;top:-12vh;left:var(--x);width:var(--w);height:calc(var(--w)*1.42);border-radius:78% 12% 72% 16%;opacity:0;background:linear-gradient(145deg,rgba(255,241,250,.98),rgba(249,177,224,.82) 48%,rgba(205,143,220,.55));box-shadow:0 0 10px rgba(255,207,243,.55),inset 1px 1px 3px rgba(255,255,255,.8);filter:drop-shadow(0 3px 5px rgba(30,8,39,.22));animation:petalFall var(--dur) linear var(--delay) infinite}
+.petal-field i:nth-child(1){--x:5%;--w:13px;--dur:17s;--delay:-4s}.petal-field i:nth-child(2){--x:17%;--w:9px;--dur:22s;--delay:-13s}.petal-field i:nth-child(3){--x:28%;--w:15px;--dur:19s;--delay:-8s}.petal-field i:nth-child(4){--x:39%;--w:8px;--dur:24s;--delay:-18s}.petal-field i:nth-child(5){--x:51%;--w:12px;--dur:18s;--delay:-2s}.petal-field i:nth-child(6){--x:63%;--w:10px;--dur:23s;--delay:-11s}.petal-field i:nth-child(7){--x:74%;--w:15px;--dur:20s;--delay:-15s}.petal-field i:nth-child(8){--x:86%;--w:9px;--dur:25s;--delay:-6s}.petal-field i:nth-child(9){--x:95%;--w:12px;--dur:21s;--delay:-19s}.petal-field i:nth-child(10){--x:44%;--w:7px;--dur:27s;--delay:-22s}.petal-field i:nth-child(11){--x:9%;--w:8px;--dur:26s;--delay:-17s}.petal-field i:nth-child(12){--x:80%;--w:7px;--dur:28s;--delay:-9s}
+@keyframes petalFall{0%{transform:translate3d(0,-8vh,0) rotate(0) scale(.72);opacity:0}8%{opacity:.78}48%{transform:translate3d(8vw,55vh,0) rotate(260deg) scale(1);opacity:.72}90%{opacity:.55}100%{transform:translate3d(-7vw,112vh,0) rotate(610deg) scale(.7);opacity:0}}
+.site-shell:before{border:1px solid rgba(255,228,248,.34);box-shadow:inset 0 0 0 5px rgba(255,224,246,.035),inset 0 0 48px rgba(230,171,239,.12),0 0 28px rgba(235,181,240,.12)}
+.glass-panel,.feature-card{backdrop-filter:blur(22px) saturate(1.25);background-image:linear-gradient(145deg,rgba(255,237,251,.16),transparent 28%,rgba(201,151,233,.1) 70%,rgba(255,224,247,.13));border-color:rgba(255,235,250,.88);box-shadow:0 0 0 1px rgba(255,239,255,.2),0 0 38px rgba(244,177,238,.38),0 18px 48px rgba(5,2,18,.45),inset 0 0 44px rgba(249,211,249,.2)}
+.glass-panel:before{inset:7px;border:1px solid rgba(255,241,252,.42);box-shadow:inset 0 0 24px rgba(255,222,247,.1)}
+.ornate-dashboard{background:radial-gradient(ellipse at 50% 0,rgba(255,231,251,.3),transparent 40%),linear-gradient(145deg,rgba(120,80,142,.78),rgba(35,20,60,.94) 55%,rgba(98,55,119,.84))}
+.ornate-dashboard h1{letter-spacing:.14em;text-shadow:0 0 4px #fff,0 0 16px #ffd8f4,0 0 38px #d98be8}
+.section-heading h2{text-shadow:0 0 5px #fff,0 0 16px #f4bce9,0 0 28px #c68ae7}
+.collection-card{background:linear-gradient(145deg,rgba(135,94,151,.72),rgba(38,23,64,.93) 58%,rgba(97,55,116,.8));border-color:rgba(255,231,250,.72);box-shadow:inset 0 0 28px rgba(255,225,250,.12),0 9px 26px rgba(5,3,20,.32),0 0 16px rgba(240,177,239,.14)}
+.feature-card:after{content:"✧  ❀";position:absolute;right:14px;bottom:10px;color:rgba(255,227,247,.42);font:20px Georgia;letter-spacing:.2em;text-shadow:0 0 16px #f3b6e9;pointer-events:none}
+.bottom-dock{border:1px solid #fff0fb;box-shadow:0 0 0 3px rgba(255,224,249,.13),0 0 38px rgba(242,180,240,.62),inset 0 0 34px rgba(255,222,249,.25)}
+.modal{background:radial-gradient(ellipse at 50% 0,rgba(255,225,249,.24),transparent 55%),linear-gradient(145deg,rgba(99,63,122,.96),rgba(27,17,49,.98));border:1px solid rgba(255,235,250,.9);box-shadow:0 0 0 3px rgba(255,220,247,.12),0 0 38px rgba(239,167,231,.34),inset 0 0 28px rgba(255,224,248,.13)}
+@media(prefers-reduced-motion:reduce){.petal-field i{animation:none;display:none}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="ambient"></div>
+<div class="petal-field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="site-shell">
 <header class="hero" id="home">
   <div class="hero-top">
@@ -437,5 +458,5 @@ body:after{
   </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script src="./app.js?v=liwo-url-ornate-20261212-3"></script>
+<script src="./app.js?v=liwo-admin-petals-20261212-4"></script>
 </body></html>

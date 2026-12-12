@@ -1086,6 +1086,58 @@ body:after{
   opacity:.9!important;
 }
 
+
+/* Muted rose-ivory typography: remove the harsh gold glare while keeping hierarchy. */
+.site-shell,.site-shell p,.site-shell span,.site-shell strong,.site-shell small,
+.site-shell label,.site-shell button,.site-shell h1,.site-shell h2,.site-shell h3,.site-shell h4,
+.modal,.modal h2,.modal p,.modal label{
+  color:#ead9df!important;
+  text-shadow:0 1px 2px rgba(67,43,65,.34)!important;
+}
+.site-shell h1,.site-shell h2,.site-shell h3,.section-heading h2,
+.dashboard-stats strong,.feature-card h3{
+  color:#edcbd3!important;
+  text-shadow:0 1px 3px rgba(73,43,67,.38)!important;
+}
+.site-shell .dashboard-kicker,.site-shell .section-heading p,
+.site-shell .dashboard-subtitle,.site-shell .dashboard-hint,
+.site-shell .bottom-note{
+  color:#dfc5d0!important;
+  text-shadow:0 1px 2px rgba(67,43,65,.34)!important;
+}
+.site-shell .heading-rule,.site-shell .nav-icon,.site-shell .stat-icon,
+.site-shell .dashboard-ornament,.site-shell .empty-star{
+  color:#e7c5d0!important;
+  filter:none!important;
+}
+.site-shell input,.site-shell textarea,.site-shell select,
+.site-shell input::placeholder,.site-shell textarea::placeholder{
+  color:#f0e1e5!important;
+  caret-color:#f0e1e5!important;
+  text-shadow:none!important;
+}
+/* Site names and actions retain stronger contrast than decorative copy. */
+.collection-card .collection-info>strong,.collection-card .site-name,.site-row .site-name{
+  color:#f2e1e5!important;
+  text-shadow:0 1px 2px rgba(65,43,67,.42)!important;
+}
+.collection-card .collection-info p,.collection-card .site-desc,.site-row .site-desc,.site-row .site-date{
+  color:#e8d9df!important;
+}
+.collection-card .collection-flag,.collection-card .collection-link,.site-row .collection-link{
+  color:#f5e5e8!important;
+  text-shadow:0 1px 2px rgba(55,37,65,.40)!important;
+}
+/* Move the garden from purple-pink toward a softer smoky rose. */
+body:before{
+  background:linear-gradient(180deg,rgba(179,125,149,.25),rgba(191,139,158,.23) 55%,rgba(167,119,145,.24)),url("./assets/night-garden.webp?v=485d44e") center top/cover no-repeat!important;
+  filter:saturate(.48) brightness(1.23) contrast(.96)!important;
+}
+body:after{
+  background:linear-gradient(180deg,rgba(211,166,181,.09),rgba(194,145,164,.075))!important;
+  opacity:.92!important;
+}
+
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>

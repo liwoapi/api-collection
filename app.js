@@ -11,18 +11,31 @@ $("modalClose").addEventListener("click",closeModal);
 $("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal()});
 function goTo(id){const el=$(id==="collection"?"recent":id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});document.querySelectorAll(".nav-tile").forEach(x=>x.classList.toggle("active",x.dataset.target===id));document.querySelectorAll(".dock-item").forEach(x=>x.classList.toggle("active",x.dataset.target===id))}
 function emptyRow(){return '<div class="empty-state"><span class="empty-star">✧</span><strong>新的故事，从这里开始</strong><span>暂时还没有收录站点，欢迎提交第一个好用的工具。</span></div>'}
+function siteFlags(row){
+ const d=(row.description||"").toLowerCase();
+ const flags=[];
+ if(/无签到|没签到|不签到/.test(d))flags.push("无签到");else if(/签到|可签到/.test(d))flags.push("有签到");
+ if(/无试吃|没有试吃/.test(d))flags.push("无试吃");else if(/试吃|赠送额度|注册送/.test(d))flags.push("有试吃");
+ return flags;
+}
 function renderCollection(){
  const host=$("collectionList"),cats=$("collectionCategories");
  if(!host)return;
- const categories=["全部",...new Set(allSites.map(x=>x.category||"其他"))];
+ const categories=["全部","有签到","无签到","有试吃","无试吃"];
  cats.innerHTML=categories.map(c=>'<button class="category-chip '+(activeCategory===c?'active':'')+'" data-category="'+esc(c)+'">'+esc(c)+'</button>').join("");
  const q=collectionQuery.trim().toLowerCase();
- const rows=allSites.filter(x=>(activeCategory==="全部"||(x.category||"其他")===activeCategory)&&(!q||(x.name+" "+x.description+" "+x.category).toLowerCase().includes(q)));
+ const rows=allSites.filter(x=>{
+  const flags=siteFlags(x);
+  return (activeCategory==="全部"||flags.includes(activeCategory))&&(!q||(x.name+" "+x.description+" "+x.category+" "+x.website_url+" "+x.endpoint_url).toLowerCase().includes(q));
+ });
  $("collectionCount").textContent=String(rows.length);
  host.innerHTML=rows.length?rows.map(row=>{
   const thumb=row.icon_url?'<img class="collection-thumb" src="'+esc(row.icon_url)+'" alt="" loading="lazy">':'<div class="collection-thumb placeholder">✧</div>';
-  return '<a class="collection-card" href="'+esc(row.website_url)+'" target="_blank" rel="noopener noreferrer">'+thumb+'<div class="collection-info"><strong>'+esc(row.name)+'</strong><span>'+esc(row.category||"其他")+'</span><p>'+esc(row.description||"值得收藏的好用站点")+'</p></div><span class="collection-arrow">↗</span></a>';
- }).join(""):'<div class="collection-empty"><span>✧</span><strong>'+(allSites.length?'没有找到符合条件的站点':'站点合集正在重新整理')+'</strong><p>'+(allSites.length?'试试其他分类或关键词。':'目前站点资料库为空。管理员可以登录后重新添加站点，之后会自动显示在这里。')+'</p></div>';
+  const flags=siteFlags(row).map(flag=>'<em class="collection-flag">'+esc(flag)+'</em>').join("");
+  const signup=row.website_url?'<a class="collection-link signup-link" href="'+esc(row.website_url)+'" target="_blank" rel="noopener noreferrer">注册入口 ↗</a>':'';
+  const endpoint=row.endpoint_url?'<a class="collection-link endpoint-link" href="'+esc(row.endpoint_url)+'" target="_blank" rel="noopener noreferrer">API Endpoint ↗</a>':'<span class="collection-link endpoint-missing">暂未提供 API 地址</span>';
+  return '<article class="collection-card">'+thumb+'<div class="collection-info"><strong>'+esc(row.name)+'</strong><div class="collection-flags">'+flags+'</div><p>'+esc(row.description||"暂无补充说明")+'</p><div class="collection-links">'+signup+endpoint+'</div></div><span class="collection-arrow">✧</span></article>';
+ }).join(""):'<div class="collection-empty"><span>✧</span><strong>'+(allSites.length?'没有找到符合条件的站点':'站点合集正在重新整理')+'</strong><p>'+(allSites.length?'试试其他分类或关键词。':'资料库暂时为空。')+'</p></div>';
 }
 function renderSites(rows){
  const host=$("recentList");
@@ -31,11 +44,11 @@ function renderSites(rows){
  host.innerHTML=rows.slice(0,5).map(row=>{
   const thumb=row.icon_url?'<img class="site-thumb" src="'+esc(row.icon_url)+'" alt="" loading="lazy">':'<div class="site-thumb placeholder">✧</div>';
   const date=row.created_at?new Date(row.created_at).toLocaleDateString("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit"}):"";
-  return '<a class="site-row" href="'+esc(row.website_url)+'" target="_blank" rel="noopener noreferrer">'+thumb+'<div class="site-meta"><div class="site-name">'+esc(row.name)+'</div><div class="site-desc">'+esc(row.description||row.category||"值得收藏的好用站点")+'</div></div><span class="site-date">'+date+'</span><span class="new-pill">新收录</span></a>'
+  return '<article class="site-row">'+thumb+'<div class="site-meta"><div class="site-name">'+esc(row.name)+'</div><div class="site-desc">'+esc(row.description||row.category||"值得收藏的好用站点")+'</div><div class="site-endpoint">'+(row.endpoint_url?'<a href="'+esc(row.endpoint_url)+'" target="_blank" rel="noopener noreferrer">API Endpoint ↗</a>':'')+'</div></div><a class="new-pill" href="'+esc(row.website_url)+'" target="_blank" rel="noopener noreferrer">注册入口 ↗</a></article>'
  }).join("");
 }
 async function loadSites(){
- const {data,error}=await db.from("api_sites").select("id,name,description,website_url,category,icon_url,created_at").eq("status","published").order("created_at",{ascending:false}).limit(500);
+ const {data,error}=await db.from("api_sites").select("id,name,description,website_url,endpoint_url,category,icon_url,created_at").eq("status","published").order("created_at",{ascending:false}).limit(500);
  if(error){console.error(error);allSites=[];renderSites([]);renderCollection();return}
  allSites=data||[];renderSites(allSites);renderCollection();
 }

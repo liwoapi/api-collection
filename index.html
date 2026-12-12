@@ -49,6 +49,37 @@ body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;back
 .collection-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;position:relative;z-index:1}.collection-card{min-width:0;min-height:118px;display:grid;grid-template-columns:48px minmax(0,1fr) 12px;align-items:center;gap:9px;padding:10px;border:1px solid rgba(255,220,247,.35);border-radius:16px;background:linear-gradient(140deg,rgba(69,47,91,.62),rgba(35,26,60,.72));box-shadow:inset 0 0 16px rgba(236,185,244,.06),0 5px 14px rgba(7,4,20,.18);color:inherit;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}.collection-card:hover{transform:translateY(-2px);border-color:rgba(255,225,249,.75);box-shadow:0 0 15px rgba(240,180,239,.22)}.collection-thumb{width:48px;height:48px;border-radius:12px;object-fit:cover;border:1px solid rgba(255,226,250,.6);box-shadow:0 0 10px rgba(226,176,239,.22)}.collection-thumb.placeholder{display:grid;place-items:center;background:linear-gradient(135deg,#75628e,#cba5d7,#45375e);font-size:23px;color:#fff2fb}.collection-info{min-width:0}.collection-info strong{display:block;font-size:13px;color:#fff2fb;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.collection-info span{display:inline-block;margin-top:4px;padding:2px 7px;border:1px solid rgba(246,209,242,.28);border-radius:12px;color:#f0cfea;font-size:10px}.collection-info p{margin:5px 0 0;font-size:10px;line-height:1.5;color:#d4c3df;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.collection-arrow{color:#f4cce9;font-size:16px;align-self:start}.collection-empty{grid-column:1/-1;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:7px;padding:20px;border:1px dashed rgba(248,211,244,.32);border-radius:17px;background:rgba(23,15,42,.28)}.collection-empty>span{font-size:28px;color:#f7d5ef;text-shadow:0 0 14px #efb5eb}.collection-empty strong{font-size:14px;font-weight:500;color:#fff0fa}.collection-empty p{font-size:11px;line-height:1.8;color:#d7c5e2;margin:0;max-width:270px}
 @media(max-width:390px){.collection-grid{grid-template-columns:1fr}.collection-card{min-height:94px}.section-heading h2:before,.section-heading h2:after{margin:0 4px}}
 
+
+/* Pear-blossom night refinement: richer filigree, layered moonlight and luminous glass */
+.hero{isolation:isolate}
+.hero:before{background:radial-gradient(ellipse at 50% 20%,rgba(255,224,249,.16),transparent 46%),linear-gradient(180deg,rgba(17,10,34,.04),rgba(24,15,42,.22) 70%,rgba(30,19,52,.66))}
+.glass-panel{position:relative;border-color:rgba(255,224,248,.66);box-shadow:0 0 0 1px rgba(219,174,231,.12),0 12px 34px rgba(5,3,19,.28),inset 0 0 28px rgba(246,205,246,.09),inset 0 1px 0 rgba(255,255,255,.24)}
+.glass-panel:before{content:"✧";position:absolute;top:7px;left:12px;color:rgba(255,224,247,.72);font-size:13px;text-shadow:0 0 10px #f4bce9;pointer-events:none}
+.glass-panel:after{content:"✧";position:absolute;right:12px;bottom:7px;color:rgba(255,224,247,.72);font-size:13px;text-shadow:0 0 10px #f4bce9;pointer-events:none}
+.section-heading h2{text-shadow:0 0 12px rgba(250,198,244,.35),0 1px 0 rgba(255,255,255,.18)}
+.section-heading p{letter-spacing:.28em;text-shadow:0 0 9px rgba(237,188,245,.32)}
+.nav-tile,.feature-card,.stat-card{border-color:rgba(255,225,249,.48);box-shadow:inset 0 0 22px rgba(243,195,244,.08),0 6px 18px rgba(5,3,18,.22)}
+.nav-icon{filter:drop-shadow(0 0 7px rgba(255,205,245,.75))}
+.collection-card{position:relative;grid-template-columns:48px minmax(0,1fr);align-items:start;overflow:hidden;border-color:rgba(255,224,249,.48);background:linear-gradient(145deg,rgba(85,59,111,.76),rgba(36,25,63,.86) 62%,rgba(55,36,78,.82));box-shadow:inset 0 0 0 1px rgba(255,255,255,.045),inset 0 0 22px rgba(242,195,246,.1),0 7px 20px rgba(5,3,19,.25)}
+.collection-card:before,.collection-card:after{content:"";position:absolute;pointer-events:none;width:36px;height:36px;border-color:rgba(255,221,246,.62);border-style:solid;filter:drop-shadow(0 0 5px rgba(244,190,242,.5))}
+.collection-card:before{left:4px;top:4px;border-width:1px 0 0 1px;border-radius:9px 0 0 0}
+.collection-card:after{right:4px;bottom:4px;border-width:0 1px 1px 0;border-radius:0 0 9px 0}
+.collection-info{position:relative;z-index:1}
+.collection-info strong{font-size:14px;text-shadow:0 0 9px rgba(255,212,247,.24)}
+.collection-info p{margin:7px 0 8px;min-height:20px}
+.collection-flags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.collection-flag{font-style:normal;font-size:9px;line-height:1.5;padding:2px 7px;border:1px solid rgba(255,222,246,.34);border-radius:12px;color:#ffe4f6;background:rgba(241,190,236,.12)}
+.collection-links{display:flex;flex-wrap:wrap;gap:6px}
+.collection-link{display:inline-flex;align-items:center;padding:5px 8px;border-radius:9px;font-size:10px;text-decoration:none;border:1px solid rgba(255,221,247,.38);color:#fff0fb;background:rgba(255,255,255,.07)}
+.signup-link{background:linear-gradient(120deg,rgba(255,218,242,.22),rgba(196,155,225,.18));box-shadow:0 0 9px rgba(237,176,236,.13)}
+.endpoint-link{color:#f9dfb8;border-color:rgba(248,218,176,.45);background:rgba(231,190,131,.08)}
+.endpoint-missing{opacity:.58}
+.collection-arrow{position:absolute;right:10px;top:9px;text-shadow:0 0 10px #f5c6ef}
+.site-row{border-color:rgba(255,222,248,.42);background:linear-gradient(105deg,rgba(83,59,110,.62),rgba(36,26,62,.72));box-shadow:inset 0 0 16px rgba(241,193,242,.07),0 5px 14px rgba(4,3,18,.16)}
+.site-endpoint a{font-size:10px;color:#f7dcb7;text-decoration:none}
+.new-pill{align-self:center;white-space:nowrap;text-decoration:none}
+@media(max-width:390px){.collection-card{grid-template-columns:42px minmax(0,1fr);gap:8px;padding:9px}.collection-thumb{width:42px;height:42px}.collection-link{font-size:9px;padding:4px 6px}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -147,5 +178,5 @@ body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;back
   </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script src="./app.js?v=collection20261212"></script>
+<script src="./app.js?v=collection-restored-109-v2"></script>
 </body></html>

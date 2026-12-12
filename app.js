@@ -104,7 +104,7 @@ document.addEventListener("click",e=>{
  else if(action==="my-submissions")simpleModal("我的投稿","投稿提交后会进入审核队列。当前版本先开放投稿与需求登记；个人投稿查询入口将在下一阶段接入。");
 });
 $("searchBtn").addEventListener("click",searchModal);
-$("collectionSearch")?.addEventListener("input",e=>{collectionQuery=e.target.value;renderCollection()});\n$("heroSearch")?.addEventListener("input",e=>{collectionQuery=e.target.value;$("collectionSearch").value=e.target.value;renderCollection()});\n$("heroFilters")?.addEventListener("click",e=>{const chip=e.target.closest("[data-category]");if(!chip)return;activeCategory=chip.dataset.category;document.querySelectorAll("#heroFilters button").forEach(x=>x.classList.toggle("active",x===chip));renderCollection()});
+$("collectionSearch")?.addEventListener("input",e=>{collectionQuery=e.target.value;renderCollection()});
 $("collectionCategories")?.addEventListener("click",e=>{const chip=e.target.closest("[data-category]");if(!chip)return;activeCategory=chip.dataset.category;renderCollection()});
 $("userBtn").addEventListener("click",async()=>{await checkAdmin();loginModal()});
 $("dockUser").addEventListener("click",async()=>{await checkAdmin();loginModal()});

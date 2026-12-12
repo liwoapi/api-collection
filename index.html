@@ -268,6 +268,60 @@ body:before{background-image:linear-gradient(180deg,rgba(18,9,34,.02),rgba(13,7,
 .bottom-note{font-size:13px;letter-spacing:.1em;text-shadow:0 0 12px #f0b9ec}
 @media(max-width:390px){.ornate-dashboard{padding-left:14px;padding-right:14px}.feature-content h3{font-size:20px}.section-heading h2{font-size:28px}}
 
+
+/* LIWO celestial palace garden — maximal ornament pass */
+:root{--antique-gold:#f6dfbd;--rose-crystal:#ffdff6;--amethyst:#d8a9f4}
+body:before{
+ background:
+ radial-gradient(ellipse at 50% 8%,rgba(255,228,249,.22),transparent 23%),
+ radial-gradient(ellipse at 8% 35%,rgba(229,158,230,.2),transparent 28%),
+ radial-gradient(ellipse at 92% 52%,rgba(255,193,225,.18),transparent 27%),
+ radial-gradient(ellipse at 50% 100%,rgba(126,75,156,.34),transparent 48%),
+ linear-gradient(180deg,rgba(19,8,37,.04),rgba(16,7,34,.14) 45%,rgba(12,7,29,.42)),
+ url("./assets/night-garden.webp?v=485d44e") center center/cover fixed no-repeat;
+ filter:saturate(1.48) contrast(1.12) brightness(1.12)
+}
+body:after{
+ background:
+ radial-gradient(circle at 8% 13%,rgba(255,235,198,.95) 0 1px,transparent 2px),
+ radial-gradient(circle at 83% 21%,rgba(255,220,249,.9) 0 1px,transparent 2px),
+ radial-gradient(circle at 24% 43%,rgba(255,230,192,.85) 0 1px,transparent 2px),
+ radial-gradient(circle at 92% 66%,rgba(255,221,248,.9) 0 1px,transparent 2px),
+ radial-gradient(circle at 13% 81%,rgba(255,226,195,.85) 0 1px,transparent 2px),
+ radial-gradient(circle at 72% 91%,rgba(255,220,249,.85) 0 1px,transparent 2px),
+ radial-gradient(ellipse at 50% 12%,rgba(255,220,250,.10),transparent 40%),
+ linear-gradient(90deg,rgba(11,6,28,.25),transparent 16%,transparent 84%,rgba(11,6,28,.25));
+ background-size:100% 100%;
+ box-shadow:inset 0 0 90px rgba(12,5,28,.36),inset 0 0 0 1px rgba(255,225,247,.10)
+}
+.ambient{
+ background:
+ radial-gradient(ellipse at 50% 0,rgba(255,223,248,.13),transparent 42%),
+ repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,226,246,.025) 47px,transparent 48px),
+ linear-gradient(90deg,rgba(16,8,34,.16),transparent 12%,transparent 88%,rgba(16,8,34,.16))
+}
+.site-shell:before{
+ content:"";position:fixed;z-index:0;pointer-events:none;inset:9px max(9px,calc((100vw - 710px)/2));
+ border:1px solid rgba(255,226,246,.24);
+ box-shadow:inset 0 0 0 5px rgba(255,224,246,.025),inset 0 0 35px rgba(230,171,239,.08),0 0 22px rgba(235,181,240,.08);
+ border-radius:34px
+}
+.site-shell:after{
+ content:"✧　❀　　　　　　　　　　　　　❀　✧";position:fixed;z-index:0;pointer-events:none;
+ top:15vh;left:0;right:0;text-align:center;color:rgba(255,228,246,.22);
+ font:18px Georgia,serif;letter-spacing:.28em;text-shadow:0 0 18px #efb5ed
+}
+.glass-panel,.feature-card{
+ background-image:linear-gradient(145deg,rgba(255,234,251,.12),transparent 35%,rgba(205,156,232,.07) 72%,rgba(255,221,245,.10));
+ border-color:rgba(255,231,249,.86);
+ box-shadow:0 0 0 1px rgba(255,239,255,.18),0 0 34px rgba(244,177,238,.34),0 18px 46px rgba(5,2,18,.44),inset 0 0 42px rgba(249,211,249,.18)
+}
+.glass-panel:before{border:1px solid rgba(255,238,250,.34);box-shadow:inset 0 0 20px rgba(255,222,247,.06)}
+.feature-card{backdrop-filter:blur(22px)}
+.collection-card{background-image:linear-gradient(145deg,rgba(255,230,249,.14),transparent 36%,rgba(183,129,220,.12)),linear-gradient(145deg,rgba(89,58,112,.88),rgba(30,20,55,.92));border-color:rgba(255,232,250,.68)}
+.bottom-dock{background:linear-gradient(110deg,rgba(32,18,54,.96),rgba(93,54,109,.94),rgba(34,19,56,.96));border-color:#ffe9f8;box-shadow:0 0 0 3px rgba(255,224,249,.1),0 0 34px rgba(242,180,240,.58),inset 0 0 30px rgba(255,222,249,.22)}
+@media(max-width:390px){.site-shell:before{inset:7px 6px;border-radius:26px}.site-shell:after{font-size:14px}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -383,5 +437,5 @@ body:before{background-image:linear-gradient(180deg,rgba(18,9,34,.02),rgba(13,7,
   </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script src="./app.js?v=liwo-collection-live-20261212-2"></script>
+<script src="./app.js?v=liwo-url-ornate-20261212-3"></script>
 </body></html>

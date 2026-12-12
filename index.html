@@ -782,13 +782,13 @@ body:before{
  display:block!important;z-index:2;top:12%;left:-14%;width:clamp(58px,12vw,92px);
  background:radial-gradient(circle at 36% 30%,#fffdf6 0 15%,#f8edf4 38%,#e9dced 68%,rgba(220,202,231,.58) 100%);
  box-shadow:0 0 18px 7px rgba(255,239,249,.28),0 0 48px 18px rgba(238,216,245,.2);
- animation:moonAcrossSky 36s linear infinite!important;
+ animation:moonAcrossSky 72s linear infinite!important;
 }
 @keyframes moonAcrossSky{
  0%{left:-14%;top:14%;opacity:0;transform:scale(.84)}
- 8%{opacity:1}
- 88%{left:108%;top:5%;opacity:1;transform:scale(1.06)}
- 100%{left:112%;top:4%;opacity:0;transform:scale(.9)}
+ 5%{opacity:1}
+ 43%{left:108%;top:5%;opacity:1;transform:scale(1.06)}
+ 49%,100%{left:112%;top:4%;opacity:0;transform:scale(.9)}
 }
 .moving-cloud{
  position:absolute;z-index:2;left:-35%;width:clamp(130px,34vw,250px);height:38px;
@@ -797,8 +797,8 @@ body:before{
  radial-gradient(ellipse at 48% 45%,rgba(255,252,255,.9) 0 30%,transparent 56%),
  radial-gradient(ellipse at 72% 68%,rgba(255,248,255,.78) 0 24%,transparent 50%);
 }
-.cloud-one{top:17%;animation:cloudAcrossSky 36s linear infinite}
-.cloud-two{top:28%;width:clamp(100px,27vw,205px);animation:cloudAcrossSky 36s linear -18s infinite;transform:scale(.78)}
+.cloud-one{top:17%;animation:cloudAcrossSky 72s linear infinite}
+.cloud-two{top:28%;width:clamp(100px,27vw,205px);animation:cloudAcrossSky 72s linear -36s infinite;transform:scale(.78)}
 @keyframes cloudAcrossSky{
  0%,42%{left:-35%;opacity:0}
  48%{opacity:.0}

@@ -1,0 +1,91 @@
+const SUPABASE_URL="https://ocviwpyfcfqcegeprnqb.supabase.co";
+const SUPABASE_KEY="sb_publishable_-oEMz9nVKncU6UCAxt6XDg_TRfopUNd";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let isAdmin=false,allSites=[];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
+function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modalBackdrop").classList.add("open")}
+function closeModal(){$("modalBackdrop").classList.remove("open")}
+$("modalClose").addEventListener("click",closeModal);
+$("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal()});
+function goTo(id){const el=$(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});document.querySelectorAll(".nav-tile").forEach(x=>x.classList.toggle("active",x.dataset.target===id));document.querySelectorAll(".dock-item").forEach(x=>x.classList.toggle("active",x.dataset.target===id))}
+function emptyRow(){return '<div class="empty-state"><span class="empty-star">✧</span><strong>新的故事，从这里开始</strong><span>暂时还没有收录站点，欢迎提交第一个好用的工具。</span></div>'}
+function renderSites(rows){
+ const host=$("recentList");
+ if(!rows.length){host.innerHTML=emptyRow();$("latestCount").textContent="0";return}
+ $("latestCount").textContent=String(Math.min(rows.length,10));
+ host.innerHTML=rows.slice(0,5).map(row=>{
+  const thumb=row.icon_url?'<img class="site-thumb" src="'+esc(row.icon_url)+'" alt="" loading="lazy" onerror="this.outerHTML=\'<div class="site-thumb placeholder">✧</div>\'">':'<div class="site-thumb placeholder">✧</div>';
+  const date=row.created_at?new Date(row.created_at).toLocaleDateString("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit"}):"";
+  return '<a class="site-row" href="'+esc(row.website_url)+'" target="_blank" rel="noopener noreferrer">'+thumb+'<div class="site-meta"><div class="site-name">'+esc(row.name)+'</div><div class="site-desc">'+esc(row.description||row.category||"值得收藏的好用站点")+'</div></div><span class="site-date">'+date+'</span><span class="new-pill">新收录</span></a>'
+ }).join("");
+}
+async function loadSites(){
+ const {data,error}=await db.from("api_sites").select("id,name,description,website_url,category,icon_url,created_at").eq("status","published").order("created_at",{ascending:false}).limit(10);
+ if(error){console.error(error);renderSites([]);return}
+ allSites=data||[];renderSites(allSites);
+}
+async function loadStats(){
+ const {data,error}=await db.rpc("get_public_stats");
+ if(error){console.warn(error);return}
+ $("statPending").textContent=data.pending??0;$("statChecking").textContent=data.checking??0;$("statDone").textContent=data.done??0;$("statUnavailable").textContent=data.unavailable??0;
+}
+function submitForm(){
+ openModal("推荐站点",'<p class="modal-copy">把你觉得值得收藏的工具分享给大家。审核通过后会出现在站点合集。</p><form class="form-stack" id="submitForm"><label>站点名称<input name="name" maxlength="100" required placeholder="例如：星阑 AI"></label><label>网站地址<input name="website_url" type="url" required placeholder="https://"></label><label>API / 入口地址（选填）<input name="endpoint_url" type="url" placeholder="https://"></label><label>分类<select name="category"><option>AI 工具</option><option>绘图</option><option>视频</option><option>语音</option><option>写作</option><option>其他</option></select></label><label>简单介绍<textarea name="description" maxlength="500" placeholder="介绍一下它的特点"></textarea></label><label>联系方式（选填）<input name="contact" maxlength="120" placeholder="邮箱或社交账号"></label><button class="form-submit" type="submit">提交审核</button></form>');
+ $("submitForm").addEventListener("submit",async e=>{
+  e.preventDefault();const f=new FormData(e.currentTarget);const payload=Object.fromEntries(f.entries());
+  const {error}=await db.from("api_submissions").insert(payload);
+  if(error){toast("提交失败，请稍后重试");console.error(error);return}
+  closeModal();toast("投稿已提交，感谢分享");loadStats();
+ });
+}
+function requestForm(){
+ openModal("蹲站子",'<p class="modal-copy">告诉我们你想找的站点，我们会帮你留意收录。</p><form class="form-stack" id="requestForm"><label>想找的站点名称<input name="site_name" maxlength="100" required placeholder="站点名称或关键词"></label><label>补充说明<textarea name="details" maxlength="500" placeholder="用途、功能或你知道的线索"></textarea></label><label>联系方式（选填）<input name="contact" maxlength="120" placeholder="方便时通知你"></label><button class="form-submit" type="submit">提交蹲站需求</button></form>');
+ $("requestForm").addEventListener("submit",async e=>{
+  e.preventDefault();const payload=Object.fromEntries(new FormData(e.currentTarget).entries());
+  const {error}=await db.from("site_requests").insert(payload);
+  if(error){toast("提交失败，请稍后重试");console.error(error);return}
+  closeModal();toast("需求已记录，我们会留意");loadStats();
+ });
+}
+function searchModal(){
+ openModal("搜索站点",'<input class="search-input" id="siteSearch" placeholder="输入站点名称、分类或关键词" autocomplete="off"><div class="search-results" id="searchResults"><p class="modal-copy">输入关键词开始搜索。</p></div>');
+ const input=$("siteSearch");input.focus();input.addEventListener("input",()=>{
+  const q=input.value.trim().toLowerCase();const found=allSites.filter(x=>(x.name+" "+x.description+" "+x.category).toLowerCase().includes(q));
+  $("searchResults").innerHTML=q?found.map(x=>'<a class="search-result" href="'+esc(x.website_url)+'" target="_blank" rel="noopener">'+esc(x.name)+'<small> · '+esc(x.category||"")+'</small></a>').join("")||'<p class="modal-copy">没有找到匹配站点。</p>':'<p class="modal-copy">输入关键词开始搜索。</p>';
+ });
+}
+function loginModal(){
+ openModal(isAdmin?"管理员中心":"管理员登录",isAdmin?'<p class="modal-copy">管理员已登录。可以新增站点，投稿与蹲站申请会保留在审核列表。</p><form class="form-stack" id="adminSiteForm"><label>站点名称<input name="name" required maxlength="100"></label><label>网站地址<input name="website_url" type="url" required placeholder="https://"></label><label>分类<select name="category"><option>AI 工具</option><option>绘图</option><option>视频</option><option>语音</option><option>写作</option><option>其他</option></select></label><label>简介<textarea name="description" maxlength="500"></textarea></label><label>缩略图地址（选填）<input name="icon_url" type="url" placeholder="https://"></label><button class="form-submit">发布站点</button></form><button class="outline-action" id="signOutBtn">退出管理员</button>':'<p class="modal-copy">此入口仅供站点管理员使用。</p><form class="form-stack" id="loginForm"><label>管理员邮箱<input name="email" type="email" required autocomplete="username"></label><label>密码<input name="password" type="password" required autocomplete="current-password"></label><button class="form-submit">登录</button></form>');
+ if(isAdmin){
+  $("adminSiteForm").addEventListener("submit",async e=>{e.preventDefault();const payload=Object.fromEntries(new FormData(e.currentTarget).entries());const {error}=await db.from("api_sites").insert({...payload,status:"published"});if(error){toast("发布失败");console.error(error);return}closeModal();toast("站点已发布");loadSites();loadStats()});
+  $("signOutBtn").addEventListener("click",async()=>{await db.auth.signOut();isAdmin=false;closeModal();toast("已退出")});
+ }else{
+  $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const {error}=await db.auth.signInWithPassword({email:f.get("email"),password:f.get("password")});if(error){toast("登录失败，请检查账号密码");return}await checkAdmin();if(!isAdmin){await db.auth.signOut();toast("此账号没有管理员权限");return}loginModal()});
+ }
+}
+async function checkAdmin(){
+ const {data:{user}}=await db.auth.getUser();if(!user){isAdmin=false;return}
+ const [a,s]=await Promise.all([db.from("api_admins").select("user_id").eq("user_id",user.id).maybeSingle(),db.from("site_admins").select("user_id").eq("user_id",user.id).maybeSingle()]);
+ isAdmin=!!(a.data||s.data);
+}
+function simpleModal(title,body){openModal(title,'<div class="modal-copy">'+body+'</div>')}
+document.addEventListener("click",e=>{
+ const target=e.target.closest("[data-target]");if(target){e.preventDefault();goTo(target.dataset.target);return}
+ const action=e.target.closest("[data-action]")?.dataset.action;
+ if(action==="submit")submitForm();
+ else if(action==="request")requestForm();
+ else if(action==="guide")simpleModal("使用指南","浏览站点合集，点击站点卡片即可访问。发现好用的工具，可以通过「推荐站点」提交；暂未收录的工具，可以通过「蹲站子」告诉我们。所有投稿经管理员核实后发布。");
+ else if(action==="about")simpleModal("关于梨涡","梨涡 · API 合集，收集值得收藏的 AI、创作与效率工具。希望每一次灵感，都能在这里找到回响。");
+ else if(action==="my-submissions")simpleModal("我的投稿","投稿提交后会进入审核队列。当前版本先开放投稿与需求登记；个人投稿查询入口将在下一阶段接入。");
+});
+$("searchBtn").addEventListener("click",searchModal);
+$("userBtn").addEventListener("click",async()=>{await checkAdmin();loginModal()});
+$("dockUser").addEventListener("click",async()=>{await checkAdmin();loginModal()});
+$("noticeBtn").addEventListener("click",()=>simpleModal("消息通知","目前没有新的系统通知。"));
+$("menuBtn").addEventListener("click",()=>simpleModal("快速导航","使用页面中的八宫格导航，快速前往站点合集、最近收录、推荐站点、蹲站子与投稿进度。"));
+$("moonBtn")?.addEventListener("click",()=>{});
+document.querySelectorAll(".moon-btn").forEach(x=>x.addEventListener("click",()=>toast("当前为固定黑夜主题")));
+db.auth.onAuthStateChange(()=>checkAdmin());
+Promise.all([loadSites(),loadStats(),checkAdmin()]);

@@ -213,7 +213,7 @@ document.addEventListener("click",async e=>{
  const target=e.target.closest("[data-target]");if(target){e.preventDefault();goTo(target.dataset.target);return}
  const action=e.target.closest("[data-action]")?.dataset.action;
  if(action==="submit")submitForm();
- else if(action==="inbox"){if(isAdmin)loadAdminSubmissions();}
+ else if(action==="inbox"){if(isAdmin){openModal("收到的投稿",'<div id="adminSubmissions" class="admin-submissions"></div>');loadAdminSubmissions();}}
  else if(action==="request")requestForm();
  else if(action==="guide")simpleModal("使用指南","浏览站点合集，点击站点卡片即可访问。发现好用的工具，可以通过「推荐站点」提交；暂未收录的工具，可以通过「蹲站子」告诉我们。所有投稿经管理员核实后发布。");
  else if(action==="about")simpleModal("关于梨涡","梨涡 · API 合集，收集值得收藏的 AI、创作与效率工具。希望每一次灵感，都能在这里找到回响。");

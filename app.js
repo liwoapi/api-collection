@@ -41,8 +41,16 @@ function renderCollection(){
 function renderSites(rows){
  const host=$("recentList");
  if(!host)return;
- $("latestCount").textContent="0";
- host.innerHTML='<div class="empty-state"><span class="empty-star">✧</span><strong>新的故事，从这里开始</strong><span>最近收录暂作留白，期待下一次相逢。</span></div>';
+ const recent=(Array.isArray(rows)?rows:[]).slice().sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,6);
+ $("latestCount").textContent=String(recent.length);
+ if(!recent.length){host.innerHTML=emptyRow();return}
+ host.innerHTML=recent.map(row=>{
+  const thumb=row.icon_url?'<img class="site-thumb" src="'+esc(row.icon_url)+'" alt="" loading="lazy">':'<div class="site-thumb placeholder">✧</div>';
+  const date=row.created_at?new Date(row.created_at).toLocaleDateString("zh-CN",{month:"2-digit",day:"2-digit"}):"新收录";
+  const signup=row.website_url?'<a class="collection-link signup-link" href="'+esc(row.website_url)+'" target="_blank" rel="noopener noreferrer">注册 ↗</a>':'';
+  const endpoint=row.endpoint_url?'<a class="collection-link endpoint-link" href="'+esc(row.endpoint_url)+'" target="_blank" rel="noopener noreferrer">URL ↗</a>':'';
+  return '<article class="site-row">'+thumb+'<div class="site-meta"><div class="site-name">'+esc(row.name)+'</div><div class="site-desc">'+esc(row.description||"暂无补充说明")+'</div><div class="collection-links">'+signup+endpoint+'</div></div><time class="site-date">'+date+'</time></article>';
+ }).join("");
 }
 
 async function loadSites(){
@@ -150,8 +158,6 @@ document.addEventListener("click",e=>{
 $("searchBtn").addEventListener("click",searchModal);
 $("collectionSearch")?.addEventListener("input",e=>{collectionQuery=e.target.value;renderCollection()});
 $("collectionCategories")?.addEventListener("click",e=>{const chip=e.target.closest("[data-category]");if(!chip)return;activeCategory=chip.dataset.category;renderCollection()});
-$("heroFilters")?.addEventListener("click",e=>{const chip=e.target.closest("[data-category]");if(!chip)return;activeCategory=chip.dataset.category;renderCollection();$("collection")?.scrollIntoView({behavior:"smooth",block:"start"})});
-$("heroSearch")?.addEventListener("input",e=>{collectionQuery=e.target.value;const target=$("collectionSearch");if(target)target.value=collectionQuery;renderCollection()});
 $("userBtn").addEventListener("click",async()=>{await checkAdmin();loginModal()});
 $("dockUser").addEventListener("click",async()=>{await checkAdmin();loginModal()});
 $("noticeBtn").addEventListener("click",()=>simpleModal("消息通知","目前没有新的系统通知。"));

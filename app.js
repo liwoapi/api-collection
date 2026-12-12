@@ -183,7 +183,7 @@ async function loadAdminSiteRequests(){
 }
 async function loadAdminSubmissionCount(){
  const {count,error}=await db.from("api_submissions").select("id",{count:"exact",head:true}).eq("status","pending");
- const el=$("pendingSubmissionCount");if(el)el.textContent=error?"（读取失败）":"（待处理 "+(count||0)+"）";
+ const el=$("adminInboxCount");if(el)el.textContent=error?"待处理数量读取失败":"待处理 "+(count||0)+" 条";
 }
 async function loadAdminSubmissions(){
  if(!isAdmin)return;

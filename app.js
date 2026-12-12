@@ -160,7 +160,7 @@ function simpleModal(title,body){openModal(title,'<div class="modal-copy">'+body
 document.addEventListener("click",async e=>{
  const editSubmission=e.target.closest("[data-edit-submission]");
  if(editSubmission&&isAdmin){
-  const {data:row,error}=await db.from("api_submissions").select("id,name,website_url,endpoint_url").eq("id",editSubmission.dataset.editSubmission).single();
+  const {data:row,error}=await db.from("api_submissions").select("id,name,website_url,endpoint_url,status").eq("id",editSubmission.dataset.editSubmission).single();
   if(error||!row){toast("读取投稿失败："+(error?.message||"记录不存在"));return}
   if(row.status&&row.status!=="pending"){toast("只能修改待审核投稿");return}
   const website=window.prompt("修改站点官网链接：",row.website_url||"");

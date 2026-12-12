@@ -1032,6 +1032,94 @@ body[data-theme="day"] .dreamscape .water-glint{stroke:#fff8e8;opacity:.8}
 body[data-theme="day"] .dreamscape .lotus{stroke:#fff3e8;opacity:.88}
 body[data-theme="night"] .dreamscape .day-sun{display:none}
 body[data-theme="night"] .dreamscape .lotus{stroke:#e9c7f1}
+
+/* === Pear Blossom Palace: maximalist day/night art direction === */
+:root{--ornate-gold:#e9c58f;--ornate-pink:#f1c5e4;--ornate-violet:#c9a4e8}
+body{background-attachment:fixed!important}
+.dreamscape{z-index:0!important}
+.dreamscape:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,8,36,.08),transparent 24%,rgba(15,12,40,.2) 78%,rgba(9,15,37,.42));pointer-events:none}
+.shell{max-width:1180px!important;padding:18px 22px 100px!important}
+.hero{min-height:300px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:55px 28px 34px!important;border-radius:30px!important;overflow:hidden;background:linear-gradient(135deg,rgba(36,23,66,.48),rgba(62,39,86,.28),rgba(29,28,63,.48))!important;border:1px solid rgba(255,226,249,.8)!important;box-shadow:0 0 0 2px rgba(255,255,255,.2),0 0 0 7px rgba(226,175,231,.12),0 20px 65px rgba(14,8,38,.36),inset 0 0 50px rgba(255,215,247,.15)!important;backdrop-filter:blur(12px) saturate(1.35)!important}
+.hero:before{content:"";position:absolute;inset:8px;border:1px solid rgba(255,224,249,.42);border-radius:23px;pointer-events:none;box-shadow:inset 0 0 30px rgba(255,219,249,.12)}
+.hero:after{content:"✧　❀　✧";right:18px;top:auto;bottom:10px;font-family:serif;font-size:27px;letter-spacing:18px;color:rgba(255,225,249,.55);text-shadow:0 0 16px #f7c9f3}
+.hero-bloom{width:min(48%,470px)!important;height:300px!important;right:-6px!important;top:-16px!important;opacity:.75!important}
+.hero h1{font-size:clamp(36px,6vw,58px)!important;letter-spacing:.12em!important;text-shadow:0 3px 0 rgba(52,22,67,.35),0 0 18px rgba(255,202,245,.9),0 0 42px rgba(232,156,232,.58)!important}
+.hero .eyebrow{letter-spacing:.38em!important;font-size:11px!important}
+.hero p{font-family:serif;letter-spacing:.16em;text-shadow:0 1px 9px rgba(20,10,34,.7)}
+.stats{gap:clamp(24px,6vw,76px)!important;margin-top:22px!important}
+.stat{min-width:92px;padding:9px 17px!important;border:1px solid rgba(255,224,248,.32)!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.035))!important;box-shadow:inset 0 0 18px rgba(255,255,255,.08),0 6px 18px rgba(12,8,34,.16)!important}
+.dream-nav{margin:14px 0 18px!important;padding:10px!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;border:1px solid rgba(255,226,249,.84)!important;border-radius:27px!important;background:linear-gradient(145deg,rgba(48,31,76,.76),rgba(39,34,75,.68))!important;box-shadow:0 0 0 3px rgba(255,255,255,.12),0 12px 38px rgba(15,8,37,.3),inset 0 0 36px rgba(246,193,239,.14)!important;backdrop-filter:blur(18px) saturate(1.3)!important}
+.dream-nav-item{min-height:78px!important;border:1px solid rgba(255,226,248,.15)!important;border-radius:14px!important;font-family:serif!important;font-size:15px!important;letter-spacing:.06em!important}
+.dream-nav-item span{display:block!important;font-size:27px!important;margin-bottom:2px!important}
+.toolbar,.filterbar{border:1px solid rgba(255,227,248,.36)!important;border-radius:18px!important;padding:10px 13px!important;background:rgba(42,34,68,.55)!important;backdrop-filter:blur(14px)!important;box-shadow:0 8px 26px rgba(12,8,34,.16)!important}
+.searchbox input{background:rgba(255,255,255,.88)!important;border:1px solid rgba(255,255,255,.8)!important;border-radius:999px!important;padding:12px 18px!important}
+.feature-grid{grid-template-columns:minmax(0,1.28fr) minmax(280px,.92fr)!important;gap:18px!important;margin-top:18px!important}
+.community-section,.community-aside,.progress-panel{border-radius:27px!important;padding:22px!important;overflow:hidden!important}
+.community-section:after,.community-aside:after,.progress-panel:after{content:"✧　❀　✧";position:absolute;right:18px;bottom:8px;font-size:20px;letter-spacing:10px;color:rgba(255,223,248,.48);pointer-events:none}
+.community-title{position:relative;z-index:1;margin-bottom:14px!important}
+.community-title h2,.progress-heading{font-family:"Songti SC",STSong,serif!important;font-size:30px!important;letter-spacing:.14em!important}
+.section-kicker{letter-spacing:.25em!important}
+.update-list{position:relative;z-index:1}
+.update-item{padding:11px 7px!important;border-bottom:1px solid rgba(255,228,248,.2)!important;gap:12px!important}
+.update-mark{width:54px!important;height:43px!important;border-radius:12px!important;display:grid!important;place-items:center!important;font-size:22px!important;background:linear-gradient(145deg,rgba(255,221,248,.34),rgba(181,144,223,.25))!important;border:1px solid rgba(255,235,251,.55)!important;box-shadow:inset 0 0 14px rgba(255,255,255,.22),0 4px 13px rgba(10,7,30,.2)!important}
+.updates-foot{margin-top:12px!important}
+.community-aside{display:flex;flex-direction:column;gap:13px!important}
+.community-card{min-height:142px!important;border-radius:21px!important;padding:18px!important;overflow:hidden!important}
+.community-card h3{font-family:serif!important;font-size:24px!important;letter-spacing:.1em!important}
+.community-card p{max-width:240px;line-height:1.7!important}
+.community-card-icon{font-size:28px!important}
+.card-flower,.card-moon{font-size:64px!important;opacity:.55!important;right:12px!important;top:8px!important}
+.community-note{padding:13px 15px!important;border-radius:16px!important;border:1px solid rgba(255,226,248,.28)!important;background:rgba(255,255,255,.07)!important}
+.progress-panel{margin-top:18px!important}
+.progress-heading{display:flex;justify-content:center;align-items:baseline;gap:10px!important}
+.progress-grid{gap:8px!important}
+.progress-cell{min-height:88px!important;border-radius:18px!important;padding:12px 7px!important;box-shadow:inset 0 0 18px rgba(255,255,255,.08)!important}
+.sectionhead{margin:28px 0 14px!important;padding:14px 20px!important;border-radius:18px!important;background:linear-gradient(110deg,rgba(54,35,78,.76),rgba(48,42,83,.64))!important;border:1px solid rgba(255,227,249,.5)!important;color:#fff0fb!important}
+.grid{gap:16px!important}
+.card{border-radius:22px!important;padding:18px!important;border:1px solid rgba(255,229,249,.55)!important;box-shadow:0 12px 32px rgba(10,7,30,.22),inset 0 0 22px rgba(255,255,255,.1)!important;backdrop-filter:blur(15px)!important}
+.mobile-dock{max-width:690px!important;left:50%!important;transform:translateX(-50%)!important;bottom:max(10px,env(safe-area-inset-bottom))!important;width:calc(100% - 28px)!important;border-radius:30px!important;padding:9px 10px!important;backdrop-filter:blur(22px) saturate(1.4)!important}
+.dock-item{font-family:serif!important;letter-spacing:.05em!important}
+body[data-theme="night"]{--ink:#fff0fb;--muted:#d3bfdc;--line:rgba(255,220,248,.25);--shadow:0 20px 55px rgba(5,3,22,.4);background:#17132f!important;color:#fff0fb!important}
+body[data-theme="night"] .hero,body[data-theme="night"] .community-section,body[data-theme="night"] .community-aside,body[data-theme="night"] .progress-panel{background:linear-gradient(145deg,rgba(38,26,69,.83),rgba(30,28,63,.76),rgba(61,38,83,.72))!important;border-color:rgba(255,222,250,.8)!important}
+body[data-theme="night"] .dream-nav,body[data-theme="night"] .mobile-dock{background:linear-gradient(135deg,rgba(50,32,79,.94),rgba(28,29,64,.94),rgba(66,42,87,.92))!important}
+body[data-theme="night"] .community-card{background:linear-gradient(135deg,rgba(120,78,143,.65),rgba(46,36,79,.82))!important}
+body[data-theme="night"] .update-item strong,body[data-theme="night"] .community-title h2,body[data-theme="night"] .progress-heading{color:#fff0fb!important}
+body[data-theme="day"]{--ink:#694b68;--muted:#92768d;--line:rgba(179,133,164,.28);--shadow:0 18px 44px rgba(123,91,129,.15);background:#c7dfe9!important;color:#694b68!important}
+body[data-theme="day"] .dreamscape{opacity:1!important;filter:saturate(1.15) brightness(1.2)!important}
+body[data-theme="day"] .dreamscape:after{background:linear-gradient(180deg,rgba(255,249,246,.04),rgba(255,245,245,.02) 42%,rgba(194,194,220,.12) 78%,rgba(114,151,164,.2))}
+body[data-theme="day"] .hero,body[data-theme="day"] .community-section,body[data-theme="day"] .community-aside,body[data-theme="day"] .progress-panel{background:linear-gradient(145deg,rgba(255,250,252,.84),rgba(249,224,237,.72),rgba(226,224,246,.72))!important;border:1px solid rgba(255,255,255,.94)!important;box-shadow:0 0 0 2px rgba(255,255,255,.3),0 15px 42px rgba(104,79,122,.17),inset 0 0 32px rgba(255,255,255,.6)!important;color:#694b68!important}
+body[data-theme="day"] .hero h1{color:#784f73!important;text-shadow:0 2px 0 #fff,0 0 20px rgba(255,255,255,.9)!important}
+body[data-theme="day"] .dream-nav,body[data-theme="day"] .mobile-dock{background:linear-gradient(135deg,rgba(255,248,252,.92),rgba(244,222,240,.88),rgba(223,225,245,.9))!important;border-color:#fff!important;box-shadow:0 0 0 2px rgba(255,255,255,.55),0 12px 34px rgba(104,79,122,.18),inset 0 0 25px #fff!important}
+body[data-theme="day"] .dream-nav-item{color:#694b68!important;border-color:rgba(155,110,149,.22)!important}
+body[data-theme="day"] .dream-nav-item span{color:#a45f91!important}
+body[data-theme="day"] .dream-nav-item.active{background:radial-gradient(ellipse,rgba(255,255,255,.98),rgba(247,202,224,.7))!important;box-shadow:0 0 18px rgba(232,163,207,.42)!important}
+body[data-theme="day"] .community-card{background:linear-gradient(130deg,rgba(255,235,243,.94),rgba(222,222,245,.88))!important;border-color:#fff!important;box-shadow:inset 0 0 22px #fff,0 8px 22px rgba(123,91,129,.12)!important}
+body[data-theme="day"] .community-card h3,body[data-theme="day"] .community-card p,body[data-theme="day"] .update-item strong,body[data-theme="day"] .progress-heading,body[data-theme="day"] .progress-cell strong{color:#694b68!important;text-shadow:0 1px 8px #fff!important}
+body[data-theme="day"] .community-note,body[data-theme="day"] .progress-cell{background:rgba(255,255,255,.5)!important;border-color:rgba(169,128,164,.32)!important}
+body[data-theme="day"] .sectionhead{background:linear-gradient(110deg,rgba(255,248,251,.9),rgba(235,222,245,.88))!important;color:#694b68!important;border-color:#fff!important}
+body[data-theme="day"] .card{background:linear-gradient(145deg,rgba(255,252,253,.91),rgba(241,225,241,.82))!important;color:#694b68!important;border-color:#fff!important}
+body[data-theme="day"] .toolbar,body[data-theme="day"] .filterbar{background:rgba(255,248,252,.78)!important;border-color:#fff!important}
+body[data-theme="day"] .dock-item{color:#765579!important}
+body[data-theme="day"] .dreamscape .day-sun{display:block!important;opacity:1!important}
+body[data-theme="day"] .dreamscape .night-stars{display:none!important}
+@media(max-width:760px){
+ .shell{padding:10px 10px 104px!important}
+ .hero{min-height:245px!important;padding:43px 14px 24px!important;border-radius:24px!important}
+ .hero h1{font-size:34px!important;letter-spacing:.06em!important}
+ .hero-bloom{width:68%!important;right:-28px!important;top:-15px!important}
+ .dream-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important;padding:7px!important;border-radius:22px!important}
+ .dream-nav-item{min-height:72px!important;font-size:13px!important;padding:7px 2px!important}
+ .dream-nav-item span{font-size:24px!important}
+ .feature-grid{grid-template-columns:1fr!important;gap:13px!important}
+ .community-section,.community-aside,.progress-panel{padding:15px!important;border-radius:22px!important}
+ .community-title h2,.progress-heading{font-size:25px!important}
+ .community-card{min-height:128px!important}
+ .progress-cell{min-height:80px!important}
+ .progress-cell small{font-size:10px!important}
+ .mobile-dock{width:calc(100% - 20px)!important;bottom:max(7px,env(safe-area-inset-bottom))!important}
+}
+@media(min-width:761px){.community-aside{display:grid!important;grid-template-columns:1fr 1fr!important;align-content:start}.aside-heading,.community-note{grid-column:1/-1}.community-card{min-height:180px!important}}
+
 </style>
 </head>
 <body><div class="dreamscape" aria-hidden="true"><svg viewBox="0 0 1440 2400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">

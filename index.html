@@ -840,6 +840,84 @@ body[data-theme="day"] .community-card h3,body[data-theme="day"] .community-card
  .mobile-dock{left:10px!important;right:10px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important}
 }
 @media(min-width:761px){.feature-grid{grid-template-columns:1.5fr 1fr!important}.community-aside{grid-template-columns:1fr 1fr!important}.aside-heading,.community-note{grid-column:1/-1!important}}
+
+/* Final visual polish: keep blossoms atmospheric, never over content */
+html,body{background:#19152f!important}
+body{
+ background:
+  radial-gradient(ellipse at 50% 3%,rgba(255,224,247,.34),transparent 27%),
+  radial-gradient(ellipse at 8% 18%,rgba(184,128,205,.25),transparent 30%),
+  radial-gradient(ellipse at 95% 40%,rgba(120,110,190,.24),transparent 32%),
+  linear-gradient(180deg,#28203f 0%,#211c3b 48%,#121d36 100%)!important;
+ background-attachment:fixed!important
+}
+.dreamscape{z-index:0!important;opacity:.92!important}
+.dreamscape svg{filter:saturate(1.28) contrast(1.08)}
+/* Falling petals belong to the scenery layer, not the foreground */
+.petals-layer{z-index:1!important;opacity:.2!important}
+.falling-petal{opacity:.18!important;filter:blur(.15px) drop-shadow(0 0 5px rgba(255,221,248,.3))!important}
+.falling-petal:nth-child(5n){opacity:.1!important}
+.sparkle-field{z-index:1!important;opacity:.72!important}
+.shell{z-index:2!important}
+.hero{
+ position:relative!important;overflow:hidden!important;
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(255,235,250,.16),transparent 50%),
+  linear-gradient(180deg,rgba(34,26,58,.34),rgba(35,27,59,.6))!important;
+ border:1px solid rgba(255,220,250,.46)!important;
+ box-shadow:0 0 42px rgba(225,160,236,.2),inset 0 0 35px rgba(255,223,250,.12)!important
+}
+.hero:before{border-color:rgba(255,227,249,.3)!important;box-shadow:inset 0 0 18px rgba(255,218,248,.08)}
+.hero:after{
+ content:"";position:absolute!important;display:block!important;
+ width:clamp(105px,32vw,210px)!important;height:clamp(105px,32vw,210px)!important;
+ right:8%!important;top:2%!important;border-radius:50%;
+ background:radial-gradient(circle at 42% 38%,#fff9ed 0%,#f6e5e8 43%,rgba(236,195,224,.72) 57%,rgba(218,177,222,.12) 72%,transparent 75%)!important;
+ box-shadow:0 0 35px rgba(255,223,245,.42),0 0 100px rgba(222,171,235,.26)!important;
+ filter:none!important;z-index:0!important;pointer-events:none
+}
+.hero h1,.hero p,.eyebrow,.stats{position:relative;z-index:2!important}
+.hero-bloom{z-index:1!important;opacity:.85!important;filter:drop-shadow(0 0 18px rgba(255,201,244,.72))!important}
+.dream-nav{position:relative!important;z-index:2!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;overflow:hidden}
+.dream-nav-item{display:flex!important;visibility:visible!important;min-width:0!important}
+.dream-nav-item:nth-child(n+5){display:flex!important}
+.dream-nav-item span{filter:drop-shadow(0 0 7px rgba(255,194,242,.8))}
+.community-section,.community-aside,.progress-panel{
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(246,201,242,.12),transparent 55%),
+  linear-gradient(145deg,rgba(48,34,74,.78),rgba(27,31,60,.82))!important;
+ border:1px solid rgba(255,218,249,.58)!important;
+ box-shadow:0 0 28px rgba(210,147,231,.16),inset 0 0 26px rgba(255,224,249,.08),0 18px 45px rgba(8,7,26,.22)!important;
+ backdrop-filter:blur(20px) saturate(1.3)!important
+}
+.community-title h2,.progress-heading{ text-shadow:0 0 16px rgba(255,192,239,.55)!important}
+.update-item{border-color:rgba(250,218,248,.28)!important}
+.update-item:before{background:
+ radial-gradient(circle at 50% 42%,rgba(255,255,255,.7),transparent 28%),
+ linear-gradient(145deg,#e8c5ed,#8b77b7 52%,#f3c8e6)!important;
+ box-shadow:0 0 18px rgba(242,192,245,.3),inset 0 0 10px rgba(255,255,255,.4)!important
+}
+.community-card{
+ background:
+  radial-gradient(circle at 88% 12%,rgba(255,226,247,.2),transparent 42%),
+  linear-gradient(145deg,rgba(112,77,137,.68),rgba(38,34,68,.82))!important;
+ border-color:rgba(255,222,249,.58)!important;
+ box-shadow:inset 0 0 22px rgba(255,221,249,.1),0 0 20px rgba(224,165,237,.12)!important
+}
+.community-card:before{content:"";position:absolute;inset:5px;border:1px solid rgba(255,232,250,.2);border-radius:14px;pointer-events:none}
+.glow-button{box-shadow:0 0 24px rgba(255,200,246,.52),0 0 4px #fff,inset 0 1px 5px #fff!important}
+.mobile-dock{backdrop-filter:blur(24px) saturate(1.5)!important}
+@media(max-width:760px){
+ .hero{min-height:255px!important;border-radius:0 0 30px 30px!important}
+ .hero:after{right:12%!important;top:4%!important;width:118px!important;height:118px!important}
+ .hero h1{font-size:clamp(31px,8vw,40px)!important;letter-spacing:.1em!important}
+ .hero-bloom{width:70%!important;right:-20px!important;top:-5px!important}
+ .dream-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important;min-height:172px!important}
+ .dream-nav-item{min-height:76px!important}
+ .community-card{min-height:172px!important}
+ .petals-layer{opacity:.12!important}
+ .falling-petal{opacity:.1!important}
+}
 </style>
 </head>
 <body><div class="dreamscape" aria-hidden="true"><svg viewBox="0 0 1440 2400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">

@@ -80,7 +80,51 @@ body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;back
 .new-pill{align-self:center;white-space:nowrap;text-decoration:none}
 @media(max-width:390px){.collection-card{grid-template-columns:42px minmax(0,1fr);gap:8px;padding:9px}.collection-thumb{width:42px;height:42px}.collection-link{font-size:9px;padding:4px 6px}}
 
-</style>
+
+/* Pear Blossom maximalist art direction */
+:root{--ink:#fff8ff;--muted:#e4d5ee;--pink:#f7c9ed;--violet:#cbb4f3;--gold:#f8e4c5}
+body{background:#171329;letter-spacing:.035em}
+body:before{background:linear-gradient(180deg,rgba(21,15,42,.16),rgba(20,15,40,.48)),url("./assets/night-garden.webp?v=485d44e") center top/cover fixed no-repeat;filter:saturate(1.12) brightness(1.08)}
+body:after{background:radial-gradient(ellipse at 50% 8%,rgba(240,212,255,.16),transparent 44%),linear-gradient(90deg,rgba(12,8,29,.3),transparent 20%,transparent 80%,rgba(12,8,29,.3))}
+.site-shell{max-width:650px;padding:0 13px 120px}
+.hero{height:74px;margin-bottom:12px;border:0;background:linear-gradient(180deg,rgba(28,20,51,.5),rgba(28,20,51,.08));box-shadow:none}
+.brand{display:none}.hero-top{top:13px}.hero:after{display:none}
+.hero:before{inset:0;background:radial-gradient(ellipse at 50% 0,rgba(246,219,255,.2),transparent 65%)}
+.ornate-dashboard{position:relative;overflow:hidden;margin:0 0 18px;padding:25px 18px 17px;text-align:center;border-radius:29px;border:1px solid rgba(255,231,252,.78);background:linear-gradient(145deg,rgba(221,205,241,.34),rgba(115,92,151,.35) 32%,rgba(37,29,65,.82) 72%,rgba(88,63,115,.64));box-shadow:0 0 0 1px rgba(255,255,255,.13),0 0 35px rgba(231,190,255,.28),0 18px 42px rgba(5,3,20,.38),inset 0 0 35px rgba(255,232,255,.18);backdrop-filter:blur(22px)}
+.ornate-dashboard:before{content:"";position:absolute;inset:6px;border:1px solid rgba(255,239,255,.28);border-radius:23px;pointer-events:none}
+.ornate-dashboard:after{content:"✧　　　　　　　　　❀　　　　　　　　　✧";position:absolute;left:0;right:0;top:8px;color:rgba(255,237,255,.65);font-size:15px;letter-spacing:.45em;text-shadow:0 0 12px #f5c5f1;pointer-events:none}
+.dashboard-kicker{position:relative;z-index:1;font:9px Georgia,serif;letter-spacing:.32em;color:#f5dfef}
+.ornate-dashboard h1{position:relative;z-index:1;margin:14px 0 5px;font:500 clamp(36px,9vw,51px)/1.2 "Ma Shan Zheng","Noto Serif SC",serif;letter-spacing:.1em;color:#fff8ff;text-shadow:0 2px 2px #55416e,0 0 12px #f8d9fa,0 0 30px rgba(255,221,251,.6)}
+.ornate-dashboard h1 span{font:400 .48em "Noto Serif SC",serif;letter-spacing:.04em}
+.dashboard-subtitle{position:relative;z-index:1;margin:0 0 17px;font-size:12px;letter-spacing:.16em;color:#f1e2f4;text-shadow:0 1px 8px #5c426d}
+.dashboard-stats{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;gap:clamp(17px,7vw,38px);margin:13px 0 18px}
+.dashboard-stats div{display:grid;gap:3px;min-width:60px}.dashboard-stats strong{font:400 29px Georgia,serif;color:#fff7ff;text-shadow:0 0 13px #f5c9f1}.dashboard-stats span{font-size:10px;letter-spacing:.12em;color:#ead9f1}.dashboard-stats i{height:34px;width:1px;background:linear-gradient(transparent,#f5d9f2,transparent)}
+.dashboard-search{position:relative;z-index:1;display:flex;align-items:center;gap:10px;height:45px;padding:0 15px;border:1px solid rgba(255,233,255,.55);border-radius:16px;background:rgba(24,17,45,.54);box-shadow:inset 0 0 18px rgba(240,205,255,.1),0 5px 18px rgba(12,7,29,.18);text-align:left}
+.dashboard-search span{font-size:25px;color:#f8dff4}.dashboard-search input{width:100%;border:0;outline:0;background:transparent;color:#fff7ff;font:12px "Noto Serif SC",serif}.dashboard-search input::placeholder{color:#d9c8e4}
+.dashboard-filters{position:relative;z-index:1;display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:13px 0}
+.dashboard-filters button{padding:7px 12px;border:1px solid rgba(255,230,251,.46);border-radius:22px;background:rgba(37,26,60,.45);color:#f6eafa;font:11px "Noto Serif SC",serif;box-shadow:inset 0 0 10px rgba(255,255,255,.05)}
+.dashboard-filters button.active{background:linear-gradient(110deg,rgba(245,202,242,.42),rgba(180,143,218,.4));border-color:#ffe8fb;box-shadow:0 0 15px rgba(249,203,245,.3);color:white}
+.dashboard-actions{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.dashboard-actions button{min-height:40px;border:1px solid rgba(255,233,251,.7);border-radius:13px;background:linear-gradient(110deg,rgba(235,202,244,.23),rgba(128,96,164,.3));color:#fff6ff;font:12px "Noto Serif SC",serif;box-shadow:inset 0 0 14px rgba(255,255,255,.09),0 4px 13px rgba(10,6,27,.2)}
+.dashboard-ornament{margin-top:13px;color:#f6d8f1;font-size:13px;letter-spacing:.45em;text-shadow:0 0 12px #f5bff0}
+.nav-panel{display:none}
+.section{border-radius:25px;background:linear-gradient(140deg,rgba(213,198,233,.25),rgba(52,40,80,.8) 40%,rgba(42,31,67,.82));border:1px solid rgba(255,230,252,.62);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 12px 30px rgba(5,3,20,.3),inset 0 0 26px rgba(255,226,255,.12);backdrop-filter:blur(20px)}
+.section:before{content:"";position:absolute;inset:5px;border:1px solid rgba(255,237,255,.18);border-radius:20px;pointer-events:none}
+.section-heading h2{font-size:30px;text-shadow:0 0 15px #f4c9ef,0 2px 3px #493454}
+.section-heading p{letter-spacing:.32em;color:#efdaef}
+.latest-pill{border-color:rgba(255,229,251,.55);background:rgba(202,160,218,.2)}
+.recent-panel .empty-state{min-height:130px;border:1px dashed rgba(255,226,249,.36);border-radius:19px;background:linear-gradient(140deg,rgba(234,210,244,.1),rgba(35,25,59,.24));margin-top:8px}
+.recent-panel .outline-action{border-radius:14px}
+.collection-card{border-radius:18px;background:linear-gradient(145deg,rgba(220,197,238,.19),rgba(38,28,62,.8));border-color:rgba(255,231,252,.48);box-shadow:inset 0 0 18px rgba(255,235,255,.08),0 7px 18px rgba(8,5,22,.2)}
+.collection-card:after{content:"";position:absolute;inset:4px;border:1px solid rgba(255,239,255,.12);border-radius:14px;pointer-events:none}
+.collection-card{position:relative}
+.collection-thumb,.site-thumb{border-radius:15px}
+.collection-info strong{font-size:14px}
+.collection-info p{font-size:11px;line-height:1.65}
+.collection-link{border-radius:20px!important}
+.bottom-dock{background:linear-gradient(110deg,rgba(37,27,59,.96),rgba(100,70,119,.92),rgba(37,27,59,.96));border-color:rgba(255,232,252,.8);box-shadow:0 0 30px rgba(237,186,244,.36),inset 0 0 22px rgba(255,236,255,.16)}
+@media(max-width:390px){.ornate-dashboard{padding:23px 12px 15px}.dashboard-stats{gap:15px}.dashboard-stats strong{font-size:25px}.dashboard-filters{gap:5px}.dashboard-filters button{padding:6px 9px;font-size:10px}.section-heading h2{font-size:27px}}
+\n</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -104,7 +148,24 @@ body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;back
 </header>
 
 <main>
-<section class="nav-panel glass-panel" aria-label="主导航">
+
+<section class="ornate-dashboard glass-panel" id="dashboard">
+  <div class="dashboard-kicker">✦ PEAR BLOSSOM · API DIRECTORY ✦</div>
+  <h1>梨涡 <span>· API 合集</span></h1>
+  <p class="dashboard-subtitle">把值得珍藏的灵感，妥帖收于一隅。</p>
+  <div class="dashboard-stats">
+    <div><strong id="dashTotal">109</strong><span>收录站点</span></div>
+    <i></i><div><strong>0</strong><span>我的收藏</span></div>
+    <i></i><div><strong>108</strong><span>可用 API</span></div>
+  </div>
+  <label class="dashboard-search"><span>⌕</span><input id="heroSearch" type="search" placeholder="搜索站点名称、描述或接口地址"></label>
+  <div class="dashboard-filters" id="heroFilters">
+    <button class="active" data-category="全部">全部站点</button><button data-category="有签到">有签到</button><button data-category="无签到">无签到</button><button data-category="有试吃">有试吃</button>
+  </div>
+  <div class="dashboard-actions"><button data-target="recent">✧ 最近收录</button><button data-action="submit">＋ 分享投稿</button></div>
+  <div class="dashboard-ornament">❧　✧　❀　✧　❧</div>
+</section>
+\n<section class="nav-panel glass-panel" aria-label="主导航">
   <button class="nav-tile" data-target="collection"><span class="nav-icon">♧</span><span>站点合集</span></button>
   <button class="nav-tile active" data-target="recent"><span class="nav-icon">★</span><span>最近收录</span></button>
   <button class="nav-tile" data-action="submit"><span class="nav-icon">♙</span><span>社区征集</span></button>
@@ -178,5 +239,5 @@ body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;back
   </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script src="./app.js?v=collection-restored-109-v2"></script>
+<script src="./app.js?v=pear-blossom-maximal-3"></script>
 </body></html>

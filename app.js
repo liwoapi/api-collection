@@ -2,7 +2,7 @@ const SUPABASE_URL="https://ocviwpyfcfqcegeprnqb.supabase.co";
 const SUPABASE_KEY="sb_publishable_-oEMz9nVKncU6UCAxt6XDg_TRfopUNd";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-let isAdmin=false,allSites=[];
+let isAdmin=false,allSites=[],activeCategory='全部',collectionQuery='';
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
 function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modalBackdrop").classList.add("open")}
@@ -11,6 +11,19 @@ $("modalClose").addEventListener("click",closeModal);
 $("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal()});
 function goTo(id){const el=$(id==="collection"?"recent":id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});document.querySelectorAll(".nav-tile").forEach(x=>x.classList.toggle("active",x.dataset.target===id));document.querySelectorAll(".dock-item").forEach(x=>x.classList.toggle("active",x.dataset.target===id))}
 function emptyRow(){return '<div class="empty-state"><span class="empty-star">✧</span><strong>新的故事，从这里开始</strong><span>暂时还没有收录站点，欢迎提交第一个好用的工具。</span></div>'}
+function renderCollection(){
+ const host=$("collectionList"),cats=$("collectionCategories");
+ if(!host)return;
+ const categories=["全部",...new Set(allSites.map(x=>x.category||"其他"))];
+ cats.innerHTML=categories.map(c=>'<button class="category-chip '+(activeCategory===c?'active':'')+'" data-category="'+esc(c)+'">'+esc(c)+'</button>').join("");
+ const q=collectionQuery.trim().toLowerCase();
+ const rows=allSites.filter(x=>(activeCategory==="全部"||(x.category||"其他")===activeCategory)&&(!q||(x.name+" "+x.description+" "+x.category).toLowerCase().includes(q)));
+ $("collectionCount").textContent=String(rows.length);
+ host.innerHTML=rows.length?rows.map(row=>{
+  const thumb=row.icon_url?'<img class="collection-thumb" src="'+esc(row.icon_url)+'" alt="" loading="lazy">':'<div class="collection-thumb placeholder">✧</div>';
+  return '<a class="collection-card" href="'+esc(row.website_url)+'" target="_blank" rel="noopener noreferrer">'+thumb+'<div class="collection-info"><strong>'+esc(row.name)+'</strong><span>'+esc(row.category||"其他")+'</span><p>'+esc(row.description||"值得收藏的好用站点")+'</p></div><span class="collection-arrow">↗</span></a>';
+ }).join(""):'<div class="collection-empty"><span>✧</span><strong>'+(allSites.length?'没有找到符合条件的站点':'站点合集正在重新整理')+'</strong><p>'+(allSites.length?'试试其他分类或关键词。':'目前站点资料库为空。管理员可以登录后重新添加站点，之后会自动显示在这里。')+'</p></div>';
+}
 function renderSites(rows){
  const host=$("recentList");
  if(!rows.length){host.innerHTML=emptyRow();$("latestCount").textContent="0";return}
@@ -22,9 +35,9 @@ function renderSites(rows){
  }).join("");
 }
 async function loadSites(){
- const {data,error}=await db.from("api_sites").select("id,name,description,website_url,category,icon_url,created_at").eq("status","published").order("created_at",{ascending:false}).limit(10);
- if(error){console.error(error);renderSites([]);return}
- allSites=data||[];renderSites(allSites);
+ const {data,error}=await db.from("api_sites").select("id,name,description,website_url,category,icon_url,created_at").eq("status","published").order("created_at",{ascending:false}).limit(500);
+ if(error){console.error(error);allSites=[];renderSites([]);renderCollection();return}
+ allSites=data||[];renderSites(allSites);renderCollection();
 }
 async function loadStats(){
  const {data,error}=await db.rpc("get_public_stats");
@@ -81,6 +94,8 @@ document.addEventListener("click",e=>{
  else if(action==="my-submissions")simpleModal("我的投稿","投稿提交后会进入审核队列。当前版本先开放投稿与需求登记；个人投稿查询入口将在下一阶段接入。");
 });
 $("searchBtn").addEventListener("click",searchModal);
+$("collectionSearch")?.addEventListener("input",e=>{collectionQuery=e.target.value;renderCollection()});
+$("collectionCategories")?.addEventListener("click",e=>{const chip=e.target.closest("[data-category]");if(!chip)return;activeCategory=chip.dataset.category;renderCollection()});
 $("userBtn").addEventListener("click",async()=>{await checkAdmin();loginModal()});
 $("dockUser").addEventListener("click",async()=>{await checkAdmin();loginModal()});
 $("noticeBtn").addEventListener("click",()=>simpleModal("消息通知","目前没有新的系统通知。"));

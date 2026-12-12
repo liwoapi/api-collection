@@ -823,6 +823,25 @@ body:after{
  opacity:.82!important;
 }
 
+
+/* Readability correction: background image only is brightened; restore readable panel surfaces. */
+body:before{
+ background:url("./assets/night-garden.webp?v=485d44e") center top/cover no-repeat!important;
+ filter:saturate(.62) brightness(1.28) contrast(.98)!important;
+}
+body:after{
+ background:linear-gradient(180deg,rgba(18,15,28,.025),rgba(18,15,28,.07))!important;
+ opacity:1!important;
+}
+/* Restore sufficient surface opacity so text and controls remain legible. */
+.glass-panel,.ornate-dashboard,.section.glass-panel,.progress-panel,.recent-panel,.collection-panel,.modal{
+ background:linear-gradient(135deg,rgba(103,88,119,.72),rgba(91,78,110,.66) 48%,rgba(112,94,125,.70))!important;
+ border-color:rgba(255,246,255,.48)!important;
+}
+.feature-card{background:linear-gradient(135deg,rgba(103,88,119,.70),rgba(91,78,110,.64))!important}
+.collection-card{background:linear-gradient(135deg,rgba(78,65,96,.78),rgba(91,77,108,.74))!important}
+.bottom-dock{background:linear-gradient(110deg,rgba(57,50,76,.90),rgba(91,81,111,.88),rgba(57,50,76,.90))!important}
+
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>

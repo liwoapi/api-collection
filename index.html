@@ -963,6 +963,60 @@ body{background:transparent!important;background-color:#17152e!important}
  .dream-nav-item:nth-child(n+5){border-top-color:rgba(255,222,248,.25)!important}
  .hero{background:linear-gradient(145deg,rgba(30,23,54,.28),rgba(53,37,75,.26),rgba(27,24,53,.42))!important}
 }
+
+/* Final scene visibility + paired day/night atmosphere */
+.dreamscape{display:block!important;position:fixed!important;inset:0!important;z-index:0!important;opacity:1!important;filter:none!important;pointer-events:none!important;overflow:hidden!important}
+.dreamscape svg{display:block!important;width:100%!important;height:100%!important;max-width:none!important;transform:none!important;object-fit:cover!important;filter:saturate(1.18) contrast(1.06)!important}
+body[data-theme="night"]{background:linear-gradient(180deg,#17132e 0%,#24203f 48%,#101b34 100%)!important;color:#f7eafa!important}
+body[data-theme="night"] .dreamscape{opacity:1!important;filter:none!important}
+body[data-theme="night"] .dreamscape #sky stop:nth-of-type(1){stop-color:#17132f!important}
+body[data-theme="night"] .dreamscape #sky stop:nth-of-type(2){stop-color:#55466f!important}
+body[data-theme="night"] .dreamscape #sky stop:nth-of-type(3){stop-color:#8b6e91!important}
+body[data-theme="night"] .dreamscape #sky stop:nth-of-type(4){stop-color:#202c4a!important}
+body[data-theme="night"] .dreamscape .moon{display:block!important;fill:url(#moon)!important;filter:drop-shadow(0 0 18px rgba(255,225,239,.9)) drop-shadow(0 0 48px rgba(231,174,239,.65))!important}
+body[data-theme="night"] .dreamscape .distant{fill:#807294!important;opacity:.52!important}
+body[data-theme="night"] .dreamscape .mountain{fill:#35314f!important;opacity:.9!important}
+body[data-theme="night"] .dreamscape .mist{fill:#d6b5dd!important;opacity:.22!important}
+body[data-theme="night"] .dreamscape .branch{stroke:#9d709e!important;stroke-width:11!important}
+body[data-theme="night"] .dreamscape .branch-thin{stroke:#e6b6df!important;stroke-width:4!important}
+body[data-theme="night"] .dreamscape .blossom{fill:#fff0fa!important;stroke:#f7d8f1!important}
+body[data-theme="night"] .dreamscape .blush{fill:#eebcde!important;stroke:#f8d8ee!important}
+body[data-theme="night"] .dreamscape .roof{fill:#1c1935!important;stroke:#d9aee0!important;stroke-width:3!important}
+body[data-theme="night"] .dreamscape .roofline{stroke:#ffe1f7!important;stroke-width:4!important;filter:drop-shadow(0 0 8px #e7a9e8)!important}
+body[data-theme="night"] .dreamscape .water{stroke:#eebff0!important;stroke-width:3!important;opacity:.68!important;filter:drop-shadow(0 0 7px #dba7ec)!important}
+body[data-theme="night"] .dreamscape .lantern{fill:#ffe4ad!important;stroke:#fff0d1!important;filter:drop-shadow(0 0 13px #ffc978)!important}
+body[data-theme="day"]{background:linear-gradient(180deg,#b8d8e7 0%,#f7e9e2 48%,#d6e7dd 100%)!important;color:#60495f!important}
+body[data-theme="day"] .dreamscape{display:block!important;opacity:1!important;filter:saturate(1.08) brightness(1.16)!important}
+body[data-theme="day"] .dreamscape #sky stop:nth-of-type(1){stop-color:#8dc6e3!important}
+body[data-theme="day"] .dreamscape #sky stop:nth-of-type(2){stop-color:#c7e3e8!important}
+body[data-theme="day"] .dreamscape #sky stop:nth-of-type(3){stop-color:#f8d9d4!important}
+body[data-theme="day"] .dreamscape #sky stop:nth-of-type(4){stop-color:#a9cfc1!important}
+body[data-theme="day"] .dreamscape .moon{display:none!important}
+body[data-theme="day"] .dreamscape .distant{fill:#a8c8b9!important;opacity:.66!important}
+body[data-theme="day"] .dreamscape .mountain{fill:#769e91!important;opacity:.56!important}
+body[data-theme="day"] .dreamscape .mist{fill:#fff8ef!important;opacity:.72!important}
+body[data-theme="day"] .dreamscape .branch{stroke:#806c62!important;stroke-width:11!important}
+body[data-theme="day"] .dreamscape .branch-thin{stroke:#b28d7b!important;stroke-width:4!important}
+body[data-theme="day"] .dreamscape .blossom{fill:#fffaf4!important;stroke:#eac8c7!important}
+body[data-theme="day"] .dreamscape .blush{fill:#f2c7d0!important;stroke:#eab4c1!important}
+body[data-theme="day"] .dreamscape .roof{fill:#76665e!important;stroke:#f5dfc5!important;stroke-width:3!important}
+body[data-theme="day"] .dreamscape .roofline{stroke:#fff0d8!important;stroke-width:4!important;filter:drop-shadow(0 0 5px #fff1d8)!important}
+body[data-theme="day"] .dreamscape .water{stroke:#fff7e9!important;stroke-width:4!important;opacity:.88!important}
+body[data-theme="day"] .dreamscape .lantern{fill:#ffe9bd!important;stroke:#d7aa72!important;filter:drop-shadow(0 0 9px #ffe0a8)!important}
+body[data-theme="day"] .hero,body[data-theme="day"] .community-section,body[data-theme="day"] .community-aside,body[data-theme="day"] .progress-panel{background:linear-gradient(145deg,rgba(255,250,251,.78),rgba(246,226,239,.68))!important;border-color:rgba(255,255,255,.86)!important;box-shadow:0 12px 40px rgba(104,91,121,.14),inset 0 0 26px rgba(255,255,255,.4)!important}
+body[data-theme="day"] .dream-nav{background:linear-gradient(145deg,rgba(255,247,252,.82),rgba(224,214,241,.72))!important;border-color:rgba(255,255,255,.92)!important}
+body[data-theme="day"] .dream-nav-item{color:#654a69!important}
+body[data-theme="day"] .dream-nav-item span{color:#986b9b!important;text-shadow:0 0 9px rgba(255,255,255,.9)!important}
+body[data-theme="day"] .community-title h2,body[data-theme="day"] .progress-heading,body[data-theme="day"] .progress-cell strong,body[data-theme="day"] .update-item strong{color:#654d69!important;text-shadow:0 1px 8px #fff!important}
+body[data-theme="day"] .update-item small,body[data-theme="day"] .progress-cell small{color:#8b748d!important}
+body[data-theme="day"] .community-card{background:linear-gradient(145deg,rgba(244,215,235,.86),rgba(199,196,229,.78))!important}
+body[data-theme="day"] .community-card h3,body[data-theme="day"] .community-card p{color:#624c6a!important}
+body[data-theme="day"] .mobile-dock{background:rgba(255,245,252,.88)!important;border-color:#fff!important}
+body[data-theme="day"] .dock-item{color:#715777!important}
+.petals-layer{z-index:1!important;opacity:.16!important}
+.falling-petal{opacity:.18!important}
+@media(max-width:760px){.dreamscape svg{width:100%!important;transform:none!important}.petals-layer{opacity:.12!important}}
+@media(prefers-reduced-motion:reduce){.falling-petal,.ambient-light{animation:none!important}.dreamscape{display:block!important}}
 </style>
 </head>
 <body><div class="dreamscape" aria-hidden="true"><svg viewBox="0 0 1440 2400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">

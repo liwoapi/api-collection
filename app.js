@@ -153,12 +153,28 @@ async function loadAdminSubmissions(){
  const {data,error}=await db.from("api_submissions").select("id,name,website_url,endpoint_url,category,description,contact,status,created_at").order("created_at",{ascending:false}).limit(200);
  if(error){host.innerHTML='<p class="modal-copy">投稿读取失败：'+esc(error.message)+'</p>';return}
  if(!data?.length){host.innerHTML='<p class="modal-copy">目前还没有投稿。</p>';await loadAdminSubmissionCount();return}
- host.innerHTML='<div class="admin-list-head"><strong>收到的投稿</strong><span>共 '+data.length+' 条</span></div>'+data.map(row=>'<article class="admin-submission-card"><div class="admin-submission-head"><strong>'+esc(row.name)+'</strong><span>'+({pending:"待审核",approved:"已收录",rejected:"已拒绝"}[row.status]||esc(row.status))+'</span></div><p>'+esc(row.description||"暂无简介")+'</p><p>分类：'+esc(row.category||"其他")+'</p><p>网站：<a href="'+esc(row.website_url)+'" target="_blank" rel="noopener">'+esc(row.website_url)+'</a></p><p>API：'+(row.endpoint_url?'<a href="'+esc(row.endpoint_url)+'" target="_blank" rel="noopener">'+esc(row.endpoint_url)+'</a>':'未填写')+'</p><p>联系方式：'+esc(row.contact||"未填写")+'</p><small>'+new Date(row.created_at).toLocaleString("zh-CN")+'</small>'+(row.status==="pending"?'<div class="admin-row-actions"><button type="button" class="outline-action" data-approve-submission="'+esc(row.id)+'">审核并收录</button><button type="button" class="outline-action admin-delete" data-reject-submission="'+esc(row.id)+'">拒绝</button></div>':'')+'</article>').join('');
+ host.innerHTML='<div class="admin-list-head"><strong>收到的投稿</strong><span>共 '+data.length+' 条</span></div>'+data.map(row=>'<article class="admin-submission-card"><div class="admin-submission-head"><strong>'+esc(row.name)+'</strong><span>'+({pending:"待审核",approved:"已收录",rejected:"已拒绝"}[row.status]||esc(row.status))+'</span></div><p>'+esc(row.description||"暂无简介")+'</p><p>分类：'+esc(row.category||"其他")+'</p><p>网站：<a href="'+esc(row.website_url)+'" target="_blank" rel="noopener">'+esc(row.website_url)+'</a></p><p>API：'+(row.endpoint_url?'<a href="'+esc(row.endpoint_url)+'" target="_blank" rel="noopener">'+esc(row.endpoint_url)+'</a>':'未填写')+'</p><p>联系方式：'+esc(row.contact||"未填写")+'</p><small>'+new Date(row.created_at).toLocaleString("zh-CN")+'</small>'+(row.status==="pending"?'<div class="admin-row-actions"><button type="button" class="outline-action" data-edit-submission="'+esc(row.id)+'">修改链接</button><button type="button" class="outline-action" data-approve-submission="'+esc(row.id)+'">审核并收录</button><button type="button" class="outline-action admin-delete" data-reject-submission="'+esc(row.id)+'">拒绝</button></div>':'')+'</article>').join('');
  await loadAdminSubmissionCount();
 }
 function simpleModal(title,body){openModal(title,'<div class="modal-copy">'+body+'</div>')}
 document.addEventListener("click",async e=>{
- const approve=e.target.closest("[data-approve-submission]");
+ const editSubmission=e.target.closest("[data-edit-submission]");
+ if(editSubmission&&isAdmin){
+  const {data:row,error}=await db.from("api_submissions").select("id,name,website_url,endpoint_url").eq("id",editSubmission.dataset.editSubmission).single();
+  if(error||!row){toast("读取投稿失败："+(error?.message||"记录不存在"));return}
+  if(row.status&&row.status!=="pending"){toast("只能修改待审核投稿");return}
+  const website=window.prompt("修改站点官网链接：",row.website_url||"");
+  if(website===null)return;
+  const endpoint=window.prompt("修改 API / 接口链接（可留空）：",row.endpoint_url||"");
+  if(endpoint===null)return;
+  const validUrl=v=>!v||/^https?:\/\//i.test(v.trim());
+  if(!validUrl(website)||!validUrl(endpoint)){toast("链接请使用 http:// 或 https:// 开头");return}
+  editSubmission.disabled=true;editSubmission.textContent="保存中…";
+  const {error:saveError}=await db.from("api_submissions").update({website_url:website.trim(),endpoint_url:endpoint.trim()}).eq("id",row.id).eq("status","pending");
+  if(saveError){editSubmission.disabled=false;editSubmission.textContent="修改链接";toast("保存修改失败："+saveError.message);return}
+  toast("投稿链接已更新；审核收录时将使用新链接");await loadAdminSubmissions();return;
+ }
+  const approve=e.target.closest("[data-approve-submission]");
  if(approve&&isAdmin){
   const {data:row,error:readError}=await db.from("api_submissions").select("*").eq("id",approve.dataset.approveSubmission).single();
   if(readError||!row){toast("读取投稿失败："+(readError?.message||"记录不存在"));return}

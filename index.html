@@ -790,8 +790,30 @@ body:after{
  background:radial-gradient(ellipse at 50% 12%,rgba(231,235,244,.035) 0,transparent 44%),linear-gradient(180deg,rgba(24,29,43,.025),rgba(24,29,43,.10) 72%,rgba(20,25,39,.16))!important;
 }
 
+
+/* brightness-and-performance-pass: lift the night scene and reduce mobile GPU work */
+body:before{
+ filter:saturate(.64) brightness(1.24) contrast(.97)!important;
+ background:linear-gradient(180deg,rgba(22,18,34,.025),rgba(22,18,34,.075)),url("./assets/night-garden.webp?v=485d44e") center top/cover no-repeat!important;
+}
+body:after{
+ background:radial-gradient(ellipse at 50% 12%,rgba(245,239,249,.045),transparent 48%),linear-gradient(180deg,rgba(20,18,31,.015),rgba(20,18,31,.055) 72%,rgba(20,18,31,.09))!important;
+ opacity:.72!important;
+}
+/* Backdrop blur and layered glow on many cards were expensive on mobile GPUs. */
+.glass-panel,.ornate-dashboard,.section.glass-panel,.feature-card,.collection-card,.progress-panel,.recent-panel,.modal,.bottom-dock{
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ box-shadow:0 5px 15px rgba(24,18,34,.09),inset 0 1px 0 rgba(255,255,255,.20)!important;
+}
+.ornate-dashboard,.recent-panel,.collection-panel,.progress-panel,.feature-card{animation:none!important}
+.petal-field:before,.ambient:before,.ambient:after,.site-shell:before,.site-shell:after{filter:none!important}
+.garden-branch{filter:none!important}
+.garden-star{text-shadow:0 0 4px rgba(255,248,255,.65)!important}
+.pond-ripples{filter:none!important}
+.pond-fish{filter:none!important}
+
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="ambient"><!-- Living courtyard: moon, branches, drifting petals, stars, water and fish -->
@@ -905,5 +927,5 @@ body:after{
   </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script src="./app.js?v=liwo-garden-mauve-motion-20261212-17"></script>
+<script defer src="./app.js?v=liwo-garden-mauve-motion-20261212-18"></script>
 </body></html>

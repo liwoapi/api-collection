@@ -140,7 +140,7 @@ async function checkAdmin(){
  }catch(error){isAdmin=false;console.error("checkAdmin failed",error);return false}
 }
 function simpleModal(title,body){openModal(title,'<div class="modal-copy">'+body+'</div>')}
-document.addEventListener("click",e=>{
+document.addEventListener("click",async e=>{
  const move=e.target.closest("[data-move-site]");
  if(move&&isAdmin){
   const ordered=allSites.slice().sort((a,b)=>(Number(a.sort_order)||999999)-(Number(b.sort_order)||999999));

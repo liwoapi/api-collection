@@ -11,13 +11,20 @@ function closeModal(){$("modalBackdrop").classList.remove("open")}
 $("modalClose").addEventListener("click",closeModal);
 $("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal()});
 function goTo(id){const el=$(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});document.querySelectorAll(".nav-tile").forEach(x=>x.classList.toggle("active",x.dataset.target===id));document.querySelectorAll(".dock-item").forEach(x=>x.classList.toggle("active",x.dataset.target===id))}
-function emptyRow(){return '<div class="empty-state"><span class="empty-star">✧</span><strong>从这里，发现下一份灵感。</strong><span>这里暂时还没有站点名称。欢迎推荐你常用且值得分享的工具。</span></div>'}
+function emptyRow(){return '<div class="empty-state"><span class="empty-star">✧</span><strong>还没有收录站点</strong><span>推荐你常用且值得分享的工具，帮助更多人发现好用资源。</span></div>'}
 function siteFlags(row){
  const d=(row.description||"").toLowerCase();
  const flags=[];
  if(/无签到|没签到|不签到/.test(d))flags.push("无签到");else if(/签到|可签到/.test(d))flags.push("有签到");
  if(/无试吃|没有试吃/.test(d))flags.push("无试吃");else if(/试吃|赠送额度|注册送/.test(d))flags.push("有试吃");
  return flags;
+}
+function visibleSiteDescription(row){
+ let d=String(row.description||"").trim();
+ // Remove only standalone status labels already displayed as badges; keep all other contributed copy unchanged.
+ d=d.replace(/(^|[，,；;。\s]+)(?:有签到|无签到|有试吃|无试吃)(?=$|[，,；;。\s]+)/g,"$1");
+ d=d.replace(/^[，,；;。\s]+|[，,；;。\s]+$/g,"").replace(/[，,；;。\s]{2,}/g,"，");
+ return d||"暂无补充介绍";
 }
 function renderCollection(){
  const host=$("collectionList"),cats=$("collectionCategories");
@@ -35,9 +42,9 @@ function renderCollection(){
   const thumb=row.icon_url?'<img class="collection-thumb" src="'+esc(row.icon_url)+'" alt="" loading="lazy">':'<div class="collection-thumb placeholder">✧</div>';
   const flags=siteFlags(row).map(flag=>'<em class="collection-flag">'+esc(flag)+'</em>').join("");
   const signup=row.website_url?'<a class="collection-link signup-link" href="'+esc(row.website_url)+'" target="_blank" rel="noopener noreferrer">访问官网 ↗</a>':'';
-  const endpoint=row.endpoint_url?'<a class="collection-link endpoint-link" href="'+esc(row.endpoint_url)+'" target="_blank" rel="noopener noreferrer">URL ↗</a>':'<span class="collection-link endpoint-missing">暂未提供接口官网地址</span>';
-  return '<article class="collection-card">'+thumb+'<div class="collection-info"><strong>'+esc(row.name)+'</strong><div class="collection-flags">'+flags+'</div><p>'+esc(row.description||"暂无更多介绍")+'</p><div class="collection-links">'+signup+endpoint+'</div></div><span class="collection-arrow">✧</span></article>';
- }).join(""):'<div class="collection-empty"><span>✧</span><strong>'+(allSites.length?'没有找到匹配的站点名称':'正在更新站点名称列表…')+'</strong><p>'+(allSites.length?'可以更换分类，或尝试其他关键词。':'目前还没有可展示的站点名称资料。')+'</p></div>';
+  const endpoint=row.endpoint_url?'<a class="collection-link endpoint-link" href="'+esc(row.endpoint_url)+'" target="_blank" rel="noopener noreferrer">URL ↗</a>':'<span class="collection-link endpoint-missing">暂无接口地址</span>';
+  return '<article class="collection-card">'+thumb+'<div class="collection-info"><strong>'+esc(row.name)+'</strong><div class="collection-flags">'+flags+'</div><p>'+esc(visibleSiteDescription(row))+'</p><div class="collection-links">'+signup+endpoint+'</div></div><span class="collection-arrow">✧</span></article>';
+ }).join(""):'<div class="collection-empty"><span>✧</span><strong>'+(allSites.length?'没有找到相关站点':'正在加载站点…')+'</strong><p>'+(allSites.length?'可以更换分类，或尝试其他关键词。':'目前还没有可展示的站点资料。')+'</p></div>';
 }
 function renderSites(rows){
  const host=$("recentList");
@@ -57,7 +64,7 @@ function renderSites(rows){
 
 async function loadSites(){
  const host=$("collectionList");
- if(host)host.innerHTML='<div class="collection-empty"><span>✧</span><strong>正在载入站点名称资料…</strong></div>';
+ if(host)host.innerHTML='<div class="collection-empty"><span>✧</span><strong>正在载入站点资料…</strong></div>';
  try{
   const {data,error}=await db.from("api_sites").select("id,name,description,website_url,endpoint_url,category,icon_url,is_featured,status,created_at,sort_order").eq("status","published").order("sort_order",{ascending:true,nullsFirst:false}).order("created_at",{ascending:false}).limit(500);
   if(error)throw error;
@@ -67,14 +74,14 @@ async function loadSites(){
   renderCollection();
   if(!allSites.length){
    console.error("api_sites returned no published rows");
-   if(host)host.innerHTML='<div class="collection-empty"><span>✧</span><strong>暂未读取到站点名称资料</strong><p>已连接数据服务，但暂未获取到公开发布的站点名称资料。</p></div>';
+   if(host)host.innerHTML='<div class="collection-empty"><span>✧</span><strong>暂未读取到站点资料</strong><p>已连接数据服务，但暂未获取到公开发布的站点资料。</p></div>';
   }
  }catch(error){
-  console.error("站点名称资料读取失败：",error);
+  console.error("站点资料读取失败：",error);
   allSites=[];
   renderSites([]);
   renderCollection();
-  if(host)host.innerHTML='<div class="collection-empty"><span>!</span><strong>暂时无法载入站点名称</strong><p>'+esc(error.message||"请检查网络连接后重试，或稍后再试。")+'</p><button class="outline-action" onclick="location.reload()">重新载入</button></div>';
+  if(host)host.innerHTML='<div class="collection-empty"><span>!</span><strong>暂时无法加载站点</strong><p>'+esc(error.message||"请检查网络连接后重试，或稍后再试。")+'</p><button class="outline-action" onclick="location.reload()">重新载入</button></div>';
  }
 }
 async function loadStats(){
@@ -83,7 +90,7 @@ async function loadStats(){
  $("statPending").textContent=data.pending??0;$("statChecking").textContent=data.checking??0;$("statDone").textContent=data.done??0;$("statUnavailable").textContent=data.unavailable??0;
 }
 function submitForm(){
- openModal("推荐工具",'<p class="modal-copy">分享你认为值得收藏的工具。审核通过后，它将展示在梨涡的站点名称合集中。</p><form class="form-stack" id="submitForm"><label>工具名称<input name="name" maxlength="100" required placeholder="例如：星阑 AI"></label><label>官网官网地址<input name="website_url" type="url" required placeholder="https://"></label><label>API / 接口或入口官网地址（选填）<input name="endpoint_url" type="url" placeholder="https://"></label><label>分类<select name="category"><option>AI 工具</option><option>绘图</option><option>视频</option><option>语音</option><option>写作</option><option>其他</option></select></label><label>工具站点简介<textarea name="description" maxlength="500" placeholder="简要说明工具用途或特色"></textarea></label><label>联系邮箱或账号（选填）<input name="contact" maxlength="120" placeholder="邮箱或社交账号"></label><button class="form-submit" type="submit">提交推荐</button></form>');
+ openModal("推荐工具",'<p class="modal-copy">推荐你认为值得收藏的工具。审核通过后，将展示在站点合集中。</p><form class="form-stack" id="submitForm"><label>站点名称<input name="name" maxlength="100" required placeholder="例如：星阑 AI"></label><label>官网地址<input name="website_url" type="url" required placeholder="https://"></label><label>API 接口地址（选填）<input name="endpoint_url" type="url" placeholder="https://"></label><label>分类<select name="category"><option>AI 工具</option><option>绘图</option><option>视频</option><option>语音</option><option>写作</option><option>其他</option></select></label><label>工具简介<textarea name="description" maxlength="500" placeholder="简要说明工具用途或特色"></textarea></label><label>联系邮箱或账号（选填）<input name="contact" maxlength="120" placeholder="邮箱或社交账号"></label><button class="form-submit" type="submit">提交推荐</button></form>');
  $("submitForm").addEventListener("submit",async e=>{
   e.preventDefault();const f=new FormData(e.currentTarget);const payload=Object.fromEntries(f.entries());
   const {error}=await db.from("api_submissions").insert(payload);
@@ -92,7 +99,7 @@ function submitForm(){
  });
 }
 function requestForm(){
- openModal("提交寻站需求",'<p class="modal-copy">告诉我们你正在寻找的工具或站点名称，我们会协助查找，并在有进展时更新状态。</p><form class="form-stack" id="requestForm"><label>想找的工具名称<input name="site_name" maxlength="100" required placeholder="工具名称或关键词"></label><label>补充线索（选填）<textarea name="details" maxlength="500" placeholder="可填写用途、功能、相关链接或其他线索"></textarea></label><label>联系邮箱或账号（选填）<input name="contact" maxlength="120" placeholder="联系方式（选填，便于反馈结果）"></label><button class="form-submit" type="submit">提交寻站需求</button></form>');
+ openModal("提交寻站需求",'<p class="modal-copy">告诉我们你想找的工具或站点，并尽量提供相关线索。我们会跟进查找并更新进度。</p><form class="form-stack" id="requestForm"><label>想找的站点名称<input name="site_name" maxlength="100" required placeholder="输入工具名称或关键词"></label><label>补充线索（选填）<textarea name="details" maxlength="500" placeholder="可填写用途、功能、相关链接或其他线索"></textarea></label><label>联系邮箱或账号（选填）<input name="contact" maxlength="120" placeholder="联系方式（选填，便于反馈结果）"></label><button class="form-submit" type="submit">提交寻站需求</button></form>');
  $("requestForm").addEventListener("submit",async e=>{
   e.preventDefault();const payload=Object.fromEntries(new FormData(e.currentTarget).entries());
   const {error}=await db.from("site_requests").insert(payload);
@@ -101,15 +108,15 @@ function requestForm(){
  });
 }
 function searchModal(){
- openModal("搜索站点名称资料",'<input class="search-input" id="siteSearch" placeholder="输入工具名称、分类或关键词" autocomplete="off"><div class="search-results" id="searchResults"><p class="modal-copy">输入关键词，即可查找相关站点名称。</p></div>');
+ openModal("搜索站点资料",'<input class="search-input" id="siteSearch" placeholder="输入输入站点名称、分类或关键词" autocomplete="off"><div class="search-results" id="searchResults"><p class="modal-copy">输入关键词，即可查找相关站点名称。</p></div>');
  const input=$("siteSearch");input.focus();input.addEventListener("input",()=>{
   const q=input.value.trim().toLowerCase();const found=allSites.filter(x=>(x.name+" "+x.description+" "+x.category).toLowerCase().includes(q));
   $("searchResults").innerHTML=q?found.map(x=>'<a class="search-result" href="'+esc(x.website_url)+'" target="_blank" rel="noopener">'+esc(x.name)+'<small> · '+esc(x.category||"")+'</small></a>').join("")||'<p class="modal-copy">没有找到匹配结果。</p>':'<p class="modal-copy">输入关键词，即可查找相关站点名称。</p>';
  });
 }
 function loginModal(){
- const adminPanel='<div class="admin-summary"><strong>站点名称资料管理</strong><span>共 '+allSites.length+' 条已收录</span></div><details class="admin-add-details"><summary>＋ 添加站点名称</summary><form class="form-stack" id="adminSiteForm"><label>工具名称<input name="name" required maxlength="100"></label><label>官网官网地址<input name="website_url" type="url" required placeholder="https://"></label><label>URL 官网地址<input name="endpoint_url" type="url" placeholder="https://"></label><label>分类<input name="category" value="API站点名称" maxlength="60"></label><label>站点简介<textarea name="description" maxlength="500"></textarea></label><label>缩略图官网地址（选填）<input name="icon_url" type="url" placeholder="https://"></label><button class="form-submit">添加站点名称</button></form></details><div class="admin-list-head"><strong>已发布站点名称</strong><span>选择站点即可查看或编辑资料</span></div><input id="adminSiteSearch" class="admin-site-search" type="search" placeholder="搜索工具名称或站点简介…"><div class="admin-sites-list" id="adminSitesList">'+allSites.map(x=>'<div class="admin-site-row" data-admin-search="'+esc((x.name||"")+" "+(x.description||""))+'"><span class="admin-site-name">'+esc(x.name)+'</span><div class="admin-row-actions"><button type="button" class="admin-move" data-move-site="'+esc(x.id)+'" data-direction="-1" aria-label="上移">↑</button><button type="button" class="admin-move" data-move-site="'+esc(x.id)+'" data-direction="1" aria-label="下移">↓</button><button type="button" class="outline-action" data-edit-site="'+esc(x.id)+'">编辑</button><button type="button" class="outline-action admin-delete" data-delete-site="'+esc(x.id)+'">删除</button></div></div>').join('')+'</div><button class="outline-action admin-signout" id="signOutBtn">退出管理</button>';
- openModal(isAdmin?"管理中心":"管理员验证",isAdmin?adminPanel:'<p class="modal-copy">此入口仅供站点名称资料管理员使用。</p><form class="form-stack" id="loginForm"><label>进入管理中心邮箱<input name="email" type="email" required autocomplete="username"></label><label>密码<input name="password" type="password" required autocomplete="current-password"></label><button class="form-submit" id="loginSubmit">进入管理中心</button><p class="modal-copy" id="loginError" role="alert"></p></form>');
+ const adminPanel='<div class="admin-summary"><strong>站点资料管理</strong><span>共 '+allSites.length+' 条已收录</span></div><details class="admin-add-details"><summary>＋ 添加站点</summary><form class="form-stack" id="adminSiteForm"><label>站点名称<input name="name" required maxlength="100"></label><label>官网地址<input name="website_url" type="url" required placeholder="https://"></label><label>接口地址<input name="endpoint_url" type="url" placeholder="https://"></label><label>分类<input name="category" value="API站点名称" maxlength="60"></label><label>站点简介<textarea name="description" maxlength="500"></textarea></label><label>缩略图官网地址（选填）<input name="icon_url" type="url" placeholder="https://"></label><button class="form-submit">添加站点</button></form></details><div class="admin-list-head"><strong>已发布站点</strong><span>选择站点可查看或编辑详情</span></div><input id="adminSiteSearch" class="admin-site-search" type="search" placeholder="搜索站点名称或简介…"><div class="admin-sites-list" id="adminSitesList">'+allSites.map(x=>'<div class="admin-site-row" data-admin-search="'+esc((x.name||"")+" "+(x.description||""))+'"><span class="admin-site-name">'+esc(x.name)+'</span><div class="admin-row-actions"><button type="button" class="admin-move" data-move-site="'+esc(x.id)+'" data-direction="-1" aria-label="上移">↑</button><button type="button" class="admin-move" data-move-site="'+esc(x.id)+'" data-direction="1" aria-label="下移">↓</button><button type="button" class="outline-action" data-edit-site="'+esc(x.id)+'">编辑</button><button type="button" class="outline-action admin-delete" data-delete-site="'+esc(x.id)+'">删除</button></div></div>').join('')+'</div><button class="outline-action admin-signout" id="signOutBtn">退出管理</button>';
+ openModal(isAdmin?"管理中心":"管理员验证",isAdmin?adminPanel:'<p class="modal-copy">此入口仅供站点资料管理员使用。</p><form class="form-stack" id="loginForm"><label>进入管理中心邮箱<input name="email" type="email" required autocomplete="username"></label><label>密码<input name="password" type="password" required autocomplete="current-password"></label><button class="form-submit" id="loginSubmit">进入管理中心</button><p class="modal-copy" id="loginError" role="alert"></p></form>');
  if(isAdmin){
   $("adminSiteSearch").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll("#adminSitesList .admin-site-row").forEach(row=>{row.hidden=!row.dataset.adminSearch.toLowerCase().includes(q)})});
   $("adminSiteForm").addEventListener("submit",async e=>{e.preventDefault();const payload=Object.fromEntries(new FormData(e.currentTarget).entries());const nextOrder=(allSites.reduce((m,x)=>Math.max(m,Number(x.sort_order)||0),0)+1);const {error}=await db.from("api_sites").insert({...payload,status:"published",sort_order:nextOrder});if(error){toast("发布失败："+error.message);console.error(error);return}toast("站点名称已新增");await loadSites();loginModal();loadStats()});
@@ -180,13 +187,13 @@ async function renderRecentSectionForRole(admin){
 }
 async function loadAdminSiteRequests(){
  if(!isAdmin)return;
- openModal("提交寻站需求需求",'<div id="adminSiteRequests" class="admin-submissions"><p class="modal-copy">正在载入需求…</p></div>');
+ openModal("提交寻站需求",'<div id="adminSiteRequests" class="admin-submissions"><p class="modal-copy">正在载入需求…</p></div>');
  const host=$("adminSiteRequests");if(!host)return;
  const {data,error}=await db.from("site_requests").select("id,site_name,details,contact,status,created_at").order("created_at",{ascending:false}).limit(200);
  if(error){host.innerHTML='<p class="modal-copy">暂时无法读取需求：'+esc(error.message)+'</p>';return}
  if(!data?.length){host.innerHTML='<p class="modal-copy">目前还没有收到寻站需求。</p>';return}
  const labels={pending:"待处理",searching:"寻找中",found:"已找到",unavailable:"暂无法找到"};
- host.innerHTML='<div class="admin-list-head"><strong>提交寻站需求需求</strong><span>共 '+data.length+' 条</span></div>'+data.map(row=>'<article class="admin-submission-card"><div class="admin-submission-head"><strong>'+esc(row.site_name)+'</strong><span>'+esc(labels[row.status]||row.status)+'</span></div><p>'+esc(row.details||"暂无更多介绍")+'</p><p>联系方式：'+esc(row.contact||"未填写")+'</p><small>'+new Date(row.created_at).toLocaleString("zh-CN")+'</small><div class="admin-row-actions"><button type="button" class="outline-action" data-request-status="'+esc(row.id)+'" data-status="searching">寻找中</button><button type="button" class="outline-action" data-request-status="'+esc(row.id)+'" data-status="found">已找到</button><button type="button" class="outline-action admin-delete" data-request-status="'+esc(row.id)+'" data-status="unavailable">暂无法找到</button></div></article>').join('');
+ host.innerHTML='<div class="admin-list-head"><strong>提交寻站需求</strong><span>共 '+data.length+' 条</span></div>'+data.map(row=>'<article class="admin-submission-card"><div class="admin-submission-head"><strong>'+esc(row.site_name)+'</strong><span>'+esc(labels[row.status]||row.status)+'</span></div><p>'+esc(row.details||"暂无更多介绍")+'</p><p>联系方式：'+esc(row.contact||"未填写")+'</p><small>'+new Date(row.created_at).toLocaleString("zh-CN")+'</small><div class="admin-row-actions"><button type="button" class="outline-action" data-request-status="'+esc(row.id)+'" data-status="searching">寻找中</button><button type="button" class="outline-action" data-request-status="'+esc(row.id)+'" data-status="found">已找到</button><button type="button" class="outline-action admin-delete" data-request-status="'+esc(row.id)+'" data-status="unavailable">暂无法找到</button></div></article>').join('');
 }
 async function loadAdminSubmissionCount(){
  const {count,error}=await db.from("api_submissions").select("id",{count:"exact",head:true}).eq("status","pending");
@@ -199,7 +206,7 @@ async function loadAdminSubmissions(){
  const {data,error}=await db.from("api_submissions").select("id,name,website_url,endpoint_url,category,description,contact,status,created_at").order("created_at",{ascending:false}).limit(200);
  if(error){host.innerHTML='<p class="modal-copy">投稿读取失败：'+esc(error.message)+'</p>';return}
  if(!data?.length){host.innerHTML='<p class="modal-copy">目前还没有收到投稿。</p>';await loadAdminSubmissionCount();return}
- host.innerHTML='<div class="admin-list-head"><strong>收到的投稿</strong><span>共 '+data.length+' 条</span></div>'+data.map(row=>'<article class="admin-submission-card"><div class="admin-submission-head"><strong>'+esc(row.name)+'</strong><span>'+({pending:"等待审核",approved:"已收录",rejected:"未通过"}[row.status]||esc(row.status))+'</span></div><p>'+esc(row.description||"暂无站点简介")+'</p><p>分类：'+esc(row.category||"其他")+'</p><p>网站：<a href="'+esc(row.website_url)+'" target="_blank" rel="noopener">'+esc(row.website_url)+'</a></p><p>API：'+(row.endpoint_url?'<a href="'+esc(row.endpoint_url)+'" target="_blank" rel="noopener">'+esc(row.endpoint_url)+'</a>':'未填写')+'</p><p>联系方式：'+esc(row.contact||"未填写")+'</p><small>'+new Date(row.created_at).toLocaleString("zh-CN")+'</small>'+(row.status==="pending"?'<div class="admin-row-actions"><button type="button" class="outline-action" data-edit-submission="'+esc(row.id)+'">编辑链接</button><button type="button" class="outline-action" data-approve-submission="'+esc(row.id)+'">审核通过并收录</button><button type="button" class="outline-action admin-delete" data-reject-submission="'+esc(row.id)+'">不予收录</button></div>':'')+'</article>').join('');
+ host.innerHTML='<div class="admin-list-head"><strong>收到的投稿</strong><span>共 '+data.length+' 条</span></div>'+data.map(row=>'<article class="admin-submission-card"><div class="admin-submission-head"><strong>'+esc(row.name)+'</strong><span>'+({pending:"等待审核",approved:"已收录",rejected:"未通过"}[row.status]||esc(row.status))+'</span></div><p>'+esc(visibleSiteDescription(row))+'</p><p>分类：'+esc(row.category||"其他")+'</p><p>网站：<a href="'+esc(row.website_url)+'" target="_blank" rel="noopener">'+esc(row.website_url)+'</a></p><p>API：'+(row.endpoint_url?'<a href="'+esc(row.endpoint_url)+'" target="_blank" rel="noopener">'+esc(row.endpoint_url)+'</a>':'未填写')+'</p><p>联系方式：'+esc(row.contact||"未填写")+'</p><small>'+new Date(row.created_at).toLocaleString("zh-CN")+'</small>'+(row.status==="pending"?'<div class="admin-row-actions"><button type="button" class="outline-action" data-edit-submission="'+esc(row.id)+'">编辑链接</button><button type="button" class="outline-action" data-approve-submission="'+esc(row.id)+'">审核通过并收录</button><button type="button" class="outline-action admin-delete" data-reject-submission="'+esc(row.id)+'">不予收录</button></div>':'')+'</article>').join('');
  await loadAdminSubmissionCount();
 }
 function simpleModal(title,body){openModal(title,'<div class="modal-copy">'+body+'</div>')}
@@ -278,20 +285,20 @@ document.addEventListener("click",async e=>{
  if(edit&&isAdmin){
   const row=allSites.find(x=>String(x.id)===edit.dataset.editSite);if(!row)return;
   const val=k=>esc(row[k]||"");
-  openModal("编辑站点资料名称",'<p class="modal-copy">修改后会直接更新已发布站点名称。</p><form class="form-stack" id="editSiteForm"><input type="hidden" name="id" value="'+val("id")+'"><label>工具名称<input name="name" required maxlength="100" value="'+val("name")+'"></label><label>官网官网地址<input name="website_url" type="url" required value="'+val("website_url")+'"></label><label>URL / API 官网地址<input name="endpoint_url" type="url" value="'+val("endpoint_url")+'"></label><label>分类<input name="category" maxlength="60" value="'+val("category")+'"></label><label>站点简介<textarea name="description" maxlength="500">'+val("description")+'</textarea></label><label>缩略图官网地址<input name="icon_url" type="url" value="'+val("icon_url")+'"></label><button class="form-submit">保存修改</button></form>');
-  $("editSiteForm").addEventListener("submit",async ev=>{ev.preventDefault();const f=Object.fromEntries(new FormData(ev.currentTarget).entries());const id=f.id;delete f.id;const {error}=await db.from("api_sites").update(f).eq("id",id);if(error){toast("保存失败："+error.message);console.error(error);return}toast("站点名称资料已更新");await loadSites();loginModal()});
+  openModal("编辑站点资料名称",'<p class="modal-copy">修改后会直接更新已发布站点。</p><form class="form-stack" id="editSiteForm"><input type="hidden" name="id" value="'+val("id")+'"><label>站点名称<input name="name" required maxlength="100" value="'+val("name")+'"></label><label>官网地址<input name="website_url" type="url" required value="'+val("website_url")+'"></label><label>接口地址<input name="endpoint_url" type="url" value="'+val("endpoint_url")+'"></label><label>分类<input name="category" maxlength="60" value="'+val("category")+'"></label><label>站点简介<textarea name="description" maxlength="500">'+val("description")+'</textarea></label><label>缩略图官网地址<input name="icon_url" type="url" value="'+val("icon_url")+'"></label><button class="form-submit">保存修改</button></form>');
+  $("editSiteForm").addEventListener("submit",async ev=>{ev.preventDefault();const f=Object.fromEntries(new FormData(ev.currentTarget).entries());const id=f.id;delete f.id;const {error}=await db.from("api_sites").update(f).eq("id",id);if(error){toast("保存失败："+error.message);console.error(error);return}toast("站点资料已更新");await loadSites();loginModal()});
   return;
  }
  const target=e.target.closest("[data-target]");if(target){e.preventDefault();goTo(target.dataset.target);return}
  const action=e.target.closest("[data-action]")?.dataset.action;
  if(action==="submit")submitForm();
- else if(action==="submission-info")simpleModal("投稿须知","发现值得收藏的工具，可以点击首页「立即投稿」填写工具名称、官网官网地址和站点简介。提交后会进入管理员审核队列；审核通过后正式收录到站点名称合集。请尽量填写准确的网址与有效介绍，避免重复投稿。感谢你一起完善梨涡。");
+ else if(action==="submission-info")simpleModal("投稿须知","请填写准确的站点名称、官网地址及简明介绍，尽量避免重复投稿。提交后将进入审核队列；审核通过后收录至站点合集。");
  else if(action==="submission-process")simpleModal("投稿须知与流程","请提交真实有效的工具名称、官网地址及简明介绍，尽量避免重复投稿。提交后进入待审核队列，管理员会核对链接与资料；如有必要，可能需要补充信息。审核通过后，站点将正式收录至站点合集；未通过的投稿不会公开展示。");
  else if(action==="request-process")simpleModal("蹲站流程","提交希望收录的站点名称，并尽量附上官网线索、相关链接或补充说明。需求登记后进入处理队列，管理员会安排查找并核验站点信息。确认可用后收录至站点合集；暂未找到的需求也会更新处理状态。通常会在 1–3 个工作日内启动初步处理，实际进度以核验情况为准。");
  else if(action==="inbox"){if(isAdmin){openModal("收到的投稿",'<div id="adminSubmissions" class="admin-submissions"></div>');loadAdminSubmissions();}}
  else if(action==="admin-requests"){if(isAdmin)loadAdminSiteRequests();}
  else if(action==="request")requestForm();
- else if(action==="guide")simpleModal("使用指南","浏览站点名称合集，点击站点名称卡片即可访问。发现好用的工具，可以通过「推荐工具」提交；暂未收录的工具，可以通过「提交寻站需求」告诉我们。所有投稿经管理员核实后发布。");
+ else if(action==="guide")simpleModal("使用指南","可按分类筛选或搜索站点，查看功能介绍与访问入口。发现值得分享的工具，可提交投稿；尚未收录的站点，可提交寻站需求。投稿经审核后发布。");
  else if(action==="about")simpleModal("关于梨涡","梨涡是一处持续整理与分享工具资源的空间，关注 AI、创作与效率领域。愿你在这里找到趁手的工具，也遇见新的灵感。");
  else if(action==="my-submissions")simpleModal("我的投稿","推荐提交后将进入审核队列。目前支持推荐提交与寻站需求登记；个人投稿进度查询功能将在后续开放。");
 });

@@ -1194,6 +1194,78 @@ body[data-theme="day"] .dreamscape .ornament-blooms .twigline{stroke:#916b6b}
 body[data-theme="day"] .dreamscape .ornament-blooms .fine{stroke:#d8a2a7}
 body[data-theme="day"] .dreamscape .ornament-clouds{stroke:#fff5e9;opacity:.55}
 
+
+/* Reference-led mobile composition: dense, ornate, compact */
+@media(max-width:760px){
+ .shell{padding:8px 10px 96px!important}
+ .hero{min-height:205px!important;padding:32px 14px 20px!important;margin:0 0 10px!important}
+ .hero-bloom{width:58%!important;height:220px!important;opacity:.88!important}
+ .hero h1{font-size:30px!important;margin:5px 0!important}
+ .hero p{font-size:12px!important;margin:3px 0!important}
+ .stats{gap:9px!important;margin-top:10px!important}
+ .stat{min-width:0!important;padding:5px 11px!important}
+ .stat strong{font-size:18px!important}
+ .stat span{font-size:10px!important}
+ .dream-nav{margin:8px 0 10px!important;padding:5px!important;border-radius:20px!important}
+ .dream-nav-item{min-height:58px!important;font-size:12px!important;line-height:1.25!important}
+ .dream-nav-item span{font-size:21px!important;margin-bottom:0!important}
+ .toolbar{gap:7px!important;padding:7px!important;margin:8px 0!important}
+ .toolbar .searchbox{min-width:0!important;flex:1!important}
+ .toolbar .searchbox input{width:100%!important;padding:9px 12px!important;font-size:12px!important}
+ .toolbar>.btn{font-size:11px!important;padding:8px 10px!important;white-space:nowrap}
+ .filterbar{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:6px!important;padding:6px!important;scrollbar-width:none!important}
+ .filterbar::-webkit-scrollbar{display:none!important}
+ .chip{flex:0 0 auto!important;padding:6px 12px!important;font-size:11px!important}
+ .feature-grid{display:flex!important;flex-direction:column!important;gap:10px!important;margin-top:10px!important}
+ .community-section,.community-aside,.progress-panel{padding:13px!important;border-radius:19px!important}
+ .community-title{margin-bottom:7px!important}
+ .community-title h2,.progress-heading{font-size:23px!important}
+ .section-kicker{font-size:9px!important}
+ .count-pill{font-size:10px!important;padding:4px 9px!important}
+ .update-list{min-height:0!important}
+ .update-item{padding:7px 4px!important;gap:9px!important}
+ .update-mark{width:43px!important;height:34px!important;font-size:17px!important;border-radius:9px!important}
+ .update-item strong{font-size:12px!important}
+ .update-item small{font-size:10px!important}
+ .updates-foot{margin-top:7px!important;font-size:10px!important}
+ .updates-foot .text-link{font-size:11px!important;padding:6px 12px!important}
+ .empty{min-height:0!important;padding:17px 8px!important;font-size:12px!important;border-radius:13px!important}
+ .community-aside{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+ .aside-heading,.community-note{grid-column:1/-1!important}
+ .community-card{min-height:118px!important;padding:11px!important;border-radius:15px!important}
+ .community-card-icon{font-size:20px!important}
+ .community-card h3{font-size:17px!important;margin:0 0 4px!important}
+ .community-card p{font-size:10px!important;line-height:1.45!important;margin:3px 0 7px!important}
+ .community-card .glow-button{font-size:10px!important;padding:5px 9px!important}
+ .card-flower,.card-moon{font-size:38px!important;right:5px!important;top:5px!important}
+ .community-note{padding:8px 10px!important;font-size:10px!important}
+ .progress-panel{margin-top:10px!important}
+ .progress-heading{font-size:20px!important}
+ .progress-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+ .progress-cell{min-height:65px!important;padding:7px 3px!important;border-radius:12px!important}
+ .progress-cell>span{font-size:17px!important}
+ .progress-cell strong{font-size:10px!important}
+ .progress-cell small{font-size:9px!important}
+ .sectionhead{margin:15px 0 8px!important;padding:9px 12px!important;border-radius:13px!important}
+ .sectionhead h2{font-size:20px!important}
+ .sectionhead span{font-size:10px!important}
+ .grid{grid-template-columns:1fr 1fr!important;gap:8px!important}
+ .card{padding:10px!important;border-radius:16px!important;min-width:0!important}
+ .cardtop{gap:7px!important}
+ .avatar{width:37px!important;height:37px!important;min-width:37px!important;font-size:17px!important}
+ .titlewrap h3{font-size:13px!important;line-height:1.35!important;overflow-wrap:anywhere}
+ .category{font-size:10px!important}
+ .fav{font-size:20px!important}
+ .desc{font-size:11px!important;line-height:1.5!important;margin:7px 0!important;min-height:0!important}
+ .tags{gap:4px!important;margin:5px 0!important}
+ .tag{font-size:9px!important;padding:3px 7px!important}
+ .links{display:flex!important;flex-wrap:wrap!important;gap:5px!important;margin-top:8px!important}
+ .links a,.links button{font-size:10px!important;padding:6px 8px!important;white-space:nowrap!important}
+ .mobile-dock{bottom:max(6px,env(safe-area-inset-bottom))!important;padding:6px 7px!important}
+ .dock-item{font-size:10px!important;gap:1px!important}
+ .dock-item span{font-size:20px!important}
+}
+
 </style>
 </head>
 <body><div class="dreamscape" aria-hidden="true"><svg viewBox="0 0 1440 2400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
@@ -1375,7 +1447,7 @@ function noSign(x){return /无签到|没签到|不签到/.test(x.description||''
 function hasTrial(x){return /试吃|免费额度|赠送额度/.test(x.description||'')&&!/无试吃|没有试吃/.test(x.description||'')}
 function noTrial(x){return /无试吃|没有试吃/.test(x.description||'')}
 function visible(){const q=$('search').value.trim().toLowerCase(),f=favorites();return rows.filter(x=>(filter==='all'||(filter==='fav'&&f[x.id])||(filter==='sign'&&hasSign(x))||(filter==='nosign'&&noSign(x))||(filter==='trial'&&hasTrial(x))||(filter==='notrial'&&noTrial(x)))&&(!q||[x.name,x.description,x.signup_url,x.endpoint,x.invite_code,x.category].join(' ').toLowerCase().includes(q)))}
-function render(){document.body.classList.toggle('admin',isAdmin);$('total').textContent=rows.length;$('favCount').textContent=rows.filter(x=>favorites()[x.id]).length;const list=visible();$('visibleCount').textContent=list.length;$('subheading').textContent='当前显示 '+list.length+' / '+rows.length+' 个站点';$('heading').textContent=(filters.find(x=>x[0]===filter)||filters[0])[1];$('filters').innerHTML=filters.map(([k,t])=>'<button class="chip '+(filter===k?'active':'')+'" data-filter="'+k+'">'+t+'</button>').join('');document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});$('list').innerHTML=list.length?list.map(x=>{const fav=!!favorites()[x.id],tags=[];if(hasSign(x))tags.push('<span class="tag green">有签到</span>');if(noSign(x))tags.push('<span class="tag">无签到</span>');if(hasTrial(x))tags.push('<span class="tag">有试吃</span>');if(x.invite_code)tags.push('<span class="tag">邀请码</span>');const signup=safeUrl(x.signup_url),endpoint=esc(x.endpoint||'');return '<article class="card"><div class="cardtop"><div class="avatar">'+esc((x.name||'梨').slice(0,1))+'</div><div class="titlewrap"><h3>'+esc(x.name)+'</h3><div class="category">'+esc(x.category||'API 站点')+'</div></div><button class="fav '+(fav?'on':'')+'" data-fav="'+esc(x.id)+'" aria-label="收藏">'+(fav?'♥':'♡')+'</button></div><div class="desc">'+(esc(x.description)||'暂无说明')+'</div><div class="tags">'+tags.join('')+'</div><div class="links">'+(signup?'<a href="'+esc(signup)+'" target="_blank" rel="noopener">注册入口 ↗</a>':'')+(endpoint?'<button class="copy" data-copy="'+esc(x.id)+'">复制 API</button>':'')+(x.invite_code?'<button data-code="'+esc(x.id)+'">复制邀请码</button>':'')+'</div><div class="admin-tools"><button class="btn" data-edit="'+esc(x.id)+'">编辑</button><button class="btn" data-up="'+esc(x.id)+'">上移</button><button class="btn" data-down="'+esc(x.id)+'">下移</button><button class="btn danger" data-delete="'+esc(x.id)+'">删除</button></div></article>'}).join(''):'<div class="empty">没有找到符合条件的站点。<br>试试其他关键词或筛选条件。</div>';document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>setFavorite(b.dataset.fav));document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copyText(rows.find(x=>x.id===b.dataset.copy)?.endpoint||''));document.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>copyText(rows.find(x=>x.id===b.dataset.code)?.invite_code||''));document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEditor(rows.find(x=>x.id===b.dataset.edit)));document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteRow(b.dataset.delete));document.querySelectorAll('[data-up],[data-down]').forEach(b=>b.onclick=()=>moveRow(b.dataset.up||b.dataset.down,b.hasAttribute('data-up')?-1:1))}
+function render(){document.body.classList.toggle('admin',isAdmin);$('total').textContent=rows.length;$('favCount').textContent=rows.filter(x=>favorites()[x.id]).length;const list=visible();$('visibleCount').textContent=list.length;$('subheading').textContent='当前显示 '+list.length+' / '+rows.length+' 个站点';$('heading').textContent=(filters.find(x=>x[0]===filter)||filters[0])[1];$('filters').innerHTML=filters.map(([k,t])=>'<button class="chip '+(filter===k?'active':'')+'" data-filter="'+k+'">'+t+'</button>').join('');document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});$('list').innerHTML=list.length?list.map(x=>{const fav=!!favorites()[x.id],tags=[];if(hasSign(x))tags.push('<span class="tag green">有签到</span>');if(noSign(x))tags.push('<span class="tag">无签到</span>');if(hasTrial(x))tags.push('<span class="tag">有试吃</span>');if(x.invite_code)tags.push('<span class="tag">邀请码</span>');const signup=safeUrl(x.signup_url),endpoint=esc(x.endpoint||'');return '<article class="card"><div class="cardtop"><div class="avatar">'+esc((x.name||'梨').slice(0,1))+'</div><div class="titlewrap"><h3>'+esc(x.name)+'</h3><div class="category">'+esc(x.category||'API 站点')+'</div></div><button class="fav '+(fav?'on':'')+'" data-fav="'+esc(x.id)+'" aria-label="收藏">'+(fav?'♥':'♡')+'</button></div><div class="desc">'+(esc(x.description)||'暂无说明')+'</div><div class="tags">'+tags.join('')+'</div><div class="links">'+(signup?'<a href="'+esc(signup)+'" target="_blank" rel="noopener">注册入口 ↗</a>':'')+(signup?'<button class="copy" data-copy-url="'+esc(x.id)+'">复制 URL</button>':'')+(x.invite_code?'<button data-code="'+esc(x.id)+'">复制邀请码</button>':'')+'</div><div class="admin-tools"><button class="btn" data-edit="'+esc(x.id)+'">编辑</button><button class="btn" data-up="'+esc(x.id)+'">上移</button><button class="btn" data-down="'+esc(x.id)+'">下移</button><button class="btn danger" data-delete="'+esc(x.id)+'">删除</button></div></article>'}).join(''):'<div class="empty">没有找到符合条件的站点。<br>试试其他关键词或筛选条件。</div>';document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>setFavorite(b.dataset.fav));document.querySelectorAll('[data-copy-url]').forEach(b=>b.onclick=()=>copyText(rows.find(x=>x.id===b.dataset.copyUrl)?.signup_url||''));document.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>copyText(rows.find(x=>x.id===b.dataset.code)?.invite_code||''));document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEditor(rows.find(x=>x.id===b.dataset.edit)));document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteRow(b.dataset.delete));document.querySelectorAll('[data-up],[data-down]').forEach(b=>b.onclick=()=>moveRow(b.dataset.up||b.dataset.down,b.hasAttribute('data-up')?-1:1))}
 async function copyText(t){if(!t)return toast('没有可复制的内容');try{await navigator.clipboard.writeText(t);toast('已复制')}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();toast('已复制')}}
 async function loadRows(){try{rows=await api('/rest/v1/api_sites?select=*&order=sort_order.asc,created_at.asc')||[];render();loadRecentUpdates();if(isAdmin)loadSiteRequests()}catch(e){$('list').innerHTML='<div class="empty">云端资料暂时无法读取。<br>'+esc(e.message)+'</div>';$('subheading').textContent='云端连接失败';console.error(e)}}
 async function login(){const email=$('email').value.trim(),password=$('password').value;if(!email||!password)return toast('请填写管理员邮箱和密码');$('loginBtn').disabled=true;$('loginStatus').textContent='正在验证账号…';try{const auth=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})});token=auth.access_token;user=auth.user;const admins=await api('/rest/v1/site_admins?select=user_id&user_id=eq.'+encodeURIComponent(user.id));if(!admins?.length)throw new Error('该账号没有管理员权限');isAdmin=true;$('loginpanel').classList.remove('show');$('password').value='';$('loginStatus').textContent='管理员已登录';toast('管理员登录成功');render()}catch(e){token='';user=null;isAdmin=false;$('loginStatus').textContent=e.message;$('loginStatus').style.color='#b65e61'}finally{$('loginBtn').disabled=false}}

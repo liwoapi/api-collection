@@ -39,14 +39,11 @@ function renderCollection(){
 }
 function renderSites(rows){
  const host=$("recentList");
- if(!rows.length){host.innerHTML=emptyRow();$("latestCount").textContent="0";return}
- $("latestCount").textContent=String(Math.min(rows.length,10));
- host.innerHTML=rows.slice(0,5).map(row=>{
-  const thumb=row.icon_url?'<img class="site-thumb" src="'+esc(row.icon_url)+'" alt="" loading="lazy">':'<div class="site-thumb placeholder">✧</div>';
-  const date=row.created_at?new Date(row.created_at).toLocaleDateString("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit"}):"";
-  return '<article class="site-row">'+thumb+'<div class="site-meta"><div class="site-name">'+esc(row.name)+'</div><div class="site-desc">'+esc(row.description||row.category||"值得收藏的好用站点")+'</div><div class="site-endpoint">'+(row.endpoint_url?'<a href="'+esc(row.endpoint_url)+'" target="_blank" rel="noopener noreferrer">API Endpoint ↗</a>':'')+'</div></div><a class="new-pill" href="'+esc(row.website_url)+'" target="_blank" rel="noopener noreferrer">注册入口 ↗</a></article>'
- }).join("");
+ if(!host)return;
+ $("latestCount").textContent="0";
+ host.innerHTML='<div class="empty-state"><span class="empty-star">✧</span><strong>新的故事，从这里开始</strong><span>最近收录暂作留白，期待下一次相逢。</span></div>';
 }
+
 async function loadSites(){
  const {data,error}=await db.from("api_sites").select("id,name,description,website_url,endpoint_url,category,icon_url,created_at").eq("status","published").order("created_at",{ascending:false}).limit(500);
  if(error){console.error(error);allSites=[];renderSites([]);renderCollection();return}

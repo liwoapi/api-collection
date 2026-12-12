@@ -469,6 +469,83 @@ body[data-theme="day"] .sectionhead h2{color:#5b705d}
 body[data-theme="day"] .sectionhead span{color:#879583}
 body[data-theme="day"] .theme-toggle{background:rgba(255,250,235,.86);color:#806c4d;border-color:#fff;box-shadow:0 6px 22px rgba(115,108,78,.14)}
 body[data-theme="day"] .footer{color:#82917e;text-shadow:0 1px 10px #fff}
+
+/* Daylight garden: richer, ceremonial counterpart to the moonlit scene */
+body[data-theme="day"]{
+ background:
+  radial-gradient(ellipse at 84% 9%,rgba(255,247,213,.98) 0,rgba(255,239,190,.48) 12rem,transparent 25rem),
+  radial-gradient(ellipse at 8% 32%,rgba(255,255,255,.78),transparent 30rem),
+  radial-gradient(ellipse at 50% 82%,rgba(211,224,199,.58),transparent 42rem),
+  linear-gradient(155deg,#c8e0df 0%,#f3e7d7 42%,#d5e3d4 78%,#ead9d9 100%)!important;
+}
+body[data-theme="day"] .dreamscape{
+ opacity:1;filter:saturate(1.08) contrast(1.04);
+ background:
+  radial-gradient(circle at 84% 10%,rgba(255,244,201,.9),rgba(255,242,205,.2) 15rem,transparent 24rem),
+  linear-gradient(180deg,rgba(193,220,222,.12),rgba(249,230,208,.06) 48%,rgba(145,177,151,.18));
+}
+body[data-theme="day"] .dreamscape:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:
+  repeating-conic-gradient(from 0deg at 84% 10%,rgba(255,246,211,.0) 0deg 7deg,rgba(255,246,211,.17) 8deg 9deg,rgba(255,246,211,0) 10deg 17deg);
+ mask-image:radial-gradient(ellipse at 84% 10%,#000 0%,rgba(0,0,0,.7) 19%,transparent 46%);
+ opacity:.7;
+}
+body[data-theme="day"] .dreamscape:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 4% 5%,rgba(255,255,255,.6),transparent 26%),
+  radial-gradient(ellipse at 98% 34%,rgba(255,255,255,.4),transparent 24%),
+  linear-gradient(180deg,transparent 60%,rgba(255,238,216,.18));
+}
+body[data-theme="day"] .dreamscape .distant{fill:#a8c5b0;opacity:.56}
+body[data-theme="day"] .dreamscape .mountain{fill:#829f8b;opacity:.5}
+body[data-theme="day"] .dreamscape .mist{fill:#fff8ec;opacity:.68}
+body[data-theme="day"] .dreamscape .branch{stroke:#655a50;stroke-width:11}
+body[data-theme="day"] .dreamscape .branch-thin{stroke:#947c68;stroke-width:3.5}
+body[data-theme="day"] .dreamscape .blossom{fill:#fffdf5;stroke:#e8c5b9;stroke-width:1.6}
+body[data-theme="day"] .dreamscape .blush{fill:#f1cbd1;stroke:#e5b2bd;stroke-width:1.4}
+body[data-theme="day"] .dreamscape .heart{fill:#d6a46e}
+body[data-theme="day"] .dreamscape .water{stroke:#fff8e9;stroke-width:3;opacity:.8}
+body[data-theme="day"] .dreamscape .roof{fill:#756a60;stroke:#e8d3b2;stroke-width:2;opacity:.95}
+body[data-theme="day"] .dreamscape .roofline{stroke:#f8e8c9;stroke-width:2.5;opacity:1}
+body[data-theme="day"] .dreamscape .wood{stroke:#8c7158;stroke-width:6}
+body[data-theme="day"] .dreamscape .lantern{fill:#ffe6ae;stroke:#bd9563;stroke-width:2}
+body[data-theme="day"] .hero{
+ min-height:286px;border:1px solid rgba(255,255,255,.96);
+ background:
+  linear-gradient(112deg,rgba(255,253,243,.88),rgba(250,239,220,.72) 48%,rgba(235,220,216,.7)),
+  radial-gradient(ellipse at 84% 12%,rgba(255,255,255,.8),transparent 44%);
+ box-shadow:0 28px 82px rgba(100,111,82,.2),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(190,157,113,.22);
+}
+body[data-theme="day"] .hero:before{
+ opacity:1;
+ background:
+  radial-gradient(ellipse at 82% 16%,rgba(255,255,255,.88),transparent 33%),
+  radial-gradient(ellipse at 12% 100%,rgba(205,170,120,.25),transparent 48%),
+  linear-gradient(120deg,transparent 48%,rgba(255,255,255,.28) 68%,transparent 82%);
+}
+body[data-theme="day"] .hero:after{color:rgba(151,119,77,.17);text-shadow:0 5px 28px rgba(255,255,255,.9)}
+body[data-theme="day"] .eyebrow{color:#9a7650}
+body[data-theme="day"] .hero h1{color:#4d6251;text-shadow:0 2px 22px #fff}
+body[data-theme="day"] .hero p{color:#748776}
+body[data-theme="day"] .stat strong{color:#637d65}
+body[data-theme="day"] .card{
+ border:1px solid rgba(255,255,255,.98);
+ background:linear-gradient(145deg,rgba(255,254,247,.94),rgba(242,237,222,.88));
+ box-shadow:0 17px 42px rgba(91,111,83,.15),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(190,157,113,.14);
+}
+body[data-theme="day"] .card:before{background:linear-gradient(90deg,transparent,rgba(198,165,116,.5),transparent)}
+body[data-theme="day"] .card:hover{transform:translateY(-4px);box-shadow:0 24px 52px rgba(91,111,83,.2)}
+body[data-theme="day"] .avatar{background:linear-gradient(145deg,#fff9e9,#f1dfe0);color:#a47c59;box-shadow:inset 0 0 0 1px #fff,0 4px 14px rgba(155,126,85,.12)}
+body[data-theme="day"] .tag{background:#f4ecdd;color:#977d5c}
+body[data-theme="day"] .tag.green{background:#e6eee2;color:#71886f}
+body[data-theme="day"] .links a,body[data-theme="day"] .links button{border-color:#e7d9c4;background:rgba(255,253,245,.86);color:#88704f}
+body[data-theme="day"] .links .copy{background:#f6e9e8;border-color:#ead2d0;color:#a2787b}
+body[data-theme="day"] .theme-toggle{background:rgba(255,249,230,.92);color:#826441;border-color:rgba(255,255,255,.98);box-shadow:0 8px 26px rgba(127,108,69,.2)}
+body[data-theme="day"] .btn.primary{background:linear-gradient(135deg,#b89a6e,#8fa58a);border-color:#b59a74}
+body[data-theme="day"] .chip.active{background:linear-gradient(135deg,#f3ead8,#e4eee0);border-color:#d7c6a8;color:#7f765e;box-shadow:0 5px 15px rgba(132,119,83,.14)}
+body[data-theme="day"] .footer{color:#82917e;text-shadow:0 1px 12px #fff}
 </style>
 </head>
 <body><div class="dreamscape" aria-hidden="true"><svg viewBox="0 0 1440 2400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">

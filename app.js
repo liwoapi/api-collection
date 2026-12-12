@@ -152,13 +152,13 @@ async function renderRecentSectionForRole(admin){
   if(heading)heading.textContent="最近收录";
   if(sub)sub.textContent="RECENTLY ADDED";
   if(pill)pill.innerHTML='最新 <b id="latestCount">0</b> 条';
-  if(footer){footer.dataset.target="collection";footer.dataset.action="";footer.innerHTML='查看全部更新 <span>→</span>'}
+  if(footer){footer.dataset.target="collection";footer.removeAttribute("data-action");footer.innerHTML='查看全部更新 <span>→</span>'}
   renderSites(allSites);return;
  }
  if(heading)heading.textContent="蹲站需求";
  if(sub)sub.textContent="SITE REQUESTS";
  if(pill)pill.innerHTML='最新 <b>…</b> 条';
- if(footer){footer.dataset.target="";footer.dataset.action="admin-requests";footer.innerHTML='管理全部需求 <span>→</span>'}
+ if(footer){footer.removeAttribute("data-target");footer.dataset.action="admin-requests";footer.innerHTML='管理全部需求 <span>→</span>'}
  if(host)host.innerHTML='<div class="empty-state"><span class="empty-star">✧</span><strong>正在整理大家的蹲站需求…</strong></div>';
  const {data,error}=await db.from("site_requests").select("id,site_name,details,contact,status,created_at").order("created_at",{ascending:false}).limit(3);
  if(error){if(host)host.innerHTML='<div class="empty-state"><strong>需求读取失败</strong><span>'+esc(error.message)+'</span></div>';return}

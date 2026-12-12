@@ -1138,6 +1138,29 @@ body:after{
   opacity:.92!important;
 }
 
+
+/* Explicitly restyle the four homepage CTA buttons missed by the global text palette. */
+.dashboard-actions button{
+  color:#765968!important;
+  background:linear-gradient(110deg,rgba(246,222,229,.72),rgba(225,195,211,.66))!important;
+  border:1px solid rgba(255,239,241,.82)!important;
+  text-shadow:0 1px 1px rgba(255,255,255,.42)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.52),0 3px 10px rgba(83,54,76,.14)!important;
+}
+.feature-content .soft-button,
+.feature-card .soft-button{
+  color:#765364!important;
+  background:linear-gradient(110deg,#f0d4df,#e7c4d3 52%,#efd1dd)!important;
+  border:1px solid rgba(255,239,241,.88)!important;
+  text-shadow:0 1px 1px rgba(255,255,255,.48)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.62),0 3px 12px rgba(91,55,80,.16)!important;
+}
+.dashboard-actions button:focus-visible,
+.feature-content .soft-button:focus-visible{
+  outline:2px solid rgba(255,239,241,.95)!important;
+  outline-offset:3px!important;
+}
+
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>

@@ -238,6 +238,36 @@ body:after{background:radial-gradient(ellipse at 50% 8%,rgba(244,211,255,.15),tr
 .modal{border-radius:28px}
 @media(max-width:390px){.hero{height:225px}.brand{top:72px}.section{padding:20px 13px 16px}.section-heading h2{font-size:29px}.nav-tile{min-height:78px}.collection-grid{grid-template-columns:1fr}.collection-card{min-height:100px}}
 
+
+/* LIWO imperial night-garden edition */
+:root{--pearl:#fff1fb;--rose-gold:#f5d4e7;--moon-lilac:#dcb9f4;--deep-plum:#21132f}
+body:before{background-image:linear-gradient(180deg,rgba(18,9,34,.02),rgba(13,7,27,.2)),url("./assets/night-garden.webp?v=485d44e");filter:saturate(1.18) contrast(1.04)}
+.site-shell{max-width:700px}
+.glass-panel,.feature-card{border:1px solid rgba(255,226,249,.78);box-shadow:0 0 0 1px rgba(255,239,255,.12),0 0 28px rgba(244,177,238,.28),0 18px 42px rgba(5,2,18,.4),inset 0 0 34px rgba(249,211,249,.13)}
+.glass-panel:before{inset:6px;border:1px solid rgba(255,231,249,.28);border-radius:inherit}
+.glass-panel:after{content:"✧　❀";right:17px;top:12px;color:#ffe2f5;letter-spacing:.22em;text-shadow:0 0 12px #f3b6e9}
+.ornate-dashboard{background:radial-gradient(ellipse at 50% 0,rgba(255,231,251,.22),transparent 42%),linear-gradient(145deg,rgba(105,72,124,.72),rgba(40,25,63,.9) 55%,rgba(81,48,96,.78));border:1px solid #f8dff4}
+.ornate-dashboard:before{inset:8px;border:1px solid rgba(255,235,251,.38);border-radius:23px}
+.ornate-dashboard:after{content:"❧　✧　❀　✧　❧";top:auto;bottom:8px;left:0;right:0;text-align:center;color:rgba(255,224,248,.72);letter-spacing:.3em}
+.ornate-dashboard h1{font-size:clamp(40px,10vw,58px);text-shadow:0 2px 2px #382344,0 0 12px #ffdff6,0 0 34px #e7a8ec}
+.section-heading{padding:4px 0 10px}
+.section-heading h2{letter-spacing:.08em;text-shadow:0 0 8px #fff,0 0 20px #e7a9e9}
+.section-heading h2:before,.section-heading h2:after{content:"❧";font-size:.82em;color:#f8d7ed;text-shadow:0 0 12px #f2b8e9}
+.feature-card{background:radial-gradient(ellipse at 100% 0,rgba(255,221,249,.23),transparent 44%),linear-gradient(145deg,rgba(89,60,111,.94),rgba(34,22,56,.9) 65%,rgba(86,52,99,.88))}
+.feature-card:after{content:"";position:absolute;inset:8px;border:1px solid rgba(255,232,249,.24);border-radius:16px;pointer-events:none}
+.feature-content h3{font-size:clamp(22px,6vw,28px);text-shadow:0 0 12px #f7c7ee}
+.soft-button{border-color:#fff0fb;background:linear-gradient(110deg,#ffe3f5,#e8c0f1 48%,#f8d9eb);box-shadow:0 0 0 3px rgba(255,226,248,.12),0 0 22px rgba(255,186,237,.6)}
+.progress-panel{background:radial-gradient(ellipse at 50% 0,rgba(255,223,249,.2),transparent 48%),linear-gradient(145deg,rgba(87,58,111,.86),rgba(35,24,59,.94))}
+.stat-card{border-color:rgba(255,222,248,.56);background:linear-gradient(145deg,rgba(116,82,137,.46),rgba(37,25,60,.76));box-shadow:inset 0 0 22px rgba(255,220,250,.1),0 0 14px rgba(233,173,235,.12)}
+.collection-card{border:1px solid rgba(255,226,248,.62);background:linear-gradient(145deg,rgba(103,71,125,.82),rgba(35,24,60,.9));box-shadow:inset 0 0 20px rgba(255,225,250,.1),0 8px 22px rgba(5,3,19,.28)}
+.collection-card:before,.collection-card:after{width:24px;height:24px;border-color:rgba(255,224,248,.82)}
+.collection-thumb{box-shadow:0 0 0 2px rgba(255,224,248,.12),0 0 16px rgba(244,183,239,.4)}
+.collection-link{border-color:rgba(255,224,248,.58);background:linear-gradient(110deg,rgba(255,223,247,.18),rgba(205,155,221,.16))}
+.collection-empty{border:1px dashed rgba(255,226,248,.56);background:radial-gradient(ellipse at 50% 0,rgba(249,213,247,.13),transparent 70%),rgba(23,15,42,.35)}
+.bottom-dock{border:1px solid #f9e2f5;box-shadow:0 0 0 3px rgba(255,224,249,.08),0 0 30px rgba(242,180,240,.48),inset 0 0 26px rgba(255,222,249,.18)}
+.bottom-note{font-size:13px;letter-spacing:.1em;text-shadow:0 0 12px #f0b9ec}
+@media(max-width:390px){.ornate-dashboard{padding-left:14px;padding-right:14px}.feature-content h3{font-size:20px}.section-heading h2{font-size:28px}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>

@@ -86,4 +86,4 @@ document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('[data-action="submit"]').forEach(b=>b.addEventListener('click',openSubmission));
 document.querySelectorAll('[data-action="request"]').forEach(b=>b.addEventListener('click',openRequest));
 
-initTheme();loadRows();
+$('adminLoginText').onclick=()=>$('loginpanel').classList.toggle('show');$('menuToggle').onclick=()=>$('mainNav').classList.toggle('collapsed');initTheme();loadRows();

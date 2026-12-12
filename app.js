@@ -48,9 +48,10 @@ async function loadSites(){
  const host=$("collectionList");
  if(host)host.innerHTML='<div class="collection-empty"><span>✧</span><strong>正在载入 109 条站点资料…</strong></div>';
  try{
-  const {data,error}=await db.from("api_sites").select("*").eq("status","published").order("created_at",{ascending:false}).limit(500);
+  const {data,error}=await db.from("api_sites").select("id,name,description,website_url,endpoint_url,category,icon_url,is_featured,status,created_at").eq("status","published").order("created_at",{ascending:false}).limit(500);
   if(error)throw error;
   allSites=Array.isArray(data)?data:[];
+  const total=$("dashTotal");if(total)total.textContent=String(allSites.length);
   renderSites(allSites);
   renderCollection();
   if(!allSites.length){

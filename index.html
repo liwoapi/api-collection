@@ -724,6 +724,122 @@ body[data-theme="day"] .mobile-dock{background:rgba(55,42,76,.9)}
 }
 @media(min-width:761px) and (max-width:980px){.feature-grid{grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr)}.update-item{grid-template-columns:28px minmax(0,1fr)}.update-item small{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* LIWO mobile reference redesign */
+html,body{background:#17172f!important;color:#f9edf8}
+body{background:radial-gradient(ellipse at 50% 0%,#625078 0%,#29233f 42%,#12172d 100%)!important;background-attachment:fixed!important}
+.dreamscape{position:fixed!important;inset:0!important;z-index:0!important;opacity:1!important;pointer-events:none!important}
+.dreamscape svg{width:100%;height:100%;object-fit:cover}
+.dreamscape .moon{fill:#fff0dd;filter:url(#glow);opacity:.94}
+.dreamscape .distant{fill:#6b6586;opacity:.75}
+.dreamscape .mountain{fill:#353653;opacity:.92}
+.dreamscape .mist{fill:#c6b4d3;opacity:.23}
+.dreamscape .water{fill:none;stroke:#e9c8ed;stroke-width:4;filter:url(#glow);opacity:.58}
+.dreamscape .branch,.dreamscape .branch-thin{fill:none;stroke:#d5a6cf;stroke-width:10;stroke-linecap:round;opacity:.8}
+.dreamscape .branch-thin{stroke:#f0c7e5;stroke-width:4}
+.dreamscape .blossom{fill:#fff0f5;stroke:#f4d5ef;stroke-width:2}
+.dreamscape .blush{fill:#f2c5e2;stroke:#f8d8ef;stroke-width:2}
+.dreamscape .heart{fill:#ffe7bd}
+.dreamscape .roof{fill:#25243d;stroke:#e8c1e8;stroke-width:5}
+.dreamscape .roofline{fill:none;stroke:#f5d3ec;stroke-width:6;filter:url(#glow)}
+.dreamscape .wood{fill:none;stroke:#e5c6d9;stroke-width:8}
+.dreamscape .lantern{fill:#ffe5b7;stroke:#fff0d5;stroke-width:5;filter:url(#glow)}
+.shell{max-width:1180px!important;padding:0 20px 100px!important;z-index:2}
+.hero{min-height:250px!important;margin:0 -20px 0!important;padding:54px 24px 28px!important;border:0!important;border-radius:0 0 32px 32px!important;background:linear-gradient(180deg,rgba(21,20,43,.16),rgba(33,27,56,.58))!important;box-shadow:0 16px 40px rgba(9,8,28,.18)!important;text-align:center}
+.hero:before{content:"";position:absolute;inset:8px;border:1px solid rgba(249,211,244,.28);border-radius:25px;pointer-events:none}
+.hero:after{content:"";position:absolute;right:10%;top:0;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,#fff2df 0 45%,rgba(255,224,220,.55) 57%,transparent 72%);filter:blur(1px);z-index:-1}
+.hero-bloom{opacity:1!important;filter:drop-shadow(0 0 15px #f5c8ec)!important}
+.eyebrow{color:#f2d0ec!important;letter-spacing:.3em}
+.hero h1{color:#fff1fb!important;font-size:clamp(32px,8vw,52px)!important;text-shadow:0 0 20px #f3b9eb,0 3px 14px #181329!important;letter-spacing:.13em!important}
+.hero p{color:#ead9ef!important}
+.stats{justify-content:center!important}
+.stat strong{color:#ffe9f8!important;text-shadow:0 0 12px #edb8e9}
+.stat span{color:#dfc9e6!important}
+.theme-controls{top:14px!important;right:14px!important}
+.theme-toggle{border:1px solid rgba(255,220,248,.5)!important;background:rgba(43,32,66,.65)!important;color:#fff0fb!important;backdrop-filter:blur(18px);border-radius:999px!important}
+.dream-nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;margin:16px 0 18px!important;padding:10px!important;border:1px solid rgba(250,207,246,.55)!important;border-radius:25px!important;background:linear-gradient(145deg,rgba(49,37,75,.82),rgba(35,31,65,.74))!important;box-shadow:0 0 30px rgba(230,164,237,.17),inset 0 0 25px rgba(255,221,250,.08)!important;backdrop-filter:blur(22px)}
+.dream-nav-item{min-height:78px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;border:1px solid rgba(244,204,244,.12)!important;border-radius:14px!important;background:transparent!important;color:#f6e5f5!important;font:500 12px "Songti SC",STSong,serif!important;letter-spacing:.06em!important}
+.dream-nav-item span{font-size:25px!important;line-height:1!important;color:#f8d9f0!important;text-shadow:0 0 12px #f3b5e7!important}
+.dream-nav-item.active{border:1px solid rgba(255,220,249,.72)!important;background:radial-gradient(ellipse,rgba(248,196,243,.28),rgba(187,138,209,.1))!important;box-shadow:0 0 20px rgba(249,190,239,.32),inset 0 0 14px rgba(255,229,250,.15)!important}
+.toolbar{margin:16px 0 10px!important}
+.searchbox input{height:48px!important;border:1px solid rgba(248,211,245,.38)!important;border-radius:999px!important;background:rgba(37,31,65,.72)!important;color:#fff!important;backdrop-filter:blur(18px)}
+.searchbox input::placeholder{color:#d6c2df}
+.searchbox:before{color:#f4c8ec}
+.btn,.btn.soft{background:rgba(63,48,85,.76)!important;border-color:rgba(246,207,242,.38)!important;color:#f9eafa!important}
+.btn.primary{background:linear-gradient(120deg,#f5d5f0,#c89cdb)!important;color:#51385f!important}
+.filterbar{padding:4px 0 14px!important}
+.chip{background:rgba(44,37,68,.75)!important;border-color:rgba(240,204,241,.28)!important;color:#ead9ed!important}
+.chip.active{background:linear-gradient(120deg,#e5b9e7,#b99ad5)!important;color:#493450!important}
+.feature-grid{display:grid!important;grid-template-columns:1fr!important;gap:14px!important;margin:12px 0 18px!important}
+.community-section,.community-aside{border:1px solid rgba(255,217,250,.58)!important;border-radius:25px!important;background:linear-gradient(145deg,rgba(55,43,81,.82),rgba(39,34,69,.78))!important;box-shadow:0 12px 38px rgba(8,7,27,.28),inset 0 0 24px rgba(255,217,248,.07)!important;backdrop-filter:blur(22px)}
+.community-section{padding:20px 17px!important}
+.community-title{justify-content:space-between!important}
+.community-title h2{color:#ffe9f8!important;font:500 29px "Songti SC",STSong,serif!important;letter-spacing:.18em!important;text-shadow:0 0 14px rgba(246,184,235,.45)}
+.section-kicker{color:#e8c6eb!important;letter-spacing:.25em}
+.count-pill{color:#fff0fa!important;border-color:rgba(255,216,248,.55)!important;background:rgba(211,156,220,.2)!important}
+.update-list{gap:0!important}
+.update-item{position:relative;grid-template-columns:64px minmax(0,1fr) auto!important;gap:12px!important;min-height:76px!important;padding:9px 0!important;border-top:1px solid rgba(244,211,246,.22)!important}
+.update-item:before{content:"✿";grid-column:1;grid-row:1/3;display:grid;place-items:center;width:62px;height:58px;border:1px solid rgba(255,226,250,.5);border-radius:13px;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.5),transparent 42%),linear-gradient(145deg,#9d83b9,#514c7b 55%,#d6a9d4);color:#fff0fb;font-size:24px;box-shadow:0 0 14px rgba(235,183,241,.22)}
+.update-mark{display:none!important}
+.update-item>div:nth-child(2){grid-column:2;grid-row:1/3;align-self:center}
+.update-item strong{color:#fff1fb!important;font:500 16px "Songti SC",STSong,serif!important}
+.update-item small{display:block;color:#d7c5e1!important;font-size:11px!important;margin-top:4px}
+.update-item:after{content:"新收录";grid-column:3;grid-row:1/3;align-self:center;padding:5px 10px;border:1px solid rgba(255,221,250,.62);border-radius:999px;color:#ffe8f8;font-size:10px;box-shadow:0 0 12px rgba(245,184,237,.28)}
+.updates-foot{justify-content:center!important;padding-top:15px!important}
+.updates-foot>span{display:none}
+.text-link{padding:8px 26px!important;border:1px solid rgba(255,222,250,.55)!important;border-radius:999px!important;background:linear-gradient(120deg,rgba(226,172,231,.35),rgba(158,132,201,.35))!important;color:#fff0fb!important;box-shadow:0 0 16px rgba(238,181,239,.25)}
+.community-aside{padding:14px!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+.aside-heading{grid-column:1/-1!important}
+.aside-heading h2{font-size:24px!important}
+.community-card{min-width:0!important;min-height:190px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:8px!important;padding:15px 12px!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(111,83,133,.68),rgba(48,39,77,.82))!important}
+.community-card-copy{max-width:100%!important}
+.community-card h3{font-size:19px!important;color:#fff0fa!important}
+.community-card p{font-size:11px!important;color:#e5d4eb!important;line-height:1.6}
+.community-card-icon{font-size:25px!important}
+.glow-button{max-width:100%;padding:8px 10px!important;font-size:10px!important;white-space:nowrap;background:linear-gradient(120deg,#ffe5f7,#d5afe9)!important;color:#593f69!important;box-shadow:0 0 18px rgba(255,207,247,.4)!important}
+.card-flower,.card-moon{opacity:.38!important;right:0!important;top:0!important}
+.community-note{grid-column:1/-1!important}
+.progress-panel{margin:14px 0 20px;padding:18px 14px;border:1px solid rgba(255,220,249,.52);border-radius:24px;background:linear-gradient(145deg,rgba(56,43,83,.83),rgba(37,34,69,.78));box-shadow:0 12px 35px rgba(8,7,27,.24),inset 0 0 20px rgba(255,223,249,.07);backdrop-filter:blur(20px)}
+.progress-heading{text-align:center;color:#ffe9f8;font:500 25px "Songti SC",STSong,serif;letter-spacing:.15em;margin-bottom:13px}
+.progress-heading i{font:11px Georgia,serif;color:#e4c5e9;letter-spacing:.2em}
+.progress-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.progress-cell{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 4px;border:1px solid rgba(255,218,249,.24);border-radius:15px;background:rgba(116,88,141,.22);text-align:center}
+.progress-cell span{font-size:21px;color:#ffe2f5;text-shadow:0 0 12px #f1b9ea}
+.progress-cell strong{font:500 12px "Songti SC",STSong,serif;color:#fff0fa}
+.progress-cell small{font-size:9px;color:#d5c3df}
+.sectionhead h2{color:#fff0fa!important}
+.card{background:linear-gradient(145deg,rgba(54,43,80,.86),rgba(40,36,70,.82))!important;border-color:rgba(250,216,247,.35)!important;color:#fff0fa!important}
+.card h3{color:#fff0fa!important}
+.category,.desc{color:#d9c8e3!important}
+.links a,.links button{background:rgba(56,44,79,.8)!important;color:#f9eafa!important;border-color:rgba(246,211,246,.3)!important}
+.footer{color:#d5c2df!important}
+.mobile-dock{background:rgba(45,34,72,.9)!important;border-color:rgba(255,223,249,.62)!important;box-shadow:0 0 30px rgba(230,165,237,.35),0 14px 38px rgba(5,4,20,.5)!important}
+body[data-theme="day"]{background:linear-gradient(160deg,#f8eaf4,#d9d7ef 45%,#f5e4ec)!important;color:#594865}
+body[data-theme="day"] .dreamscape{opacity:.76!important;filter:saturate(.72) brightness(1.35)!important}
+body[data-theme="day"] .hero{background:linear-gradient(180deg,rgba(73,54,93,.25),rgba(248,235,247,.62))!important}
+body[data-theme="day"] .dream-nav,body[data-theme="day"] .community-section,body[data-theme="day"] .community-aside,body[data-theme="day"] .progress-panel{background:linear-gradient(145deg,rgba(255,245,253,.82),rgba(224,211,238,.78))!important;border-color:rgba(255,255,255,.8)!important}
+body[data-theme="day"] .dream-nav-item,body[data-theme="day"] .community-title h2,body[data-theme="day"] .progress-heading,body[data-theme="day"] .progress-cell strong,body[data-theme="day"] .update-item strong{color:#654c70!important}
+body[data-theme="day"] .community-card{background:linear-gradient(145deg,rgba(180,147,198,.78),rgba(115,103,154,.76))!important}
+body[data-theme="day"] .community-card h3,body[data-theme="day"] .community-card p{color:#fff!important}
+@media(max-width:760px){
+ .shell{padding:0 12px 108px!important}
+ .hero{margin:0 -12px!important;min-height:245px!important;padding:54px 14px 22px!important}
+ .hero-bloom{width:62%!important;right:-25px!important;top:-8px!important;opacity:.78!important}
+ .hero h1{font-size:clamp(31px,8vw,39px)!important}
+ .dream-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin:13px 0 14px!important;padding:7px!important}
+ .dream-nav-item{min-height:76px!important;font-size:11px!important}
+ .toolbar{gap:7px!important}
+ .toolbar>.btn{font-size:11px!important;padding:8px 10px!important}
+ .feature-grid{grid-template-columns:1fr!important}
+ .community-aside{grid-template-columns:1fr 1fr!important}
+ .community-card{min-height:182px!important}
+ .progress-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .progress-cell{padding:10px 2px!important}
+ .progress-cell strong{font-size:10px!important}
+ .progress-cell small{font-size:8px!important}
+ .mobile-dock{left:10px!important;right:10px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important}
+}
+@media(min-width:761px){.feature-grid{grid-template-columns:1.5fr 1fr!important}.community-aside{grid-template-columns:1fr 1fr!important}.aside-heading,.community-note{grid-column:1/-1!important}}
 </style>
 </head>
 <body><div class="dreamscape" aria-hidden="true"><svg viewBox="0 0 1440 2400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
@@ -770,11 +886,14 @@ body[data-theme="day"] .mobile-dock{background:rgba(55,42,76,.9)}
 </svg><div class="eyebrow">PEAR BLOSSOM · API DIRECTORY</div><h1>梨涡 · API 合集</h1><p>把值得收藏的接口，妥帖收于一页。</p><div class="stats"><div class="stat"><strong id="total">—</strong><span>收录站点</span></div><div class="stat"><strong id="favCount">0</strong><span>我的收藏</span></div><div class="stat"><strong id="visibleCount">—</strong><span>当前结果</span></div></div></header>
 
 <nav class="dream-nav" aria-label="主导航">
- <button class="dream-nav-item active" data-jump="top"><span>✧</span>首页</button>
- <button class="dream-nav-item" data-jump="directory"><span>▦</span>站点合集</button>
- <button class="dream-nav-item" data-jump="updatesSection"><span>✿</span>最近收录</button>
- <button class="dream-nav-item" data-action="submit"><span>♧</span>推荐站点</button>
- <button class="dream-nav-item" data-action="request"><span>☾</span>蹲站子</button>
+ <button class="dream-nav-item" data-jump="directory"><span>♧</span>站点合集</button>
+ <button class="dream-nav-item active" data-jump="updatesSection"><span>★</span>最近收录</button>
+ <button class="dream-nav-item" data-jump="community"><span>♙</span>社区征集</button>
+ <button class="dream-nav-item" data-jump="directory"><span>▤</span>使用指南</button>
+ <button class="dream-nav-item" data-action="submit"><span>♬</span>推荐站点</button>
+ <button class="dream-nav-item" data-action="request"><span>⌕</span>蹲站子</button>
+ <button class="dream-nav-item" data-action="submit"><span>♡</span>我的投稿</button>
+ <button class="dream-nav-item" data-jump="about"><span>ⓘ</span>关于梨涡</button>
 </nav>
 <div class="toolbar"><div class="searchbox"><input id="search" placeholder="搜索站点名称、描述或接口地址…" autocomplete="off"></div><button class="btn soft" id="adminToggle">管理登录</button></div>
 <div class="filterbar" id="filters"></div>
@@ -785,7 +904,7 @@ body[data-theme="day"] .mobile-dock{background:rgba(55,42,76,.9)}
 <div class="update-list" id="updateList"><div class="empty">正在载入最近收录…</div></div>
 <div class="updates-foot"><span>每一次收录，都是一枚新的星光</span><button class="text-link" id="showUpdates">查看最新动态 ↑</button></div>
 </section>
-<aside class="community-aside">
+<aside class="community-aside" id="community">
 <div class="community-title aside-heading"><div><span class="section-kicker">COMMUNITY</span><h2>社区征集</h2></div><span class="butterfly">✧</span></div>
 <article class="community-card recommend-card">
 <div class="community-card-icon">♛</div><div class="community-card-copy"><h3>推荐站点</h3><p>发现好用的站点？分享给梨涡吧。</p><button class="glow-button" id="openSubmit">立即投稿 <span>›</span></button></div><span class="card-flower">✿</span>
@@ -796,12 +915,20 @@ body[data-theme="day"] .mobile-dock{background:rgba(55,42,76,.9)}
 <div class="community-note"><span>✧</span><div><strong>每一份期待，都值得被认真寻找</strong><small>站点由管理员核实后统一收录</small></div></div>
 </aside>
 </div>
-
+<section class="progress-panel" aria-label="社区进度">
+ <div class="progress-heading"><span>投稿进度</span><i>· PROGRESS ·</i></div>
+ <div class="progress-grid">
+  <div class="progress-cell"><span>⌛</span><strong>待审核</strong><small>由管理员核实</small></div>
+  <div class="progress-cell"><span>✧</span><strong>正在寻找</strong><small>蹲站需求处理中</small></div>
+  <div class="progress-cell"><span>✓</span><strong>已收录</strong><small>持续更新中</small></div>
+  <div class="progress-cell"><span>♡</span><strong>共建梨涡</strong><small>感谢每一份分享</small></div>
+ </div>
+</section>
 <div class="adminbar" id="adminbar"><button class="btn primary" id="addBtn">＋ 新增站点</button><button class="btn" id="exportBtn">导出资料</button><button class="btn" id="importBtn">导入资料</button><button class="btn" id="logoutBtn">退出管理</button><button class="btn" id="refreshSubmissions">刷新投稿</button><input type="file" id="importFile" accept="application/json" hidden><div class="review-panel"><h3>游客投稿审核</h3><div class="review-list" id="reviewList">登录后查看待审核投稿。</div><h3 style="margin-top:18px">蹲站子审核</h3><div class="review-list" id="requestReviewList">登录后查看蹲站需求。</div></div></div>
 <div class="loginpanel" id="loginpanel"><div class="loginrow"><input id="email" type="email" placeholder="管理员邮箱"><input id="password" type="password" placeholder="管理员密码"><button class="btn primary" id="loginBtn">登录</button></div><div class="status" id="loginStatus">仅管理员账号可进入编辑模式。</div></div>
 <div class="sectionhead" id="directory"><h2 id="heading">全部 API 站点</h2><span id="subheading">正在连接云端…</span></div>
 <main class="grid" id="list"><div class="loading">正在载入梨涡的收藏…</div></main>
-<div class="footer">梨涡 · API 合集　✧　愿每一次寻找，都有回响</div>
+<div class="footer" id="about">梨涡 · API 合集　✧　愿每一次寻找，都有回响</div>
 </div>
 <nav class="mobile-dock" aria-label="底部导航">
 <button class="dock-item active" data-jump="top"><span>⌂</span>首页</button>

@@ -121,12 +121,9 @@ async function checkAdmin(){
   const {data:{user},error:userError}=await db.auth.getUser();
   if(userError)throw userError;
   if(!user){isAdmin=false;return false}
-  const [a,s]=await Promise.all([
-   db.from("api_admins").select("user_id").eq("user_id",user.id).maybeSingle(),
-   db.from("site_admins").select("user_id").eq("user_id",user.id).maybeSingle()
-  ]);
-  if(a.error&&s.error)throw new Error("管理员权限读取失败："+a.error.message+"；"+s.error.message);
-  isAdmin=!!(a.data||s.data);
+  const {data:adminRow,error:adminError}=await db.from("site_admins").select("user_id").eq("user_id",user.id).maybeSingle();
+  if(adminError)throw new Error("管理员权限读取失败："+adminError.message);
+  isAdmin=!!adminRow;
   return isAdmin;
  }catch(error){isAdmin=false;console.error("checkAdmin failed",error);return false}
 }

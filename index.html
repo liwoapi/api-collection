@@ -757,6 +757,15 @@ body:after{
 .bottom-dock{background:linear-gradient(110deg,rgba(104,88,119,.38),rgba(145,126,153,.30),rgba(104,88,119,.38))!important}
 @media(prefers-reduced-motion:reduce){.moving-moon,.moving-sun,.living-garden:before,.living-garden:after{animation:none!important}}
 
+
+/* glass clarity pass: same mauve RGB hues, substantially lower fill opacity */
+.glass-panel,.ornate-dashboard,.section.glass-panel,.progress-panel,.recent-panel,.collection-panel,.modal{
+ background:linear-gradient(135deg,rgba(224,211,226,.035),rgba(194,181,207,.022) 48%,rgba(226,207,223,.03))!important;
+}
+.feature-card{background:linear-gradient(135deg,rgba(220,205,224,.035),rgba(193,179,208,.022))!important}
+.collection-card{background:linear-gradient(135deg,rgba(194,179,210,.035),rgba(174,162,197,.025))!important}
+.bottom-dock{background:linear-gradient(110deg,rgba(104,88,119,.24),rgba(145,126,153,.18),rgba(104,88,119,.24))!important}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>

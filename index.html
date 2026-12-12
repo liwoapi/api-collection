@@ -1040,6 +1040,52 @@ body:after{
   border-color:rgba(255,231,207,.46)!important;
 }
 
+
+/* Muted rose-ivory typography: remove the harsh gold glow while keeping contrast. */
+.site-shell,.site-shell h1,.site-shell h2,.site-shell h3,.site-shell h4,
+.site-shell p,.site-shell span,.site-shell strong,.site-shell small,
+.site-shell label,.site-shell button,.modal,.modal h2,.modal p,.modal label{
+  color:#ead9df!important;
+  text-shadow:0 1px 3px rgba(63,43,66,.38)!important;
+}
+.site-shell h1,.site-shell h2,.site-shell h3,.section-heading h2,
+.dashboard-stats strong,.collection-card strong,.site-name{
+  color:#f2e1e5!important;
+  text-shadow:0 1px 3px rgba(74,48,75,.42)!important;
+}
+.site-shell input,.site-shell textarea,.site-shell select,
+.site-shell input::placeholder,.site-shell textarea::placeholder{
+  color:#f0dfe4!important;
+  caret-color:#f0dfe4!important;
+  text-shadow:none!important;
+}
+.site-shell .heading-rule,.site-shell .nav-icon,.site-shell .stat-icon,
+.site-shell .dashboard-ornament,.site-shell .empty-star{
+  color:#e9cbd5!important;
+  filter:drop-shadow(0 0 2px rgba(238,207,218,.28))!important;
+}
+.collection-card .collection-info>strong,.collection-card .site-name,.site-row .site-name{
+  color:#f2e1e5!important;
+  text-shadow:0 1px 3px rgba(74,48,75,.42)!important;
+}
+.collection-card .collection-info p,.collection-card .site-desc,.site-row .site-desc,.site-row .site-date{
+  color:#e7d6dd!important;
+}
+.collection-card .collection-flag,.collection-card .collection-link,.site-row .collection-link{
+  color:#f4e3e7!important;
+  text-shadow:0 1px 2px rgba(55,37,65,.42)!important;
+  border-color:rgba(239,213,222,.66)!important;
+}
+/* Shift the garden artwork toward smoky rose without changing the image or layout. */
+body:before{
+  background:linear-gradient(180deg,rgba(169,119,148,.16),rgba(188,139,160,.13) 55%,rgba(151,111,145,.15)),url("./assets/night-garden.webp?v=485d44e") center top/cover no-repeat!important;
+  filter:saturate(.53) brightness(1.25) contrast(.96)!important;
+}
+body:after{
+  background:linear-gradient(180deg,rgba(203,160,178,.055),rgba(183,137,160,.045))!important;
+  opacity:.9!important;
+}
+
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>

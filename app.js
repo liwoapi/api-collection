@@ -107,11 +107,9 @@ function searchModal(){
  });
 }
 function loginModal(){
- const adminPanel='<div class="admin-summary"><strong>站点管理</strong><span>共 '+allSites.length+' 条已收录</span></div><button type="button" class="form-submit" id="openSubmissions">收到的投稿 <span id="pendingSubmissionCount">…</span></button><div id="adminSubmissions" class="admin-submissions"></div><details class="admin-add-details"><summary>＋ 新增站点</summary><form class="form-stack" id="adminSiteForm"><label>站点名称<input name="name" required maxlength="100"></label><label>网站地址<input name="website_url" type="url" required placeholder="https://"></label><label>URL 地址<input name="endpoint_url" type="url" placeholder="https://"></label><label>分类<input name="category" value="API站点" maxlength="60"></label><label>简介<textarea name="description" maxlength="500"></textarea></label><label>缩略图地址（选填）<input name="icon_url" type="url" placeholder="https://"></label><button class="form-submit">新增站点</button></form></details><div class="admin-list-head"><strong>已收录站点</strong><span>选择条目即可编辑</span></div><input id="adminSiteSearch" class="admin-site-search" type="search" placeholder="搜索站点名称或简介…"><div class="admin-sites-list" id="adminSitesList">'+allSites.map(x=>'<div class="admin-site-row" data-admin-search="'+esc((x.name||"")+" "+(x.description||""))+'"><span class="admin-site-name">'+esc(x.name)+'</span><div class="admin-row-actions"><button type="button" class="admin-move" data-move-site="'+esc(x.id)+'" data-direction="-1" aria-label="上移">↑</button><button type="button" class="admin-move" data-move-site="'+esc(x.id)+'" data-direction="1" aria-label="下移">↓</button><button type="button" class="outline-action" data-edit-site="'+esc(x.id)+'">编辑</button><button type="button" class="outline-action admin-delete" data-delete-site="'+esc(x.id)+'">删除</button></div></div>').join('')+'</div><button class="outline-action admin-signout" id="signOutBtn">退出管理员</button>';
+ const adminPanel='<div class="admin-summary"><strong>站点管理</strong><span>共 '+allSites.length+' 条已收录</span></div><details class="admin-add-details"><summary>＋ 新增站点</summary><form class="form-stack" id="adminSiteForm"><label>站点名称<input name="name" required maxlength="100"></label><label>网站地址<input name="website_url" type="url" required placeholder="https://"></label><label>URL 地址<input name="endpoint_url" type="url" placeholder="https://"></label><label>分类<input name="category" value="API站点" maxlength="60"></label><label>简介<textarea name="description" maxlength="500"></textarea></label><label>缩略图地址（选填）<input name="icon_url" type="url" placeholder="https://"></label><button class="form-submit">新增站点</button></form></details><div class="admin-list-head"><strong>已收录站点</strong><span>选择条目即可编辑</span></div><input id="adminSiteSearch" class="admin-site-search" type="search" placeholder="搜索站点名称或简介…"><div class="admin-sites-list" id="adminSitesList">'+allSites.map(x=>'<div class="admin-site-row" data-admin-search="'+esc((x.name||"")+" "+(x.description||""))+'"><span class="admin-site-name">'+esc(x.name)+'</span><div class="admin-row-actions"><button type="button" class="admin-move" data-move-site="'+esc(x.id)+'" data-direction="-1" aria-label="上移">↑</button><button type="button" class="admin-move" data-move-site="'+esc(x.id)+'" data-direction="1" aria-label="下移">↓</button><button type="button" class="outline-action" data-edit-site="'+esc(x.id)+'">编辑</button><button type="button" class="outline-action admin-delete" data-delete-site="'+esc(x.id)+'">删除</button></div></div>').join('')+'</div><button class="outline-action admin-signout" id="signOutBtn">退出管理员</button>';
  openModal(isAdmin?"管理员中心":"管理员登录",isAdmin?adminPanel:'<p class="modal-copy">此入口仅供站点管理员使用。</p><form class="form-stack" id="loginForm"><label>管理员邮箱<input name="email" type="email" required autocomplete="username"></label><label>密码<input name="password" type="password" required autocomplete="current-password"></label><button class="form-submit" id="loginSubmit">登录</button><p class="modal-copy" id="loginError" role="alert"></p></form>');
  if(isAdmin){
-  $("openSubmissions").addEventListener("click",loadAdminSubmissions);
-  loadAdminSubmissionCount();
   $("adminSiteSearch").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll("#adminSitesList .admin-site-row").forEach(row=>{row.hidden=!row.dataset.adminSearch.toLowerCase().includes(q)})});
   $("adminSiteForm").addEventListener("submit",async e=>{e.preventDefault();const payload=Object.fromEntries(new FormData(e.currentTarget).entries());const nextOrder=(allSites.reduce((m,x)=>Math.max(m,Number(x.sort_order)||0),0)+1);const {error}=await db.from("api_sites").insert({...payload,status:"published",sort_order:nextOrder});if(error){toast("发布失败："+error.message);console.error(error);return}toast("站点已新增");await loadSites();loginModal();loadStats()});
   $("signOutBtn").addEventListener("click",async()=>{const {error}=await db.auth.signOut();if(error){toast("退出失败："+error.message);return}isAdmin=false;closeModal();toast("已退出")});
@@ -134,13 +132,23 @@ async function checkAdmin(){
  try{
   const {data:{user},error:userError}=await db.auth.getUser();
   if(userError)throw userError;
-  if(!user){isAdmin=false;const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut){inboxShortcut.hidden=false;inboxShortcut.textContent="✧ 投稿须知";inboxShortcut.dataset.action="submission-info";}return false}
+  if(!user){isAdmin=false;const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut){inboxShortcut.hidden=false;inboxShortcut.textContent="✧ 投稿须知";inboxShortcut.dataset.action="submission-info";}const recentBtn=$("dashboardRecentBtn");if(recentBtn){recentBtn.dataset.target="recent";recentBtn.dataset.action="";recentBtn.textContent="✧ 最近收录";}return false}
   const {data:adminRow,error:adminError}=await db.from("site_admins").select("user_id").eq("user_id",user.id).maybeSingle();
   if(adminError)throw new Error("管理员权限读取失败："+adminError.message);
   isAdmin=!!adminRow;
-  const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut){inboxShortcut.hidden=false;inboxShortcut.dataset.action=isAdmin?"inbox":"submission-info";inboxShortcut.innerHTML=isAdmin?'✉ 收到的投稿 <span id="pendingSubmissionCount">（待处理…）</span>':"✧ 投稿须知";if(isAdmin)loadAdminSubmissionCount();}
+  const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut){inboxShortcut.hidden=false;inboxShortcut.dataset.action=isAdmin?"inbox":"submission-info";inboxShortcut.innerHTML=isAdmin?'✉ 收到的投稿 <span id="pendingSubmissionCount">（待处理…）</span>':"✧ 投稿须知";if(isAdmin)loadAdminSubmissionCount();}const recentBtn=$("dashboardRecentBtn");if(recentBtn){recentBtn.dataset.target=isAdmin?"": "recent";recentBtn.dataset.action=isAdmin?"admin-requests":"";recentBtn.textContent=isAdmin?"✧ 蹲站子":"✧ 最近收录";}
   return isAdmin;
- }catch(error){isAdmin=false;const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut){inboxShortcut.hidden=false;inboxShortcut.textContent="✧ 投稿须知";inboxShortcut.dataset.action="submission-info";}console.error("checkAdmin failed",error);return false}
+ }catch(error){isAdmin=false;const inboxShortcut=$("adminInboxShortcut");if(inboxShortcut){inboxShortcut.hidden=false;inboxShortcut.textContent="✧ 投稿须知";inboxShortcut.dataset.action="submission-info";}const recentBtn=$("dashboardRecentBtn");if(recentBtn){recentBtn.dataset.target="recent";recentBtn.dataset.action="";recentBtn.textContent="✧ 最近收录";}console.error("checkAdmin failed",error);return false}
+}
+async function loadAdminSiteRequests(){
+ if(!isAdmin)return;
+ openModal("蹲站子需求",'<div id="adminSiteRequests" class="admin-submissions"><p class="modal-copy">正在读取需求…</p></div>');
+ const host=$("adminSiteRequests");if(!host)return;
+ const {data,error}=await db.from("site_requests").select("id,site_name,details,contact,status,created_at").order("created_at",{ascending:false}).limit(200);
+ if(error){host.innerHTML='<p class="modal-copy">需求读取失败：'+esc(error.message)+'</p>';return}
+ if(!data?.length){host.innerHTML='<p class="modal-copy">目前还没有蹲站需求。</p>';return}
+ const labels={pending:"待处理",searching:"寻找中",found:"已找到",unavailable:"暂无法找到"};
+ host.innerHTML='<div class="admin-list-head"><strong>蹲站子需求</strong><span>共 '+data.length+' 条</span></div>'+data.map(row=>'<article class="admin-submission-card"><div class="admin-submission-head"><strong>'+esc(row.site_name)+'</strong><span>'+esc(labels[row.status]||row.status)+'</span></div><p>'+esc(row.details||"暂无补充说明")+'</p><p>联系方式：'+esc(row.contact||"未填写")+'</p><small>'+new Date(row.created_at).toLocaleString("zh-CN")+'</small><div class="admin-row-actions"><button type="button" class="outline-action" data-request-status="'+esc(row.id)+'" data-status="searching">寻找中</button><button type="button" class="outline-action" data-request-status="'+esc(row.id)+'" data-status="found">已找到</button><button type="button" class="outline-action admin-delete" data-request-status="'+esc(row.id)+'" data-status="unavailable">暂无法找到</button></div></article>').join('');
 }
 async function loadAdminSubmissionCount(){
  const {count,error}=await db.from("api_submissions").select("id",{count:"exact",head:true}).eq("status","pending");
@@ -173,6 +181,16 @@ document.addEventListener("click",async e=>{
   const {error:saveError}=await db.from("api_submissions").update({website_url:website.trim(),endpoint_url:endpoint.trim()}).eq("id",row.id).eq("status","pending");
   if(saveError){editSubmission.disabled=false;editSubmission.textContent="修改链接";toast("保存修改失败："+saveError.message);return}
   toast("投稿链接已更新；审核收录时将使用新链接");await loadAdminSubmissions();return;
+ }
+  const requestStatus=e.target.closest("[data-request-status]");
+ if(requestStatus&&isAdmin){
+  const status=requestStatus.dataset.status;
+  const labels={searching:"寻找中",found:"已找到",unavailable:"暂无法找到"};
+  if(!window.confirm("将这条蹲站需求标记为「"+labels[status]+"」？"))return;
+  requestStatus.disabled=true;
+  const {error}=await db.from("site_requests").update({status,reviewed_at:new Date().toISOString()}).eq("id",requestStatus.dataset.requestStatus);
+  if(error){requestStatus.disabled=false;toast("更新失败："+error.message);return}
+  toast("需求状态已更新");await loadAdminSiteRequests();return;
  }
   const approve=e.target.closest("[data-approve-submission]");
  if(approve&&isAdmin){
@@ -231,6 +249,7 @@ document.addEventListener("click",async e=>{
  if(action==="submit")submitForm();
  else if(action==="submission-info")simpleModal("投稿须知","发现值得收藏的工具，可以点击首页「立即投稿」填写站点名称、网站地址和简介。提交后会进入管理员审核队列；审核通过后正式收录到站点合集。请尽量填写准确的网址与有效介绍，避免重复投稿。感谢你一起完善梨涡。");
  else if(action==="inbox"){if(isAdmin){openModal("收到的投稿",'<div id="adminSubmissions" class="admin-submissions"></div>');loadAdminSubmissions();}}
+ else if(action==="admin-requests"){if(isAdmin)loadAdminSiteRequests();}
  else if(action==="request")requestForm();
  else if(action==="guide")simpleModal("使用指南","浏览站点合集，点击站点卡片即可访问。发现好用的工具，可以通过「推荐站点」提交；暂未收录的工具，可以通过「蹲站子」告诉我们。所有投稿经管理员核实后发布。");
  else if(action==="about")simpleModal("关于梨涡","梨涡 · API 合集，收集值得收藏的 AI、创作与效率工具。希望每一次灵感，都能在这里找到回响。");

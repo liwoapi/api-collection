@@ -1445,6 +1445,54 @@ body[data-theme="day"] .dock-submit span{color:#70496d!important}
 @media(max-width:380px){.grid{grid-template-columns:1fr!important}.hero h1{font-size:31px!important}.dream-nav-item{font-size:11px!important}}
 @media(prefers-reduced-motion:reduce){.falling-petal,.ambient-light{animation:none!important}}
 
+
+/* illustrated garden scene — distinct skies and architecture for each theme */
+.dreamscape .scene-sky{transition:fill .7s ease}
+.scene-extra{pointer-events:none}
+.scene-mountain.far{fill:#9b9fc7;opacity:.42}.scene-mountain.mid{fill:#6874a2;opacity:.55}
+.snowline{fill:none;stroke:#f8e9f4;stroke-width:10;opacity:.7}
+.waterfall{fill:url(#fall);opacity:.72;filter:url(#softGlow)}.waterfall.thin{fill:none;stroke:#e7f3ff;stroke-width:9;opacity:.52}
+.cliff{fill:#34345d;stroke:#a9a2c7;stroke-width:9;opacity:.84}
+.palace-roof{fill:url(#roofGold);stroke:#ffe3c6;stroke-width:7;filter:url(#softGlow)}
+.palace-ridge{fill:none;stroke:#fff0d5;stroke-width:7}.palace-tip{fill:none;stroke:#ffe9ca;stroke-width:8}
+.palace-beam{fill:none;stroke:#f2cbbd;stroke-width:15}.palace-window{fill:none;stroke:#ffe9d2;stroke-width:8}
+.palace-base{fill:#5d4777;stroke:#f3d1eb;stroke-width:8}.palace-balcony{fill:none;stroke:#ffe5d0;stroke-width:9}
+.small-pavilion{fill:#4b3c70;stroke:#f5d5e9;stroke-width:7;filter:url(#softGlow)}
+.bridge{fill:#88769d;stroke:#ffe1ef;stroke-width:8}.bridge-rail{fill:none;stroke:#ffe9ed;stroke-width:8}
+.lake{fill:url(#waterNight);opacity:.94}.lake-lines{fill:none;stroke:#d9d5ff;stroke-width:6;opacity:.28}
+.hanging-lantern{fill:#ffd88b;stroke:#fff0c7;stroke-width:7;filter:url(#softGlow)}.hanging-lantern circle{fill:#fff1b5;stroke:none}
+.crystals{fill:#f5d9f6;stroke:#fff0ff;stroke-width:5;opacity:.8;filter:url(#softGlow)}
+.branch-scene{fill:none;stroke:#382b54;stroke-width:20;stroke-linecap:round;stroke-linejoin:round}
+.blossom-cluster{fill:#fff0f7;stroke:#f7c9e6;stroke-width:2;filter:url(#softGlow)}
+.floating-petals{fill:#ffe5f5;opacity:.88;filter:url(#softGlow)}
+body[data-theme="night"] .dreamscape .scene-sky{fill:url(#nightSky)}
+body[data-theme="night"] .scene-mountain.far{fill:#8b83bb;opacity:.48}
+body[data-theme="night"] .scene-mountain.mid{fill:#454477;opacity:.8}
+body[data-theme="night"] .cliff{fill:#29264f;stroke:#8575ad}
+body[data-theme="night"] .lake{fill:url(#waterNight)}
+body[data-theme="night"] .branch-scene{stroke:#332344}
+body[data-theme="day"] .dreamscape .scene-sky{fill:url(#daySky)}
+body[data-theme="day"] .scene-mountain.far{fill:#b3c8e6;opacity:.72}
+body[data-theme="day"] .scene-mountain.mid{fill:#819fc2;opacity:.7}
+body[data-theme="day"] .snowline{stroke:#fff7f1;opacity:.85}
+body[data-theme="day"] .cliff{fill:#91a9ba;stroke:#f7e3e8;opacity:.72}
+body[data-theme="day"] .lake{fill:url(#waterDay)}
+body[data-theme="day"] .lake-lines{stroke:#fff;opacity:.65}
+body[data-theme="day"] .palace-roof{fill:#dcaeaa;stroke:#fff0db}
+body[data-theme="day"] .palace-beam{stroke:#ad7a7d}
+body[data-theme="day"] .palace-window{stroke:#fff5e6}
+body[data-theme="day"] .palace-base{fill:#c8a6bc;stroke:#fff}
+body[data-theme="day"] .small-pavilion{fill:#b990a5;stroke:#fff0e9}
+body[data-theme="day"] .bridge{fill:#d5bdc7;stroke:#fff}
+body[data-theme="day"] .bridge-rail{stroke:#fff}
+body[data-theme="day"] .branch-scene{stroke:#80576e}
+body[data-theme="day"] .blossom-cluster{fill:#fff7fa;stroke:#efbad4}
+body[data-theme="day"] .crystals{fill:#fff2df;stroke:#fff}
+body[data-theme="day"] .hanging-lantern{fill:#ffe9bd;stroke:#fff}
+body[data-theme="day"] .waterfall{opacity:.9}
+body[data-theme="day"] .floating-petals{fill:#fff}
+@media(max-width:760px){.dreamscape svg{min-height:100vh}.scene-extra{transform-origin:center;}}
+
 </style>
 </head>
 <body><div class="dreamscape" aria-hidden="true"><svg viewBox="0 0 1440 2400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
@@ -1455,7 +1503,7 @@ body[data-theme="day"] .dock-submit span{color:#70496d!important}
  <filter id="glow"><feGaussianBlur stdDeviation="13" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  <g id="flower"><ellipse class="blossom" cy="-20" rx="12" ry="23"/><ellipse class="blush" cx="19" cy="-6" rx="12" ry="23" transform="rotate(72 19 -6)"/><ellipse class="blossom" cx="12" cy="17" rx="12" ry="23" transform="rotate(144 12 17)"/><ellipse class="blush" cx="-13" cy="16" rx="12" ry="23" transform="rotate(216 -13 16)"/><ellipse class="blossom" cx="-20" cy="-6" rx="12" ry="23" transform="rotate(288 -20 -6)"/><circle class="heart" r="5"/></g>
 </defs>
-<rect width="1440" height="2400" fill="url(#sky)"/>
+<rect class="scene-sky" width="1440" height="2400" fill="url(#nightSky)"/>
 <circle class="moon" cx="1130" cy="290" r="155"/>
 <path class="distant" d="M0 790 Q190 580 370 730 T720 690 T1080 700 T1440 610 V1450 H0Z"/>
 <path class="mountain" d="M0 980 Q210 680 430 900 Q620 650 820 890 Q1050 600 1260 880 L1440 760 V1650 H0Z"/>
@@ -1512,6 +1560,61 @@ body[data-theme="day"] .dock-submit span{color:#70496d!important}
  <use href="#flower" transform="translate(175 300) scale(1.35)"/><use href="#flower" transform="translate(280 120) scale(.92)"/><use href="#flower" transform="translate(390 300) scale(1.02)"/><use href="#flower" transform="translate(1250 310) scale(1.3)"/><use href="#flower" transform="translate(1110 130) scale(.9)"/><use href="#flower" transform="translate(1040 350) scale(1.05)"/><use href="#flower" transform="translate(170 1490) scale(1.45)"/><use href="#flower" transform="translate(310 1350) scale(.9)"/><use href="#flower" transform="translate(1290 1490) scale(1.4)"/><use href="#flower" transform="translate(1150 1330) scale(.95)"/>
 </g>
 <g class="ornament-lanterns" filter="url(#glow)"><circle cx="85" cy="860" r="32" fill="#ffd89b" opacity=".15"/><circle cx="1355" cy="1160" r="38" fill="#ffd89b" opacity=".18"/><circle cx="90" cy="1880" r="36" fill="#ffd89b" opacity=".16"/><circle cx="1330" cy="2010" r="40" fill="#ffd89b" opacity=".15"/></g>
+
+<defs>
+ <linearGradient id="daySky" x2="0" y2="1"><stop stop-color="#80b8e9"/><stop offset=".36" stop-color="#f7c9db"/><stop offset=".68" stop-color="#d9d8f3"/><stop offset="1" stop-color="#a8d6df"/></linearGradient>
+ <linearGradient id="nightSky" x2="0" y2="1"><stop stop-color="#100d35"/><stop offset=".38" stop-color="#38245f"/><stop offset=".7" stop-color="#76508e"/><stop offset="1" stop-color="#202b59"/></linearGradient>
+ <linearGradient id="fall" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#c8dcff" stop-opacity=".48"/><stop offset="1" stop-color="#f4d5f3" stop-opacity=".05"/></linearGradient>
+ <linearGradient id="roofGold" x2="0" y2="1"><stop stop-color="#fff0d2"/><stop offset=".45" stop-color="#dba8a6"/><stop offset="1" stop-color="#73517d"/></linearGradient>
+ <linearGradient id="waterNight" x2="0" y2="1"><stop stop-color="#514d91"/><stop offset="1" stop-color="#101c4a"/></linearGradient>
+ <linearGradient id="waterDay" x2="0" y2="1"><stop stop-color="#d5e7f6"/><stop offset="1" stop-color="#84b7d2"/></linearGradient>
+ <filter id="softGlow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <g id="smallBlossom"><ellipse cy="-10" rx="6" ry="12"/><ellipse cx="10" cy="-2" rx="6" ry="12" transform="rotate(72 10 -2)"/><ellipse cx="6" cy="9" rx="6" ry="12" transform="rotate(144 6 9)"/><ellipse cx="-7" cy="8" rx="6" ry="12" transform="rotate(216 -7 8)"/><ellipse cx="-10" cy="-2" rx="6" ry="12" transform="rotate(288 -10 -2)"/><circle r="3" fill="#ffd77f"/></g>
+</defs>
+<g class="scene-extra">
+ <!-- distant layered peaks and cliff garden -->
+ <path class="scene-mountain far" d="M0 820L110 690 190 748 330 565 455 740 590 610 735 770 900 590 1050 745 1190 570 1440 790V1510H0Z"/>
+ <path class="scene-mountain mid" d="M0 1030L150 850 270 930 420 750 560 910 720 790 860 970 1040 735 1180 890 1320 720 1440 860V1570H0Z"/>
+ <path class="snowline" d="M260 650L330 565 385 635 330 615 300 660 M835 665L900 590 960 665 908 635 880 680 M1125 665L1190 570 1260 665 1200 630 1170 680"/>
+ <!-- waterfalls on both cliffs -->
+ <path class="waterfall" d="M1260 760Q1240 900 1280 1030T1265 1320Q1290 1400 1275 1510L1340 1510Q1320 1380 1340 1280T1320 1010Q1300 870 1340 750Z"/>
+ <path class="waterfall thin" d="M1380 840Q1360 990 1390 1120T1385 1460 M1200 890Q1180 1030 1200 1160T1190 1360 M160 930Q180 1070 155 1210T180 1470"/>
+ <path class="cliff" d="M0 940Q100 900 180 1000L220 1240 160 1430 0 1510Z M1180 900Q1280 830 1440 930V1500L1310 1430 1260 1200Z"/>
+ <!-- palace on a raised island -->
+ <g class="palace">
+  <path class="palace-base" d="M770 1060L1100 1060 1170 1110 720 1110Z"/>
+  <path class="palace-roof" d="M790 790Q920 660 1060 790L1120 825Q930 760 750 830Z"/>
+  <path class="palace-roof" d="M825 700Q920 600 1020 700L1065 730Q925 680 790 740Z"/>
+  <path class="palace-ridge" d="M785 820Q920 740 1100 820M820 730Q920 665 1055 730"/>
+  <path class="palace-tip" d="M920 600V545M905 555L920 530 935 555"/>
+  <path class="palace-beam" d="M805 820V1030M1080 820V1030M850 850V1030M1035 850V1030M790 900H1100M780 1000H1110"/>
+  <path class="palace-window" d="M875 865V980M920 865V980M965 865V980M1010 865V980"/>
+  <path class="palace-balcony" d="M775 1020H1110M790 1040H1090M820 1040V1080M1060 1040V1080"/>
+  <path class="palace-roof" d="M720 880Q790 805 865 880L900 910Q790 870 700 920Z M1030 880Q1110 805 1180 880L1210 920Q1110 870 1010 920Z"/>
+ </g>
+ <!-- small waterside pavilions -->
+ <g class="small-pavilion"><path d="M100 1280Q200 1190 300 1280L330 1305Q210 1260 70 1310Z"/><path d="M130 1300V1410M270 1300V1410M150 1350H250"/><path d="M1090 1450Q1190 1360 1290 1450L1320 1475Q1200 1430 1060 1480Z"/><path d="M1120 1470V1550M1260 1470V1550M1140 1510H1240"/></g>
+ <!-- arched stone bridge -->
+ <path class="bridge" d="M260 1580Q520 1370 760 1580L740 1625Q520 1460 280 1625Z"/>
+ <path class="bridge-rail" d="M280 1570Q520 1395 740 1570M320 1550V1595M390 1505V1550M470 1480V1525M550 1480V1525M630 1505V1550M700 1550V1595"/>
+ <!-- broad reflective lake -->
+ <path class="lake" d="M0 1570Q230 1500 450 1570T900 1570T1440 1550V2400H0Z"/>
+ <g class="lake-lines"><path d="M40 1680Q210 1645 380 1680T720 1680T1100 1680T1420 1680"/><path d="M-20 1790Q170 1760 360 1790T760 1790T1160 1790T1460 1790"/><path d="M100 1920Q290 1890 470 1920T850 1920T1260 1920"/><path d="M-40 2070Q170 2040 360 2070T760 2070T1180 2070T1480 2070"/><path d="M160 2220Q340 2195 540 2220T920 2220T1320 2220"/></g>
+ <!-- ornate lantern towers -->
+ <g class="hanging-lantern" transform="translate(180 680)"><path d="M0 -65V-28M-32 -28H32L24 35H-24Z"/><path d="M-40 -28L0 -48 40 -28M-26 35H26L0 65Z"/><path d="M0 65V95"/><circle cy="2" r="12"/></g>
+ <g class="hanging-lantern" transform="translate(1280 590)"><path d="M0 -65V-28M-32 -28H32L24 35H-24Z"/><path d="M-40 -28L0 -48 40 -28M-26 35H26L0 65Z"/><path d="M0 65V95"/><circle cy="2" r="12"/></g>
+ <g class="hanging-lantern" transform="translate(420 1430) scale(.8)"><path d="M0 -65V-28M-32 -28H32L24 35H-24Z"/><path d="M-40 -28L0 -48 40 -28M-26 35H26L0 65Z"/><path d="M0 65V95"/></g>
+ <!-- hanging crystal ornaments among blossom boughs -->
+ <g class="crystals"><path d="M95 260V430M155 310V505M1320 245V435M1370 315V500"/><path d="M95 430L78 455 95 480 112 455Z M155 505L140 530 155 555 170 530Z M1320 435L1304 460 1320 485 1336 460Z M1370 500L1355 525 1370 550 1385 525Z"/></g>
+ <!-- layered flowering boughs, dense blossom clusters -->
+ <g class="branch-scene"><path d="M-40 50Q180 140 230 390T470 680M60 160Q250 190 370 30M145 290Q350 360 530 220M220 430Q390 500 610 380M-20 250Q30 450 190 570M1480 20Q1280 160 1240 420T1000 710M1380 170Q1190 170 1080 20M1280 340Q1080 390 930 240M1160 520Q1000 560 850 420"/></g>
+ <g class="blossom-cluster">
+  <use href="#smallBlossom" transform="translate(70 120) scale(2.3)"/><use href="#smallBlossom" transform="translate(145 210) scale(1.9)"/><use href="#smallBlossom" transform="translate(245 90) scale(2.1)"/><use href="#smallBlossom" transform="translate(345 170) scale(1.7)"/><use href="#smallBlossom" transform="translate(405 60) scale(1.9)"/><use href="#smallBlossom" transform="translate(210 380) scale(1.8)"/><use href="#smallBlossom" transform="translate(350 460) scale(1.7)"/><use href="#smallBlossom" transform="translate(480 320) scale(1.6)"/>
+  <use href="#smallBlossom" transform="translate(1380 110) scale(2.2)"/><use href="#smallBlossom" transform="translate(1290 220) scale(1.9)"/><use href="#smallBlossom" transform="translate(1180 100) scale(2)"/><use href="#smallBlossom" transform="translate(1080 190) scale(1.7)"/><use href="#smallBlossom" transform="translate(1010 80) scale(1.8)"/><use href="#smallBlossom" transform="translate(1270 390) scale(1.8)"/><use href="#smallBlossom" transform="translate(1120 460) scale(1.6)"/>
+  <use href="#smallBlossom" transform="translate(80 1540) scale(1.7)"/><use href="#smallBlossom" transform="translate(180 1690) scale(1.4)"/><use href="#smallBlossom" transform="translate(1350 1600) scale(1.8)"/><use href="#smallBlossom" transform="translate(1250 1740) scale(1.5)"/>
+ </g>
+ <g class="floating-petals"><path d="M610 390q22 -20 32 5q-16 24 -32 -5 M760 520q20 -17 30 4q-15 22 -30 -4 M880 350q19 -17 28 5q-15 22 -28 -5 M540 1160q18 -17 28 4q-14 21 -28 -4 M980 1380q18 -17 28 4q-14 21 -28 -4"/></g>
+</g>
 </svg></div><div class="ambient-light one"></div><div class="ambient-light two"></div><div class="sparkle-field" aria-hidden="true"><i style="left:7%;top:11%;animation-delay:-0s"></i><i style="left:48%;top:40%;animation-delay:-0.6s"></i><i style="left:89%;top:69%;animation-delay:-1.2s"></i><i style="left:30%;top:98%;animation-delay:-1.7999999999999998s"></i><i style="left:71%;top:27%;animation-delay:-2.4s"></i><i style="left:12%;top:56%;animation-delay:-3s"></i><i style="left:53%;top:85%;animation-delay:-3.5999999999999996s"></i><i style="left:94%;top:14%;animation-delay:-0s"></i><i style="left:35%;top:43%;animation-delay:-0.6s"></i><i style="left:76%;top:72%;animation-delay:-1.2s"></i><i style="left:17%;top:1%;animation-delay:-1.7999999999999998s"></i><i style="left:58%;top:30%;animation-delay:-2.4s"></i><i style="left:99%;top:59%;animation-delay:-3s"></i><i style="left:40%;top:88%;animation-delay:-3.5999999999999996s"></i><i style="left:81%;top:17%;animation-delay:-0s"></i><i style="left:22%;top:46%;animation-delay:-0.6s"></i><i style="left:63%;top:75%;animation-delay:-1.2s"></i><i style="left:4%;top:4%;animation-delay:-1.7999999999999998s"></i><i style="left:45%;top:33%;animation-delay:-2.4s"></i><i style="left:86%;top:62%;animation-delay:-3s"></i><i style="left:27%;top:91%;animation-delay:-3.5999999999999996s"></i><i style="left:68%;top:20%;animation-delay:-0s"></i><i style="left:9%;top:49%;animation-delay:-0.6s"></i><i style="left:50%;top:78%;animation-delay:-1.2s"></i><i style="left:91%;top:7%;animation-delay:-1.7999999999999998s"></i><i style="left:32%;top:36%;animation-delay:-2.4s"></i></div><div class="petals-layer" aria-hidden="true"><i class="falling-petal" style="--x:8%;--w:7px;--r:0deg;--duration:13s;--delay:-0s"></i><i class="falling-petal" style="--x:45%;--w:10px;--r:31deg;--duration:20s;--delay:-3s"></i><i class="falling-petal" style="--x:82%;--w:13px;--r:62deg;--duration:15s;--delay:-6s"></i><i class="falling-petal" style="--x:19%;--w:8px;--r:93deg;--duration:22s;--delay:-9s"></i><i class="falling-petal" style="--x:56%;--w:11px;--r:124deg;--duration:17s;--delay:-12s"></i><i class="falling-petal" style="--x:93%;--w:14px;--r:155deg;--duration:24s;--delay:-15s"></i><i class="falling-petal" style="--x:30%;--w:9px;--r:186deg;--duration:19s;--delay:-18s"></i><i class="falling-petal" style="--x:67%;--w:12px;--r:217deg;--duration:14s;--delay:-2s"></i><i class="falling-petal" style="--x:4%;--w:7px;--r:248deg;--duration:21s;--delay:-5s"></i><i class="falling-petal" style="--x:41%;--w:10px;--r:279deg;--duration:16s;--delay:-8s"></i><i class="falling-petal" style="--x:78%;--w:13px;--r:310deg;--duration:23s;--delay:-11s"></i><i class="falling-petal" style="--x:15%;--w:8px;--r:341deg;--duration:18s;--delay:-14s"></i><i class="falling-petal" style="--x:52%;--w:11px;--r:372deg;--duration:13s;--delay:-17s"></i><i class="falling-petal" style="--x:89%;--w:14px;--r:403deg;--duration:20s;--delay:-1s"></i><i class="falling-petal" style="--x:26%;--w:9px;--r:434deg;--duration:15s;--delay:-4s"></i><i class="falling-petal" style="--x:63%;--w:12px;--r:465deg;--duration:22s;--delay:-7s"></i><i class="falling-petal" style="--x:0%;--w:7px;--r:496deg;--duration:17s;--delay:-10s"></i><i class="falling-petal" style="--x:13%;--w:7px;--r:0deg;--duration:12s;--delay:-0s"></i><i class="falling-petal" style="--x:44%;--w:12px;--r:43deg;--duration:19s;--delay:-4s"></i><i class="falling-petal" style="--x:75%;--w:17px;--r:86deg;--duration:26s;--delay:-8s"></i><i class="falling-petal" style="--x:6%;--w:10px;--r:129deg;--duration:16s;--delay:-12s"></i><i class="falling-petal" style="--x:37%;--w:15px;--r:172deg;--duration:23s;--delay:-16s"></i><i class="falling-petal" style="--x:68%;--w:8px;--r:215deg;--duration:13s;--delay:-20s"></i><i class="falling-petal" style="--x:99%;--w:13px;--r:258deg;--duration:20s;--delay:-24s"></i><i class="falling-petal" style="--x:30%;--w:18px;--r:301deg;--duration:27s;--delay:-1s"></i><i class="falling-petal" style="--x:61%;--w:11px;--r:344deg;--duration:17s;--delay:-5s"></i><i class="falling-petal" style="--x:92%;--w:16px;--r:387deg;--duration:24s;--delay:-9s"></i><i class="falling-petal" style="--x:23%;--w:9px;--r:430deg;--duration:14s;--delay:-13s"></i><i class="falling-petal" style="--x:54%;--w:14px;--r:473deg;--duration:21s;--delay:-17s"></i><i class="falling-petal" style="--x:85%;--w:7px;--r:516deg;--duration:28s;--delay:-21s"></i><i class="falling-petal" style="--x:16%;--w:12px;--r:559deg;--duration:18s;--delay:-25s"></i><i class="falling-petal" style="--x:47%;--w:17px;--r:602deg;--duration:25s;--delay:-2s"></i><i class="falling-petal" style="--x:78%;--w:10px;--r:645deg;--duration:15s;--delay:-6s"></i><i class="falling-petal" style="--x:9%;--w:15px;--r:688deg;--duration:22s;--delay:-10s"></i><i class="falling-petal" style="--x:40%;--w:8px;--r:731deg;--duration:12s;--delay:-14s"></i><i class="falling-petal" style="--x:71%;--w:13px;--r:774deg;--duration:19s;--delay:-18s"></i><i class="falling-petal" style="--x:2%;--w:18px;--r:817deg;--duration:26s;--delay:-22s"></i><i class="falling-petal" style="--x:33%;--w:11px;--r:860deg;--duration:16s;--delay:-26s"></i><i class="falling-petal" style="--x:64%;--w:16px;--r:903deg;--duration:23s;--delay:-3s"></i><i class="falling-petal" style="--x:95%;--w:9px;--r:946deg;--duration:13s;--delay:-7s"></i><i class="falling-petal" style="--x:26%;--w:14px;--r:989deg;--duration:20s;--delay:-11s"></i><i class="falling-petal" style="--x:57%;--w:7px;--r:1032deg;--duration:27s;--delay:-15s"></i><i class="falling-petal" style="--x:88%;--w:12px;--r:1075deg;--duration:17s;--delay:-19s"></i><i class="falling-petal" style="--x:19%;--w:17px;--r:1118deg;--duration:24s;--delay:-23s"></i><i class="falling-petal" style="--x:50%;--w:10px;--r:1161deg;--duration:14s;--delay:-0s"></i><i class="falling-petal" style="--x:81%;--w:15px;--r:1204deg;--duration:21s;--delay:-4s"></i><i class="falling-petal" style="--x:12%;--w:8px;--r:1247deg;--duration:28s;--delay:-8s"></i></div>
 <div class="shell" id="app"><div class="theme-controls"><button class="theme-toggle" id="themeToggle">☀ 白昼</button></div>
 <header class="hero" id="top"><svg class="hero-bloom" viewBox="0 0 460 330" aria-hidden="true">

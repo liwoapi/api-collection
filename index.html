@@ -1240,6 +1240,11 @@ body.is-admin .home-actions .admin-request-card{order:2}
 body.is-admin .home-actions{grid-template-columns:1fr 1fr}
 .home-actions .feature-content h3{letter-spacing:.04em}
 .home-actions .feature-content p{line-height:1.9}
+
+/* Refined copy presentation */
+.process-footnote{letter-spacing:.015em}
+.modal-copy{line-height:1.95}
+.form-stack label{line-height:1.65}
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1259,18 +1264,18 @@ body.is-admin .home-actions{grid-template-columns:1fr 1fr}
 <header class="hero hero-anchor" id="home" aria-hidden="true"></header>
 
 <main>
-<section class="bottom-note"><span>✧</span> 愿每一次灵感，都能在这里找到回响 <span>✧</span></section>
+<section class="bottom-note"><span>✧</span> 愿每一份灵感，都有迹可循。 <span>✧</span></section>
 
 <section class="ornate-dashboard glass-panel" id="dashboard">
   <div class="dashboard-kicker">✦ PEAR BLOSSOM · API DIRECTORY ✦</div>
   <h1>梨涡 <span>· API 合集</span></h1>
-  <p class="dashboard-subtitle">把值得珍藏的灵感，妥帖收于一隅。</p>
+  <p class="dashboard-subtitle">甄选实用工具，收纳每一份值得珍藏的灵感。</p>
   <div class="dashboard-stats">
     <div><strong id="dashTotal">109</strong><span>收录站点</span></div>
     <i></i><div><strong>0</strong><span>我的收藏</span></div>
     <i></i><div><strong id="dashApiCount">0</strong><span>可用 URL</span></div>
   </div>
-  <p class="dashboard-hint">在站点合集中探索 · 搜索、分类与筛选</p>
+  <p class="dashboard-hint">按名称检索，按类别浏览，发现更多可能。</p>
   
   <div class="dashboard-actions" hidden></div>
   <div class="dashboard-ornament">❧　✧　❀　✧　❧</div>
@@ -1279,52 +1284,52 @@ body.is-admin .home-actions{grid-template-columns:1fr 1fr}
 <section class="feature-grid home-actions" id="homeActions">
   <article class="feature-card recommend-card guest-only">
     <div class="feature-art lantern-art"></div>
-    <div class="feature-content"><h3><span>♛</span> 立即投稿</h3><p>发现好用的站点？<br>分享给大家，一起完善梨涡。</p><button class="soft-button" data-action="submit">立即投稿 <span>→</span></button></div>
+    <div class="feature-content"><h3><span>♛</span> 立即投稿</h3><p>遇见值得分享的好工具？<br>欢迎推荐给我们，让更多人发现它的价值。</p><button class="soft-button" data-action="submit">立即投稿 <span>→</span></button></div>
   </article>
   <article class="feature-card info-card guest-only">
     <div class="feature-art moon-art"></div>
-    <div class="feature-content"><h3><span>✉</span> 投稿须知</h3><p>了解投稿要求、审核方式<br>以及站点收录规则。</p><button class="soft-button" data-action="submission-info">查看须知 <span>→</span></button></div>
+    <div class="feature-content"><h3><span>✉</span> 投稿须知</h3><p>了解推荐规范与审核流程，<br>让每一次分享都更顺畅。</p><button class="soft-button" data-action="submission-info">查看须知 <span>→</span></button></div>
   </article>
   <article class="feature-card request-card guest-only">
     <div class="feature-art moon-art"></div>
-    <div class="feature-content"><h3><span>◎</span> 蹲站心愿</h3><p>心仪的站点尚未收录？<br>把名字告诉我们，替你持续留意。</p><button class="soft-button" data-action="request">递交寻站心愿 <span>→</span></button></div>
+    <div class="feature-content"><h3><span>◎</span> 蹲站心愿</h3><p>想找的工具还未收录？<br>留下名称与线索，我们会持续关注。</p><button class="soft-button" data-action="request">提交寻站需求 <span>→</span></button></div>
   </article>
   <article class="feature-card admin-request-card admin-only">
     <div class="feature-art moon-art"></div>
-    <div class="feature-content"><h3><span>◎</span> 蹲站需求</h3><p>查看大家正在寻找的站点，<br>跟进进度并及时更新结果。</p><button class="soft-button" data-action="admin-requests">查看需求 <span>→</span></button></div>
+    <div class="feature-content"><h3><span>◎</span> 蹲站需求</h3><p>汇总用户提交的寻站需求，<br>跟进查找进度，及时反馈处理结果。</p><button class="soft-button" data-action="admin-requests">查看需求 <span>→</span></button></div>
   </article>
   <article class="feature-card flow-card guest-only">
     <div class="feature-art lantern-art"></div>
-    <div class="feature-content"><h3><span>⌛</span> 蹲站流程</h3><p>一份心愿如何从登记、寻访<br>走到核实与收录？流程一目了然。</p><button class="soft-button" data-target="recent">了解寻站旅程 <span>→</span></button></div>
+    <div class="feature-content"><h3><span>⌛</span> 蹲站流程</h3><p>从需求登记到查找核实，<br>每一步进展都清晰可见。</p><button class="soft-button" data-target="recent">查看处理流程 <span>→</span></button></div>
   </article>
   <article class="feature-card admin-inbox-card admin-only">
     <div class="feature-art lantern-art"></div>
-    <div class="feature-content"><h3><span>✉</span> 收到的投稿</h3><p>集中处理新提交的站点推荐，<br>核验信息后决定是否收录。</p><button class="soft-button" data-action="inbox">进入投稿审核 <span>→</span></button><small id="adminInboxCount">待处理…</small></div>
+    <div class="feature-content"><h3><span>✉</span> 收到的投稿</h3><p>查看新收到的站点推荐，<br>核实资料后完成审核与收录。</p><button class="soft-button" data-action="inbox">查看待审核投稿 <span>→</span></button><small id="adminInboxCount">待处理…</small></div>
   </article>
 </section>
 
 <section class="section glass-panel progress-panel" id="progress">
   <div class="section-heading compact-heading">
-    <div class="heading-rule"></div><div><h2>投稿进度 <small>· PROGRESS</small></h2></div><div class="heading-rule"></div>
+    <div class="heading-rule"></div><div><h2>寻站进度 <small>· PROGRESS</small></h2></div><div class="heading-rule"></div>
   </div>
   <div class="stats-grid">
-    <div class="stat-card"><span class="stat-icon">⌛</span><span>待寻找</span><strong id="statPending">0</strong></div>
-    <div class="stat-card"><span class="stat-icon">✥</span><span>正在核实</span><strong id="statChecking">0</strong></div>
+    <div class="stat-card"><span class="stat-icon">⌛</span><span>等待处理</span><strong id="statPending">0</strong></div>
+    <div class="stat-card"><span class="stat-icon">✥</span><span>查找与核实中</span><strong id="statChecking">0</strong></div>
     <div class="stat-card"><span class="stat-icon">☑</span><span>已收录</span><strong id="statDone">0</strong></div>
-    <div class="stat-card"><span class="stat-icon">⊗</span><span>暂时无法找到</span><strong id="statUnavailable">0</strong></div>
+    <div class="stat-card"><span class="stat-icon">⊗</span><span>暂未找到</span><strong id="statUnavailable">0</strong></div>
   </div>
 </section>
 
 
 <section class="nav-panel glass-panel" aria-label="主导航">
   <button class="nav-tile" data-target="collection"><span class="nav-icon">♧</span><span>站点合集</span></button>
-  <button class="nav-tile active" data-target="recent"><span class="nav-icon">★</span><span>最近收录</span></button>
-  <button class="nav-tile" data-action="submit"><span class="nav-icon">♙</span><span>社区征集</span></button>
-  <button class="nav-tile" data-action="guide"><span class="nav-icon">▤</span><span>使用指南</span></button>
+  <button class="nav-tile active" data-target="recent"><span class="nav-icon">★</span><span>近期收录</span></button>
+  <button class="nav-tile" data-action="submit"><span class="nav-icon">♙</span><span>推荐投稿</span></button>
+  <button class="nav-tile" data-action="guide"><span class="nav-icon">▤</span><span>使用说明</span></button>
   <button class="nav-tile" data-target="recommend"><span class="nav-icon">♬</span><span>推荐站点</span></button>
-  <button class="nav-tile" data-action="request"><span class="nav-icon">◎</span><span>蹲站子</span></button>
-  <button class="nav-tile" data-action="my-submissions"><span class="nav-icon">♡</span><span>我的投稿</span></button>
-  <button class="nav-tile" data-action="about"><span class="nav-icon">ⓘ</span><span>关于梨涡</span></button>
+  <button class="nav-tile" data-action="request"><span class="nav-icon">◎</span><span>寻站需求</span></button>
+  <button class="nav-tile" data-action="my-submissions"><span class="nav-icon">♡</span><span>投稿记录</span></button>
+  <button class="nav-tile" data-action="about"><span class="nav-icon">ⓘ</span><span>关于我们</span></button>
 </section>
 
 <section class="section glass-panel recent-panel process-panel" id="recent">
@@ -1334,19 +1339,19 @@ body.is-admin .home-actions{grid-template-columns:1fr 1fr}
     <div class="heading-rule"></div>
   </div>
   <div class="request-steps">
-    <article><span>01</span><div><strong>提交需求</strong><p>填写想找的站点名称、相关链接或补充说明，提交后进入待处理队列。</p><small>提交成功后即时登记</small></div></article>
-    <article><span>02</span><div><strong>开始寻找</strong><p>管理员查看需求并安排寻找。一般会在 1–3 个工作日内开始初步处理。</p><small>状态：待处理 → 寻找中</small></div></article>
-    <article><span>03</span><div><strong>核实站点</strong><p>找到候选站点后，会进一步核对官网地址、可访问性及相关信息；所需时间视难度而定。</p><small>以实际核实进度为准</small></div></article>
-    <article><span>04</span><div><strong>反馈结果</strong><p>确认可用后收录至站点合集；暂时无法找到的需求也会更新状态。</p><small>状态：已收录 / 暂无法找到</small></div></article>
+    <article><span>01</span><div><strong>登记需求</strong><p>填写站点名称，并尽可能提供相关链接或线索。提交后，需求将进入处理队列。</p><small>提交成功 · 即时登记</small></div></article>
+    <article><span>02</span><div><strong>查找寻访</strong><p>管理员将查看需求并安排查找，通常在 1–3 个工作日内启动初步处理。</p><small>进度：等待处理 → 查找中</small></div></article>
+    <article><span>03</span><div><strong>信息核验</strong><p>找到可能的站点后，将核对官网地址、访问状态及相关资料。核验时间视具体情况而定。</p><small>以实际核验进度为准</small></div></article>
+    <article><span>04</span><div><strong>结果反馈</strong><p>确认可用后收录至站点合集；暂未找到的需求也会更新状态。</p><small>结果：已收录 / 暂未找到</small></div></article>
   </div>
-  <p class="process-footnote">以上为一般处理参考时效，不代表固定完成期限；复杂或暂时无法核实的站点可能需要更长时间。</p>
+  <p class="process-footnote">以上为通常情况下的处理参考，并非固定完成期限。若站点较为特殊或线索有限，查找与核验可能需要更长时间。</p>
 </section>
 
 <section class="section glass-panel collection-panel" id="collection">
   <div class="section-heading"><div class="heading-rule"></div><div><h2>站点合集</h2><p>THE COLLECTION</p></div><div class="heading-rule"></div><span class="latest-pill">共 <b id="collectionCount">0</b> 个</span></div>
-  <div class="collection-tools"><input id="collectionSearch" class="collection-search" type="search" placeholder="搜索站点名称、分类或关键词" autocomplete="off"><span class="collection-search-icon">⌕</span></div>
+  <div class="collection-tools"><input id="collectionSearch" class="collection-search" type="search" placeholder="搜索名称、分类或相关关键词" autocomplete="off"><span class="collection-search-icon">⌕</span></div>
   <div class="category-list" id="collectionCategories"></div>
-  <div class="collection-grid" id="collectionList"><div class="collection-empty"><span>✧</span><strong>正在整理站点合集</strong></div></div>
+  <div class="collection-grid" id="collectionList"><div class="collection-empty"><span>✧</span><strong>正在载入站点资料…</strong></div></div>
 </section>
 
 
@@ -1355,7 +1360,7 @@ body.is-admin .home-actions{grid-template-columns:1fr 1fr}
 
 </main>
 
-<nav class="bottom-dock" aria-label="底部导航">
+<nav class="bottom-dock" aria-label="快捷导航">
   <button class="dock-item active" data-target="home"><span>⌂</span><small>首页</small></button>
   <button class="dock-item" data-target="collection"><span>▦</span><small>站点合集</small></button>
   <button class="dock-item add-dock" data-action="submit"><span>＋</span><small>投稿</small></button>

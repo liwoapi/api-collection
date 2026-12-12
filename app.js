@@ -9,7 +9,7 @@ function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").
 function closeModal(){$("modalBackdrop").classList.remove("open")}
 $("modalClose").addEventListener("click",closeModal);
 $("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal()});
-function goTo(id){const el=$(id==="collection"?"recent":id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});document.querySelectorAll(".nav-tile").forEach(x=>x.classList.toggle("active",x.dataset.target===id));document.querySelectorAll(".dock-item").forEach(x=>x.classList.toggle("active",x.dataset.target===id))}
+function goTo(id){const el=$(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});document.querySelectorAll(".nav-tile").forEach(x=>x.classList.toggle("active",x.dataset.target===id));document.querySelectorAll(".dock-item").forEach(x=>x.classList.toggle("active",x.dataset.target===id))}
 function emptyRow(){return '<div class="empty-state"><span class="empty-star">✧</span><strong>新的故事，从这里开始</strong><span>暂时还没有收录站点，欢迎提交第一个好用的工具。</span></div>'}
 function siteFlags(row){
  const d=(row.description||"").toLowerCase();

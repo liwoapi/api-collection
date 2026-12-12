@@ -513,6 +513,20 @@ body:after{
 .ornate-dashboard,.recent-panel,.collection-panel,.progress-panel{animation:dreamglassGlow 8s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.ornate-dashboard,.recent-panel,.collection-panel,.progress-panel{animation:none}}
 
+
+/* Color rollback: original night-garden palette, softer glass only */
+body:before{background:linear-gradient(180deg,rgba(15,9,31,.08),rgba(15,9,31,.24)),url("./assets/night-garden.webp?v=485d44e") center top/cover no-repeat!important;filter:saturate(.94)!important}
+body:after{background:radial-gradient(ellipse at 50% 12%,transparent 0,rgba(12,8,27,.12) 56%,rgba(8,10,25,.5) 100%)!important}
+.ambient{background:linear-gradient(90deg,rgba(16,10,34,.2),transparent 13%,transparent 87%,rgba(16,10,34,.2))!important}
+.glass-panel,.ornate-dashboard,.section.glass-panel,.feature-card,.collection-card,.progress-panel,.recent-panel{background-color:rgba(112,99,130,.15)!important;background-image:linear-gradient(135deg,rgba(255,250,255,.105),rgba(245,238,250,.025) 48%,rgba(255,245,252,.055))!important;border-color:rgba(255,247,255,.55)!important;box-shadow:0 9px 28px rgba(12,7,29,.12),0 0 18px rgba(235,222,247,.07),inset 0 1px 0 rgba(255,255,255,.24),inset 0 0 22px rgba(255,242,255,.035)!important;-webkit-backdrop-filter:blur(9px) saturate(1.04)!important;backdrop-filter:blur(9px) saturate(1.04)!important}
+.feature-card{background-color:rgba(121,107,139,.13)!important}
+.collection-card{background-color:rgba(74,62,94,.20)!important}
+.recent-panel,.collection-panel,.progress-panel{background-color:rgba(112,99,130,.13)!important}
+.bottom-dock{background:linear-gradient(110deg,rgba(57,50,76,.88),rgba(91,81,111,.82),rgba(57,50,76,.88))!important;-webkit-backdrop-filter:blur(13px) saturate(1.08)!important;backdrop-filter:blur(13px) saturate(1.08)!important;box-shadow:0 9px 28px rgba(8,5,22,.18),0 0 20px rgba(226,213,240,.10),inset 0 1px 0 rgba(255,255,255,.26)!important}
+.glass-panel:before,.feature-card:before,.collection-card:before{text-shadow:0 0 9px rgba(255,245,255,.38)!important}
+.petal-field:before{opacity:.48!important;filter:drop-shadow(0 0 3px rgba(255,245,255,.38))!important}
+@keyframes dreamglassGlow{0%,100%{box-shadow:0 9px 28px rgba(12,7,29,.12),0 0 12px rgba(235,222,247,.04),inset 0 1px 0 rgba(255,255,255,.22)}50%{box-shadow:0 9px 28px rgba(12,7,29,.12),0 0 19px rgba(235,222,247,.09),inset 0 1px 0 rgba(255,255,255,.28)}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>

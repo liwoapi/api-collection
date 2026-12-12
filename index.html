@@ -353,6 +353,21 @@ body:after{background:radial-gradient(circle at 10% 18%,rgba(255,246,237,.8) 0 1
 .bottom-dock{background:linear-gradient(110deg,rgba(48,39,68,.95),rgba(88,73,108,.92),rgba(48,39,68,.95))!important;border-color:rgba(255,244,252,.88)!important;box-shadow:0 0 0 3px rgba(255,245,252,.10),0 0 28px rgba(218,194,235,.30),inset 0 0 26px rgba(255,245,252,.14)!important}
 .petal-field i{opacity:0;filter:drop-shadow(0 2px 4px rgba(32,19,43,.18));background:linear-gradient(145deg,rgba(255,250,253,.94),rgba(239,211,235,.72) 52%,rgba(205,188,226,.50));box-shadow:0 0 8px rgba(255,239,250,.36),inset 1px 1px 3px rgba(255,255,255,.85)}
 
+
+/* Ultra-soft moonlit pearl palette */
+body:before{filter:saturate(.42) contrast(.96) brightness(1.23)!important;background-image:linear-gradient(180deg,rgba(222,216,235,.28),rgba(205,197,225,.20) 42%,rgba(37,29,55,.20)),url("./assets/night-garden.webp?v=485d44e") center top/cover fixed no-repeat!important}
+body:after{background:radial-gradient(ellipse at 50% 10%,rgba(255,250,255,.18),transparent 42%),radial-gradient(ellipse at 10% 45%,rgba(233,224,244,.14),transparent 36%),radial-gradient(ellipse at 90% 70%,rgba(230,223,245,.12),transparent 38%),linear-gradient(90deg,rgba(32,25,49,.08),transparent 16%,transparent 84%,rgba(32,25,49,.08))!important;box-shadow:inset 0 0 70px rgba(27,20,44,.16)!important}
+.glass-panel,.feature-card{background-color:rgba(111,101,132,.43)!important;background-image:linear-gradient(145deg,rgba(255,252,255,.19),rgba(226,219,240,.08) 48%,rgba(255,245,252,.12))!important;border-color:rgba(255,248,255,.72)!important;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 12px 34px rgba(21,15,37,.22),inset 0 0 28px rgba(255,250,255,.14)!important}
+.ornate-dashboard{background:radial-gradient(ellipse at 50% 0,rgba(255,250,255,.24),transparent 46%),linear-gradient(145deg,rgba(148,135,166,.72),rgba(75,66,96,.84) 55%,rgba(133,119,153,.76))!important}
+.collection-card{background:linear-gradient(145deg,rgba(151,140,169,.70),rgba(73,64,92,.82) 58%,rgba(131,118,151,.72))!important;border-color:rgba(255,249,255,.72)!important;box-shadow:inset 0 0 24px rgba(255,255,255,.11),0 8px 22px rgba(20,14,35,.23)!important}
+.bottom-dock{background:linear-gradient(110deg,rgba(57,50,76,.94),rgba(111,100,131,.91),rgba(57,50,76,.94))!important;box-shadow:0 0 0 3px rgba(255,255,255,.08),0 0 24px rgba(224,213,240,.25),inset 0 0 24px rgba(255,255,255,.14)!important}
+.petal-field i{opacity:0;background:linear-gradient(145deg,rgba(255,253,255,.88),rgba(239,229,243,.58) 52%,rgba(213,204,230,.38))!important;box-shadow:0 0 6px rgba(255,255,255,.28),inset 1px 1px 3px rgba(255,255,255,.8)!important}
+.admin-sites-list{margin:20px 0;max-height:42vh;overflow:auto;padding:12px;border:1px solid rgba(255,249,255,.34);border-radius:16px;background:rgba(31,25,47,.22)}
+.admin-sites-list h3{margin:0 0 10px;color:#fff5fc;font-size:16px}
+.admin-site-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.14);color:#fff8fd}
+.admin-site-row:last-child{border-bottom:0}
+.admin-site-row .outline-action{padding:6px 14px;min-width:58px}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -469,5 +484,5 @@ body:after{background:radial-gradient(circle at 10% 18%,rgba(255,246,237,.8) 0 1
   </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script src="./app.js?v=liwo-permission-softpearl-20261212-5"></script>
+<script src="./app.js?v=liwo-admin-edit-softpearl-20261212-6"></script>
 </body></html>

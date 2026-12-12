@@ -1242,7 +1242,7 @@ body.is-admin .home-actions{grid-template-columns:1fr 1fr}
 .home-actions .feature-content p{line-height:1.9}
 
 /* Refined copy presentation */
-.process-footnote{letter-spacing:.015em}
+.feature-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;position:relative;z-index:2}.feature-actions .soft-button{margin:0}.secondary-soft-button{background:rgba(70,48,86,.68);color:#fff0f7;border-color:rgba(255,225,245,.58);box-shadow:inset 0 0 10px rgba(255,255,255,.06);font-weight:500}.process-footnote{letter-spacing:.015em}
 .modal-copy{line-height:1.95}
 .form-stack label{line-height:1.65}
 </style>
@@ -1284,23 +1284,19 @@ body.is-admin .home-actions{grid-template-columns:1fr 1fr}
 <section class="feature-grid home-actions" id="homeActions">
   <article class="feature-card recommend-card guest-only">
     <div class="feature-art lantern-art"></div>
-    <div class="feature-content"><h3><span>♛</span> 立即投稿</h3><p>遇见值得分享的好工具？<br>欢迎推荐给我们，让更多人发现它的价值。</p><button class="soft-button" data-action="submit">立即投稿 <span>→</span></button></div>
+    <div class="feature-content"><h3><span>♛</span> 推荐投稿</h3><p>发现实用工具，欢迎提交名称、官网及相关介绍。<br>审核通过后将收录至站点合集。</p><div class="feature-actions"><button class="soft-button" data-action="submit">提交投稿 <span>→</span></button><button class="soft-button secondary-soft-button" data-action="submission-process">投稿流程</button></div></div>
   </article>
   <article class="feature-card info-card guest-only">
     <div class="feature-art moon-art"></div>
-    <div class="feature-content"><h3><span>✉</span> 投稿须知</h3><p>了解推荐规范与审核流程，<br>让每一次分享都更顺畅。</p><button class="soft-button" data-action="submission-info">查看须知 <span>→</span></button></div>
+    <div class="feature-content"><h3><span>✉</span> 投稿须知</h3><p>提交前了解收录标准与资料要求，<br>减少补充信息的往返。</p><button class="soft-button" data-action="submission-info">投稿须知 <span>→</span></button></div>
   </article>
   <article class="feature-card request-card guest-only">
     <div class="feature-art moon-art"></div>
-    <div class="feature-content"><h3><span>◎</span> 蹲站心愿</h3><p>想找的工具还未收录？<br>留下名称与线索，我们会持续关注。</p><button class="soft-button" data-action="request">提交寻站需求 <span>→</span></button></div>
+    <div class="feature-content"><h3><span>◎</span> 蹲站心愿</h3><p>想找的工具尚未收录？<br>留下名称与线索，我们会跟进查找。</p><div class="feature-actions"><button class="soft-button" data-action="request">提交寻站需求 <span>→</span></button><button class="soft-button secondary-soft-button" data-action="request-process">蹲站流程</button></div></div>
   </article>
   <article class="feature-card admin-request-card admin-only">
     <div class="feature-art moon-art"></div>
     <div class="feature-content"><h3><span>◎</span> 蹲站需求</h3><p>汇总用户提交的寻站需求，<br>跟进查找进度，及时反馈处理结果。</p><button class="soft-button" data-action="admin-requests">查看需求 <span>→</span></button></div>
-  </article>
-  <article class="feature-card flow-card guest-only">
-    <div class="feature-art lantern-art"></div>
-    <div class="feature-content"><h3><span>⌛</span> 蹲站流程</h3><p>从需求登记到查找核实，<br>每一步进展都清晰可见。</p><button class="soft-button" data-target="recent">查看处理流程 <span>→</span></button></div>
   </article>
   <article class="feature-card admin-inbox-card admin-only">
     <div class="feature-art lantern-art"></div>
@@ -1332,19 +1328,10 @@ body.is-admin .home-actions{grid-template-columns:1fr 1fr}
   <button class="nav-tile" data-action="about"><span class="nav-icon">ⓘ</span><span>关于我们</span></button>
 </section>
 
-<section class="section glass-panel recent-panel process-panel" id="recent">
-  <div class="section-heading">
-    <div class="heading-rule"></div>
-    <div><h2>蹲站流程</h2><p>SITE REQUEST PROCESS</p></div>
-    <div class="heading-rule"></div>
-  </div>
-  <div class="request-steps">
-    <article><span>01</span><div><strong>登记需求</strong><p>填写站点名称，并尽可能提供相关链接或线索。提交后，需求将进入处理队列。</p><small>提交成功 · 即时登记</small></div></article>
-    <article><span>02</span><div><strong>查找寻访</strong><p>管理员将查看需求并安排查找，通常在 1–3 个工作日内启动初步处理。</p><small>进度：等待处理 → 查找中</small></div></article>
-    <article><span>03</span><div><strong>信息核验</strong><p>找到可能的站点后，将核对官网地址、访问状态及相关资料。核验时间视具体情况而定。</p><small>以实际核验进度为准</small></div></article>
-    <article><span>04</span><div><strong>结果反馈</strong><p>确认可用后收录至站点合集；暂未找到的需求也会更新状态。</p><small>结果：已收录 / 暂未找到</small></div></article>
-  </div>
-  <p class="process-footnote">以上为通常情况下的处理参考，并非固定完成期限。若站点较为特殊或线索有限，查找与核验可能需要更长时间。</p>
+<section class="section glass-panel recent-panel" id="recent">
+  <div class="section-heading"><div class="heading-rule"></div><div><h2>近期收录</h2><p>RECENTLY ADDED</p></div><div class="heading-rule"></div><span class="latest-pill">最近 <b id="latestCount">0</b> 条</span></div>
+  <div class="site-list" id="recentList"><div class="empty-state"><span class="empty-star">✧</span><strong>正在更新站点动态…</strong><span>新收录的站点会显示在这里。</span></div></div>
+  <button class="outline-action" data-target="collection">浏览全部站点 <span>→</span></button>
 </section>
 
 <section class="section glass-panel collection-panel" id="collection">

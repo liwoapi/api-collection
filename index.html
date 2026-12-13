@@ -1364,6 +1364,12 @@ body.is-admin #homeActions .admin-inbox-card small{
 .recent-panel #recentList::-webkit-scrollbar{width:4px}
 .recent-panel #recentList::-webkit-scrollbar-thumb{background:rgba(190,151,168,.55);border-radius:8px}
 
+
+.mail-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 10px;padding:5px;border:1px solid rgba(210,177,194,.38);border-radius:15px;background:rgba(255,255,255,.34)}
+.mail-tab{min-height:40px;border:1px solid transparent;border-radius:11px;background:transparent;color:#8a7181;font:500 13px "Noto Serif SC",serif;cursor:pointer}
+.mail-tab.active{background:rgba(255,255,255,.76);border-color:rgba(210,177,194,.55);color:#76596b;box-shadow:0 2px 9px rgba(128,93,113,.08)}
+.mail-tab span{display:inline-grid;place-items:center;min-width:19px;height:19px;margin-left:4px;padding:0 5px;border-radius:10px;background:rgba(207,168,188,.2);font-size:10px}
+
 /* Mailbox palette refinement: airy pearl pink, less purple */
 .mail-page{
  background:
@@ -1512,5 +1518,5 @@ body.is-admin #homeActions .admin-inbox-card small{
   </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script defer src="./app.js?v=20261213-public-discussion-scroll-6"></script>
+<script defer src="./app.js?v=20261213-public-mail-tabs-7"></script>
 </body></html>

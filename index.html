@@ -1345,6 +1345,25 @@ body.is-admin #homeActions .admin-inbox-card small{
 .mail-visibility-hint{display:block;color:#a18492;font-size:11px;line-height:1.7}
 .mail-card-head{flex-wrap:wrap}
 
+
+/* Public discussion comments and bounded recent-arrivals scroller */
+.mail-message.mine{border-color:rgba(208,161,184,.62);box-shadow:0 0 0 1px rgba(208,161,184,.08)}
+.mail-message.visitor:not(.mine){background:rgba(255,255,255,.74)!important}
+.mail-message small{display:block;line-height:1.6}
+.mail-page #mailReplyForm{position:sticky;bottom:8px;z-index:2;box-shadow:0 8px 26px rgba(120,86,106,.12)!important}
+.recent-panel #recentList{
+ max-height:min(440px,58vh)!important;
+ overflow-y:auto!important;
+ overflow-x:hidden!important;
+ overscroll-behavior:contain;
+ -webkit-overflow-scrolling:touch;
+ scrollbar-width:thin;
+ scrollbar-color:rgba(190,151,168,.55) transparent;
+ padding-right:5px!important;
+}
+.recent-panel #recentList::-webkit-scrollbar{width:4px}
+.recent-panel #recentList::-webkit-scrollbar-thumb{background:rgba(190,151,168,.55);border-radius:8px}
+
 /* Mailbox palette refinement: airy pearl pink, less purple */
 .mail-page{
  background:
@@ -1493,5 +1512,5 @@ body.is-admin #homeActions .admin-inbox-card small{
   </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script defer src="./app.js?v=20261213-public-private-mail-5"></script>
+<script defer src="./app.js?v=20261213-public-discussion-scroll-6"></script>
 </body></html>

@@ -250,7 +250,7 @@ async function renderMailList(){
  if(!mailPage)return;
  mailActiveThread=null;
  const admin=!!mailPage.admin;
- const body='<p class="mail-intro">'+(admin?'这里是梨涡私信收件箱。每位游客的留言与对话彼此隔离，点开即可查看、标记已读、回复或删除。':'这里可以给梨涡提建议、反馈问题，也可以随手写下想说的话。只有你和梨涡能看到这段对话；梨涡回复后，你可以继续回信。无需注册或登录，系统会自动保存本设备的访客身份。')+'</p>'+
+ const body='<p class="mail-intro">'+(admin?'这里是梨涡私信收件箱。每位游客的留言与对话彼此隔离，点开即可查看、标记已读、回复或删除。':'这里可以给梨涡提建议、反馈问题，也可以随手写下想说的话。发送时可以选择公开或私密；公开对话的回复也会公开。无需注册或登录，系统会自动保存本设备的访客身份。')+'</p>'+
  (admin?'':'<form class="mail-card mail-form" id="mailNewForm"><label>留言主题<input name="subject" maxlength="100" required placeholder="例如：网站建议 / 想对梨涡说的话"></label><label>留言内容<textarea name="content" maxlength="5000" required placeholder="把想说的话写在这里……"></textarea></label><label>对话可见范围<select name="visibility" class="mail-visibility"><option value="private">仅自己与梨涡可见（私密）</option><option value="public">公开给所有访客查看</option></select></label><small class="mail-visibility-hint">公开后，梨涡的回复也会公开展示；其他访客只能阅读，不能代你回复。</small><button class="mail-primary" type="submit">发送给梨涡</button></form>')+
  '<div id="mailThreadList"><div class="mail-empty">正在载入留言……</div></div>';
  $("mailPage")?.remove();
@@ -293,7 +293,7 @@ async function loadMailThreads(){
  if(!threads.length){host.innerHTML='<div class="mail-empty">✧<br>'+(mailPage.admin?'暂时还没有收到留言。':'还没有留言记录。<br>上方可以写下第一条想对梨涡说的话。')+'</div>';return}
  host.innerHTML=threads.map(t=>{
   const n=t.unread||0;
-  return '<button type="button" class="mail-card" data-mail-open="'+esc(t.id)+'" style="width:100%;text-align:left;color:inherit;cursor:pointer"><div class="mail-card-head"><strong>'+esc(t.subject)+'</strong><span class="mail-status '+(n?'mail-unread':'')+'">'+(mailPage.admin?(n?'未读 '+n:'已读'):(n?'梨涡有新回信':(t.adminRead?'梨涡已读':'等待梨涡阅读')))+'</span></div><p>'+esc(t.last?t.last.content.slice(0,110):'暂无内容')+'</p><small>'+(mailPage.admin?'访客留言':'最近更新')+' · '+mailDate(t.updated_at)+'</small></button>';
+  return '<button type="button" class="mail-card" data-mail-open="'+esc(t.id)+'" style="width:100%;text-align:left;color:inherit;cursor:pointer"><div class="mail-card-head"><strong>'+esc(t.subject)+'</strong><span class="mail-status">'+(t.is_public?'公开':'私密')+'</span><span class="mail-status '+(n?'mail-unread':'')+'">'+(mailPage.admin?(n?'未读 '+n:'已读'):(n?'梨涡有新回信':(t.adminRead?'梨涡已读':'等待梨涡阅读')))+'</span></div><p>'+esc(t.last?t.last.content.slice(0,110):'暂无内容')+'</p><small>'+(mailPage.admin?'访客留言':'最近更新')+' · '+mailDate(t.updated_at)+'</small></button>';
  }).join("");
  host.querySelectorAll("[data-mail-open]").forEach(btn=>btn.addEventListener("click",()=>openMailThread(btn.dataset.mailOpen)));
  await updateMailUnreadDot();
@@ -322,8 +322,10 @@ async function openMailThread(threadId){
  }
  mailActiveThread=thread;
  const history=messages.map(m=>'<article class="mail-message '+(m.sender_role==='admin'?'admin':'visitor')+'"><small>'+(m.sender_role==='admin'?'梨涡回信':'访客留言')+' · '+mailDate(m.created_at)+(m.read_at?' · 已读':' · 未读')+'</small><p>'+esc(m.content)+'</p></article>').join("");
- const body='<div class="mail-card"><div class="mail-card-head"><strong>'+esc(thread.subject)+'</strong><span class="mail-status">私密对话</span></div><small>'+(mailPage.admin?'此对话仅你与该访客可见':'仅你与梨涡可见')+'</small></div><div id="mailHistory">'+(history||'<div class="mail-empty">暂无消息</div>')+'</div>'+
- '<form class="mail-card mail-form" id="mailReplyForm"><label>'+(mailPage.admin?'回复游客':'继续回信')+'<textarea name="content" maxlength="5000" required placeholder="'+(mailPage.admin?'写下给对方的回复……':'写下你的补充或回信……')+'"></textarea></label><button class="mail-primary" type="submit">'+(mailPage.admin?'发送回信':'发送给梨涡')+'</button></form>'+
+ const canReply=!!mailPage.admin||!!thread.is_owner;
+ const visibilityLabel=thread.is_public?'公开对话 · 所有访客均可阅读':'私密对话 · 仅你与梨涡可见';
+ const body='<div class="mail-card"><div class="mail-card-head"><strong>'+esc(thread.subject)+'</strong><span class="mail-status">'+(thread.is_public?'公开':'私密')+'</span></div><small>'+(mailPage.admin?visibilityLabel:(thread.is_public?(thread.is_owner?'公开对话 · 梨涡的回复也会公开':'公开展示 · 你可以阅读，但不能代发起者回复'):'仅你与梨涡可见'))+'</small></div><div id="mailHistory">'+(history||'<div class="mail-empty">暂无消息</div>')+'</div>'+
+ (canReply?'<form class="mail-card mail-form" id="mailReplyForm"><label>'+(mailPage.admin?'回复游客':'继续回信')+'<textarea name="content" maxlength="5000" required placeholder="'+(mailPage.admin?'写下给对方的回复……':'写下你的补充或回信……')+'"></textarea></label><button class="mail-primary" type="submit">'+(mailPage.admin?'发送回信':'发送给梨涡')+'</button></form>':'<div class="mail-card"><small>这是其他访客公开的对话。你可以阅读，但只有发起者与梨涡可以继续回复。</small></div>')+
  (mailPage.admin?'<div class="mail-actions"><button class="mail-danger" type="button" id="mailDeleteThread">删除整条留言</button></div>':'');
  $("mailPage").innerHTML=mailShell("留言详情","PRIVATE CONVERSATION",body);
  $("mailPage").querySelector("[data-mail-back]").addEventListener("click",renderMailList);

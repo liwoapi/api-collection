@@ -142,7 +142,16 @@ async function loadNicknameAudit(){
  const {data,error}=await db.rpc("admin_mail_nickname_audit");
  if(error){host.innerHTML='<p class="modal-copy">记录读取失败：'+esc(error.message)+'</p>';return}
  if(!data?.length){host.innerHTML='<p class="modal-copy">暂时没有昵称修改记录。</p>';return}
- host.innerHTML=data.map(x=>'<div class="admin-site-row"><span class="admin-site-name">'+esc(x.old_nickname)+' → <strong>'+esc(x.new_nickname)+'</strong><small style="display:block">修改时间：'+new Date(x.changed_at).toLocaleString()+'</small></span></div>').join("");
+ const grouped=new Map();
+ data.forEach(x=>{if(!grouped.has(x.visitor_id))grouped.set(x.visitor_id,[]);grouped.get(x.visitor_id).push(x)});
+ host.innerHTML=Array.from(grouped.entries()).map(([visitorId,events])=>{
+  const timeline=events.map(x=>{
+   const first=!x.old_nickname;
+   const change=first?'首次设置昵称：<strong>'+esc(x.new_nickname)+'</strong>':esc(x.old_nickname)+' → <strong>'+esc(x.new_nickname)+'</strong>';
+   return '<div class="nickname-audit-event"><span>'+change+'</span><small>'+new Date(x.changed_at).toLocaleString()+'</small></div>';
+  }).join('');
+  return '<section class="nickname-audit-account"><div class="nickname-audit-account-head"><strong>同一访客</strong><small>身份编号：'+esc(visitorId)+'</small><span>'+events.length+' 条记录</span></div>'+timeline+'</section>';
+ }).join('');
 }
 async function checkAdmin(){
  const checkVersion=++adminCheckVersion;

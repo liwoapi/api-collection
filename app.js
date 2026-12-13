@@ -58,10 +58,9 @@ function renderSites(rows){
   const date=row.created_at?new Date(row.created_at).toLocaleDateString("zh-CN",{month:"2-digit",day:"2-digit"}):"近期收录";
   const signup=row.website_url?'<a class="collection-link signup-link" href="'+esc(row.website_url)+'" target="_blank" rel="noopener noreferrer">访问官网 ↗</a>':'';
   const endpoint=row.endpoint_url?'<a class="collection-link endpoint-link" href="'+esc(row.endpoint_url)+'" target="_blank" rel="noopener noreferrer">URL ↗</a>':'';
-  return '<article class="site-row">'+thumb+'<div class="site-meta"><div class="site-name">'+esc(row.name)+'</div><div class="site-desc">'+esc(row.description||"暂无更多介绍")+'</div><div class="collection-links">'+signup+endpoint+'</div></div><time class="site-date">'+date+'</time></article>';
+  return '<article class="site-row">'+thumb+'<div class="site-meta"><div class="site-name">'+esc(row.name)+'</div><div class="site-desc">'+esc(row.description||"暂无更多介绍")+'</div><div class="collection-links">'+signup+endpoint+'</div><time class="site-date">'+date+'</time></div></article>';
  }).join("");
 }
-
 async function loadSites(){
  const host=$("collectionList");
  if(host)host.innerHTML='<div class="collection-empty"><span>✧</span><strong>正在载入站点资料…</strong></div>';

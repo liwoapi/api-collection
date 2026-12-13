@@ -338,11 +338,23 @@ async function openMailThread(threadId){
  const history=messages.map(m=>{const mine=!!m.is_mine;const who=m.sender_role==='admin'?'梨涡':(mine?'你':'访客');const receipt=m.sender_role==='admin'?(thread.is_owner?(m.read_at?' · 你已读':' · 未读'):''):(m.read_at?' · 梨涡已读':' · 梨涡未读');return '<article class="mail-message '+(m.sender_role==='admin'?'admin':'visitor')+(mine?' mine':'')+'"><small>'+who+' · '+mailDate(m.created_at)+receipt+'</small><p>'+esc(m.content)+'</p></article>'}).join("");
  const canReply=!!mailPage.admin||!!thread.is_owner||!!thread.is_public;
  const visibilityLabel=thread.is_public?'公开对话 · 所有访客均可阅读':'私密对话 · 仅你与梨涡可见';
- const body='<div class="mail-card"><div class="mail-card-head"><strong>'+esc(thread.subject)+'</strong><span class="mail-status">'+(thread.is_public?'公开':'私密')+'</span></div><small>'+(mailPage.admin?visibilityLabel:(thread.is_public?(thread.is_owner?'公开对话 · 梨涡的回复也会公开':'公开展示 · 你可以阅读，但不能代发起者回复'):'仅你与梨涡可见'))+'</small></div><div id="mailHistory">'+(history||'<div class="mail-empty">暂无消息</div>')+'</div>'+
+ const visibilityControl=(!mailPage.admin&&thread.is_owner)?'<form class="mail-card mail-form mail-visibility-edit" id="mailVisibilityForm"><label>修改这条对话的可见范围<select name="visibility" class="mail-visibility"><option value="private" '+(!thread.is_public?'selected':'')+'>私密 · 仅自己与梨涡可见</option><option value="public" '+(thread.is_public?'selected':'')+'>公开 · 所有访客可查看和评论</option></select></label><small class="mail-visibility-hint">修改后立即生效。改为私密后，其他游客将无法再查看整段对话；改为公开后，历史留言和回复也会一并公开。</small><button class="mail-primary" type="submit">保存可见范围</button></form>':'';
+ const body='<div class="mail-card"><div class="mail-card-head"><strong>'+esc(thread.subject)+'</strong><span class="mail-status">'+(thread.is_public?'公开':'私密')+'</span></div><small>'+(mailPage.admin?visibilityLabel:(thread.is_public?(thread.is_owner?'公开对话 · 梨涡的回复也会公开':'公开展示 · 你可以阅读，但不能代发起者回复'):'仅你与梨涡可见'))+'</small></div>'+visibilityControl+'<div id="mailHistory">'+(history||'<div class="mail-empty">暂无消息</div>')+'</div>'+
  (canReply?'<form class="mail-card mail-form" id="mailReplyForm"><label>'+(mailPage.admin?'梨涡回复':(thread.is_owner?'继续留言':'参与公开讨论'))+'<textarea name="content" maxlength="5000" required placeholder="'+(mailPage.admin?'写下给对方的回复……':(thread.is_owner?'继续写下你的留言……':'在这里发表公开评论……'))+'"></textarea></label><button class="mail-primary" type="submit">'+(mailPage.admin?'发送回信':(thread.is_owner?'发送给梨涡':'发布评论'))+'</button></form>':'<div class="mail-card"><small>这是私密对话，仅发起者与梨涡可以查看和回复。</small></div>')+
  (mailPage.admin?'<div class="mail-actions"><button class="mail-danger" type="button" id="mailDeleteThread">删除整条留言</button></div>':'');
  $("mailPage").innerHTML=mailShell("留言详情","PRIVATE CONVERSATION",body);
  $("mailPage").querySelector("[data-mail-back]").addEventListener("click",renderMailList);
+ if(!mailPage.admin&&thread.is_owner){
+  $("mailVisibilityForm").addEventListener("submit",async e=>{
+   e.preventDefault();const form=e.currentTarget;const button=form.querySelector("button");
+   const isPublic=new FormData(form).get("visibility")==="public";
+   button.disabled=true;button.textContent="保存中…";
+   const {error}=await db.rpc("visitor_mail_set_visibility",{p_token:mailPage.token,p_thread_id:threadId,p_is_public:isPublic});
+   if(error){button.disabled=false;button.textContent="保存可见范围";toast("修改失败："+error.message);return}
+   toast(isPublic?"这条对话已设为公开":"这条对话已设为私密");
+   await openMailThread(threadId);
+  });
+ }
  if(canReply)$("mailReplyForm").addEventListener("submit",async e=>{
   e.preventDefault();const form=e.currentTarget,content=String(new FormData(form).get("content")||"").trim();if(!content)return;
   const button=form.querySelector("button");button.disabled=true;button.textContent="发送中…";

@@ -320,7 +320,7 @@ async function openMailThread(threadId){
   const {data,error}=await db.from("site_mail_threads").select("id,owner_id,subject,created_at,is_public").eq("id",threadId).single();
   if(error||!data){toast("无法读取这条留言："+(error?.message||"记录不存在"));return}
   thread=data;thread.is_owner=true;
-  const {data:rows,error:msgError}=await db.from("site_mail_messages").select("id,thread_id,sender_id,sender_role,content,read_at,created_at").eq("thread_id",threadId).order("created_at",{ascending:true});
+  const {data:rows,error:msgError}=await db.from("site_mail_messages").select("id,thread_id,sender_id,sender_role,sender_nickname,content,read_at,created_at").eq("thread_id",threadId).order("created_at",{ascending:true});
   if(msgError){toast("读取对话失败："+msgError.message);return}
   messages=rows||[];
   const incoming=messages.filter(m=>!m.read_at&&m.sender_role==="visitor");
@@ -340,7 +340,7 @@ async function openMailThread(threadId){
   const mine=!!m.is_mine;
   const who=m.sender_role==='admin'?'梨涡':(m.sender_role==='system'?'系统':(m.sender_nickname||(mine?'你':'访客')));
   const receipt=m.sender_role==='admin'?(thread.is_owner?(m.read_at?' · 你已读':' · 未读'):''):(m.sender_role==='visitor'?(m.read_at?' · 梨涡已读':' · 梨涡未读'):'');
-  const canDelete=thread.is_public&&(mailPage.admin||(mine&&m.sender_role==='visitor'));
+  const canDelete=mailPage.admin||(thread.is_public&&mine&&m.sender_role==='visitor');
   if(m.sender_role==='system')return '<article class="mail-message system"><small>'+mailDate(m.created_at)+'</small><p>'+esc(m.content)+'</p></article>';
   return '<article class="mail-message '+(m.sender_role==='admin'?'admin':'visitor')+(mine?' mine':'')+'"><div class="mail-message-meta"><small>'+esc(who)+' · '+mailDate(m.created_at)+receipt+'</small>'+(canDelete?'<button type="button" class="mail-message-delete" data-mail-delete="'+esc(m.id)+'">删除</button>':'')+'</div><p>'+esc(m.content)+'</p></article>'
  }).join("");

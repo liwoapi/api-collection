@@ -210,6 +210,119 @@ async function loadAdminSubmissions(){
  await loadAdminSubmissionCount();
 }
 function simpleModal(title,body){openModal(title,'<div class="modal-copy">'+body+'</div>')}
+
+let mailActiveThread=null,mailPage=null;
+async function ensureMailboxIdentity(){
+ const {data:{session},error}=await db.auth.getSession();
+ if(error)throw error;
+ if(session?.user)return session.user;
+ const {data,error:signError}=await db.auth.signInAnonymously();
+ if(signError)throw new Error("留言功能需要开启访客匿名登录。请管理员在 Supabase Auth 设置中启用 Anonymous Sign-Ins 后重试。");
+ if(!data?.user)throw new Error("未能建立访客身份，请刷新页面后重试。");
+ return data.user;
+}
+function mailDate(value){try{return new Date(value).toLocaleString("zh-CN",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"})}catch{return ""}}
+function mailShell(title,subtitle,body){
+ return '<div class="mail-page" id="mailPage"><div class="mail-wrap"><header class="mail-top"><button class="mail-back" type="button" data-mail-back aria-label="返回">‹</button><div><h2>'+esc(title)+'</h2><small>'+esc(subtitle)+'</small></div></header>'+body+'</div></div>';
+}
+async function updateMailUnreadDot(){
+ try{
+  const user=await ensureMailboxIdentity();
+  let q=db.from("site_mail_messages").select("id",{count:"exact",head:true}).is("read_at",null).eq("sender_role",isAdmin?"visitor":"admin");
+  const {count,error}=await q;
+  const dot=$("mailUnreadDot");if(dot)dot.hidden=!!error||!(count>0);
+ }catch(e){console.warn("mail unread count",e)}
+}
+async function openMailbox(){
+ try{
+  await checkAdmin();
+  const user=await ensureMailboxIdentity();
+  mailPage={user};
+  await renderMailList();
+ }catch(error){toast(error.message||"留言页面暂时无法打开");console.error("mailbox identity",error)}
+}
+async function renderMailList(){
+ if(!mailPage)return;
+ mailActiveThread=null;
+ const admin=isAdmin;
+ const body='<p class="mail-intro">'+(admin?'这里是站长私信收件箱。每位游客的留言与对话彼此隔离，点开即可查看、标记已读、回复或删除。':'这里可以给站长提建议、反馈问题，也可以随手写下想说的话。只有你和站长能看到这段对话；站长回复后，你可以继续回信。')+'</p>'+
+ (admin?'':'<form class="mail-card mail-form" id="mailNewForm"><label>留言主题<input name="subject" maxlength="100" required placeholder="例如：网站建议 / 想对站长说的话"></label><label>留言内容<textarea name="content" maxlength="5000" required placeholder="把想说的话写在这里……"></textarea></label><button class="mail-primary" type="submit">发送给站长</button></form>')+
+ '<div id="mailThreadList"><div class="mail-empty">正在载入留言……</div></div>';
+ document.body.insertAdjacentHTML("beforeend",mailShell(admin?"站长留言收件箱":"给站长留言","PRIVATE MESSAGE · PEAR BLOSSOM",body));
+ mailPage.el=$("mailPage");
+ $("mailPage").querySelector("[data-mail-back]").addEventListener("click",closeMailbox);
+ if(!admin){
+  $("mailNewForm").addEventListener("submit",async e=>{
+   e.preventDefault();const form=e.currentTarget;const fd=new FormData(form);
+   const subject=String(fd.get("subject")||"").trim(),content=String(fd.get("content")||"").trim();
+   if(!subject||!content)return;
+   const button=form.querySelector("button");button.disabled=true;button.textContent="发送中…";
+   const {data:thread,error}=await db.from("site_mail_threads").insert({owner_id:mailPage.user.id,subject}).select("id").single();
+   if(error){button.disabled=false;button.textContent="发送给站长";toast("创建留言失败："+error.message);return}
+   const {error:messageError}=await db.from("site_mail_messages").insert({thread_id:thread.id,sender_id:mailPage.user.id,sender_role:"visitor",content});
+   if(messageError){toast("留言内容未能发送："+messageError.message);console.error(messageError);return}
+   toast("已发送给站长");await renderMailList();updateMailUnreadDot();
+  });
+ }
+ await loadMailThreads();
+}
+async function loadMailThreads(){
+ const host=$("mailThreadList");if(!host||!mailPage)return;
+ const {data:threads,error}=await db.from("site_mail_threads").select("id,owner_id,subject,created_at,updated_at").order("updated_at",{ascending:false}).limit(300);
+ if(error){host.innerHTML='<div class="mail-empty">读取留言失败：'+esc(error.message)+'</div>';return}
+ if(!threads?.length){host.innerHTML='<div class="mail-empty">✧<br>'+(isAdmin?'暂时还没有收到留言。':'还没有留言记录。<br>上方可以写下第一条想对站长说的话。')+'</div>';return}
+ const ids=threads.map(t=>t.id);
+ const {data:messages}=await db.from("site_mail_messages").select("thread_id,sender_role,read_at,content,created_at").in("thread_id",ids).order("created_at",{ascending:false});
+ const latest=new Map(),unread=new Map();
+ (messages||[]).forEach(m=>{if(!latest.has(m.thread_id))latest.set(m.thread_id,m);if(!m.read_at&&m.sender_role===(isAdmin?"visitor":"admin"))unread.set(m.thread_id,(unread.get(m.thread_id)||0)+1)});
+ host.innerHTML=threads.map(t=>{
+  const last=latest.get(t.id),n=unread.get(t.id)||0;
+  return '<button type="button" class="mail-card" data-mail-open="'+esc(t.id)+'" style="width:100%;text-align:left;color:inherit;cursor:pointer"><div class="mail-card-head"><strong>'+esc(t.subject)+'</strong><span class="mail-status '+(n?'mail-unread':'')+'">'+(n?(isAdmin?'未读 '+n:'站长有新回信'):'已读')+'</span></div><p>'+esc(last?last.content.slice(0,110):'暂无内容')+'</p><small>'+(isAdmin?'访客留言':'最近更新')+' · '+mailDate(t.updated_at)+'</small></button>';
+ }).join("");
+ host.querySelectorAll("[data-mail-open]").forEach(btn=>btn.addEventListener("click",()=>openMailThread(btn.dataset.mailOpen)));
+ await updateMailUnreadDot();
+}
+async function openMailThread(threadId){
+ if(!mailPage)return;
+ const {data:thread,error}=await db.from("site_mail_threads").select("id,owner_id,subject,created_at").eq("id",threadId).single();
+ if(error||!thread){toast("无法读取这条留言："+(error?.message||"记录不存在"));return}
+ mailActiveThread=thread;
+ const {data:messages,error:msgError}=await db.from("site_mail_messages").select("id,thread_id,sender_id,sender_role,content,read_at,created_at").eq("thread_id",threadId).order("created_at",{ascending:true});
+ if(msgError){toast("读取对话失败："+msgError.message);return}
+ const incoming=(messages||[]).filter(m=>!m.read_at&&m.sender_role===(isAdmin?"visitor":"admin"));
+ if(incoming.length){
+  const ids=incoming.map(m=>m.id);
+  const {error:readError}=await db.from("site_mail_messages").update({read_at:new Date().toISOString()}).in("id",ids);
+  if(readError)console.warn("mark mail read",readError);
+ }
+ const history=(messages||[]).map(m=>'<article class="mail-message '+(m.sender_role==='admin'?'admin':'visitor')+'"><small>'+(m.sender_role==='admin'?'站长回信':'访客留言')+' · '+mailDate(m.created_at)+(m.read_at||incoming.some(x=>x.id===m.id)?' · 已读':' · 未读')+'</small><p>'+esc(m.content)+'</p></article>').join("");
+ const body='<div class="mail-card"><div class="mail-card-head"><strong>'+esc(thread.subject)+'</strong><span class="mail-status">私密对话</span></div><small>'+(isAdmin?'此对话仅你与该访客可见':'仅你与站长可见')+'</small></div><div id="mailHistory">'+(history||'<div class="mail-empty">暂无消息</div>')+'</div>'+
+ '<form class="mail-card mail-form" id="mailReplyForm"><label>'+(isAdmin?'回复游客':'继续回信')+'<textarea name="content" maxlength="5000" required placeholder="'+(isAdmin?'写下给对方的回复……':'写下你的补充或回信……')+'"></textarea></label><button class="mail-primary" type="submit">'+(isAdmin?'发送回信':'发送给站长')+'</button></form>'+
+ (isAdmin?'<div class="mail-actions"><button class="mail-danger" type="button" id="mailDeleteThread">删除整条留言</button></div>':'');
+ $("mailPage").innerHTML=mailShell("留言详情","PRIVATE CONVERSATION",body);
+ $("mailPage").querySelector("[data-mail-back]").addEventListener("click",renderMailList);
+ $("mailReplyForm").addEventListener("submit",async e=>{
+  e.preventDefault();const form=e.currentTarget,content=String(new FormData(form).get("content")||"").trim();if(!content)return;
+  const button=form.querySelector("button");button.disabled=true;button.textContent="发送中…";
+  const {error}=await db.from("site_mail_messages").insert({thread_id:threadId,sender_id:mailPage.user.id,sender_role:isAdmin?"admin":"visitor",content});
+  if(error){button.disabled=false;button.textContent=isAdmin?"发送回信":"发送给站长";toast("发送失败："+error.message);return}
+  toast(isAdmin?"回信已发送":"回信已发送给站长");await openMailThread(threadId);updateMailUnreadDot();
+ });
+ if(isAdmin){
+  $("mailDeleteThread").addEventListener("click",async()=>{
+   if(!window.confirm("确定删除这条留言及其全部对话记录吗？此操作不可撤销。"))return;
+   const button=$("mailDeleteThread");button.disabled=true;button.textContent="删除中…";
+   const {error}=await db.from("site_mail_threads").delete().eq("id",threadId);
+   if(error){button.disabled=false;button.textContent="删除整条留言";toast("删除失败："+error.message);return}
+   toast("留言已删除");await renderMailList();updateMailUnreadDot();
+  });
+ }
+ await updateMailUnreadDot();
+}
+function closeMailbox(){
+ $("mailPage")?.remove();mailPage=null;mailActiveThread=null;
+}
+
 document.addEventListener("click",async e=>{
  const editSubmission=e.target.closest("[data-edit-submission]");
  if(editSubmission&&isAdmin){
@@ -292,6 +405,7 @@ document.addEventListener("click",async e=>{
  const target=e.target.closest("[data-target]");if(target){e.preventDefault();goTo(target.dataset.target);return}
  const action=e.target.closest("[data-action]")?.dataset.action;
  if(action==="submit")submitForm();
+ else if(action==="mailbox")openMailbox();
  else if(action==="submission-info")simpleModal("投稿须知","请填写准确的站点名称、官网地址及简明介绍，尽量避免重复投稿。提交后将进入审核队列；审核通过后收录至站点合集。");
  else if(action==="submission-process")simpleModal("投稿须知与流程","请提交真实有效的工具名称、官网地址及简明介绍，尽量避免重复投稿。提交后进入待审核队列，管理员会核对链接与资料；如有必要，可能需要补充信息。审核通过后，站点将正式收录至站点合集；未通过的投稿不会公开展示。");
  else if(action==="request-process")simpleModal("蹲站流程","提交希望收录的站点名称，并尽量附上官网线索、相关链接或补充说明。需求登记后进入处理队列，管理员会安排查找并核验站点信息。确认可用后收录至站点合集；暂未找到的需求也会更新处理状态。通常会在 1–3 个工作日内启动初步处理，实际进度以核验情况为准。");

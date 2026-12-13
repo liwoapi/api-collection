@@ -50,7 +50,7 @@ function renderSites(rows){
  const host=$("recentList");
  if(!host)return;
  const legacyImportCutoff=Date.parse("2026-12-12T05:50:51.543231Z");
- const recent=(Array.isArray(rows)?rows:[]).filter(x=>x.created_at&&new Date(x.created_at).getTime()>legacyImportCutoff).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,3);
+ const recent=(Array.isArray(rows)?rows:[]).filter(x=>x.created_at&&new Date(x.created_at).getTime()>legacyImportCutoff).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,10);
  $("latestCount").textContent=String(recent.length);
  if(!recent.length){host.innerHTML=emptyRow();return}
  host.innerHTML=recent.map(row=>{
@@ -178,7 +178,7 @@ async function renderRecentSectionForRole(admin){
  if(pill)pill.innerHTML='最近 <b>…</b> 条';
  if(footer){footer.removeAttribute("data-target");footer.dataset.action="admin-requests";footer.innerHTML='管理全部需求 <span>→</span>'}
  if(host)host.innerHTML='<div class="empty-state"><span class="empty-star">✧</span><strong>正在载入寻站需求…</strong></div>';
- const {data,error}=await db.from("site_requests").select("id,site_name,details,contact,status,created_at").order("created_at",{ascending:false}).limit(3);
+ const {data,error}=await db.from("site_requests").select("id,site_name,details,contact,status,created_at").order("created_at",{ascending:false}).limit(10);
  if(error){if(host)host.innerHTML='<div class="empty-state"><strong>暂时无法读取需求</strong><span>'+esc(error.message)+'</span></div>';return}
  const countEl=pill?.querySelector("b");if(countEl)countEl.textContent=String(data?.length||0);
  const labels={pending:"待处理",searching:"寻找中",found:"已找到",unavailable:"暂无法找到"};
@@ -321,11 +321,11 @@ async function openMailThread(threadId){
   messages=data;thread={id:threadId,subject:data[0].subject,is_public:!!data[0].is_public,is_owner:!!data[0].is_owner};
  }
  mailActiveThread=thread;
- const history=messages.map(m=>'<article class="mail-message '+(m.sender_role==='admin'?'admin':'visitor')+'"><small>'+(m.sender_role==='admin'?'梨涡回信':'访客留言')+' · '+mailDate(m.created_at)+(m.read_at?' · 已读':' · 未读')+'</small><p>'+esc(m.content)+'</p></article>').join("");
- const canReply=!!mailPage.admin||!!thread.is_owner;
+ const history=messages.map(m=>{const mine=!!m.is_mine;const who=m.sender_role==='admin'?'梨涡':(mine?'你':'访客');const receipt=m.sender_role==='admin'?(thread.is_owner?(m.read_at?' · 你已读':' · 未读'):''):(m.read_at?' · 梨涡已读':' · 梨涡未读');return '<article class="mail-message '+(m.sender_role==='admin'?'admin':'visitor')+(mine?' mine':'')+'"><small>'+who+' · '+mailDate(m.created_at)+receipt+'</small><p>'+esc(m.content)+'</p></article>'}).join("");
+ const canReply=!!mailPage.admin||!!thread.is_owner||!!thread.is_public;
  const visibilityLabel=thread.is_public?'公开对话 · 所有访客均可阅读':'私密对话 · 仅你与梨涡可见';
  const body='<div class="mail-card"><div class="mail-card-head"><strong>'+esc(thread.subject)+'</strong><span class="mail-status">'+(thread.is_public?'公开':'私密')+'</span></div><small>'+(mailPage.admin?visibilityLabel:(thread.is_public?(thread.is_owner?'公开对话 · 梨涡的回复也会公开':'公开展示 · 你可以阅读，但不能代发起者回复'):'仅你与梨涡可见'))+'</small></div><div id="mailHistory">'+(history||'<div class="mail-empty">暂无消息</div>')+'</div>'+
- (canReply?'<form class="mail-card mail-form" id="mailReplyForm"><label>'+(mailPage.admin?'回复游客':'继续回信')+'<textarea name="content" maxlength="5000" required placeholder="'+(mailPage.admin?'写下给对方的回复……':'写下你的补充或回信……')+'"></textarea></label><button class="mail-primary" type="submit">'+(mailPage.admin?'发送回信':'发送给梨涡')+'</button></form>':'<div class="mail-card"><small>这是其他访客公开的对话。你可以阅读，但只有发起者与梨涡可以继续回复。</small></div>')+
+ (canReply?'<form class="mail-card mail-form" id="mailReplyForm"><label>'+(mailPage.admin?'梨涡回复':(thread.is_owner?'继续留言':'参与公开讨论'))+'<textarea name="content" maxlength="5000" required placeholder="'+(mailPage.admin?'写下给对方的回复……':(thread.is_owner?'继续写下你的留言……':'在这里发表公开评论……'))+'"></textarea></label><button class="mail-primary" type="submit">'+(mailPage.admin?'发送回信':(thread.is_owner?'发送给梨涡':'发布评论'))+'</button></form>':'<div class="mail-card"><small>这是私密对话，仅发起者与梨涡可以查看和回复。</small></div>')+
  (mailPage.admin?'<div class="mail-actions"><button class="mail-danger" type="button" id="mailDeleteThread">删除整条留言</button></div>':'');
  $("mailPage").innerHTML=mailShell("留言详情","PRIVATE CONVERSATION",body);
  $("mailPage").querySelector("[data-mail-back]").addEventListener("click",renderMailList);
@@ -338,8 +338,8 @@ async function openMailThread(threadId){
   }else{
    ({error}=await db.rpc("visitor_mail_reply",{p_token:mailPage.token,p_thread_id:threadId,p_content:content}));
   }
-  if(error){button.disabled=false;button.textContent=mailPage.admin?"发送回信":"发送给梨涡";toast("发送失败："+error.message);return}
-  toast(mailPage.admin?"回信已发送":"回信已发送给梨涡");await openMailThread(threadId);updateMailUnreadDot();
+  if(error){button.disabled=false;button.textContent=mailPage.admin?"发送回信":(thread.is_owner?"发送给梨涡":"发布评论");toast("发送失败："+error.message);return}
+  toast(mailPage.admin?"回信已发送":(thread.is_owner?"回信已发送给梨涡":"评论已公开发布"));await openMailThread(threadId);updateMailUnreadDot();
  });
  if(mailPage.admin){
   $("mailDeleteThread").addEventListener("click",async()=>{

@@ -251,7 +251,8 @@ async function renderMailList(){
  mailActiveThread=null;
  const admin=!!mailPage.admin;
  const body='<p class="mail-intro">'+(admin?'这里是梨涡私信收件箱。每位游客的留言与对话彼此隔离，点开即可查看、标记已读、回复或删除。':'这里可以给梨涡提建议、反馈问题，也可以随手写下想说的话。发送时可以选择公开或私密；公开对话的回复也会公开。无需注册或登录，系统会自动保存本设备的访客身份。')+'</p>'+
- (admin?'':'<form class="mail-card mail-form" id="mailNewForm"><label>留言主题<input name="subject" maxlength="100" required placeholder="例如：网站建议 / 想对梨涡说的话"></label><label>留言内容<textarea name="content" maxlength="5000" required placeholder="把想说的话写在这里……"></textarea></label><label>对话可见范围<select name="visibility" class="mail-visibility"><option value="private">仅自己与梨涡可见（私密）</option><option value="public">公开给所有访客查看</option></select></label><small class="mail-visibility-hint">公开后，梨涡的回复也会公开展示；其他访客只能阅读，不能代你回复。</small><button class="mail-primary" type="submit">发送给梨涡</button></form>')+
+ (admin?'':'<form class="mail-card mail-form" id="mailNewForm"><label>留言主题<input name="subject" maxlength="100" required placeholder="例如：网站建议 / 想对梨涡说的话"></label><label>留言内容<textarea name="content" maxlength="5000" required placeholder="把想说的话写在这里……"></textarea></label><label>对话可见范围<select name="visibility" class="mail-visibility"><option value="private">仅自己与梨涡可见（私密）</option><option value="public">公开给所有访客查看</option></select></label><small class="mail-visibility-hint">公开留言会出现在「公开留言」中，所有访客都能阅读和参与讨论。</small><button class="mail-primary" type="submit">发送给梨涡</button></form>')+
+ (admin?'':'<div class="mail-tabs" role="tablist"><button type="button" class="mail-tab active" data-mail-tab="mine">我的留言</button><button type="button" class="mail-tab" data-mail-tab="public">公开留言 <span id="mailPublicCount">0</span></button></div>')+
  '<div id="mailThreadList"><div class="mail-empty">正在载入留言……</div></div>';
  $("mailPage")?.remove();
  document.body.insertAdjacentHTML("beforeend",mailShell(admin?"梨涡留言收件箱":"给梨涡留言","PRIVATE MESSAGE · PEAR BLOSSOM",body));
@@ -289,13 +290,26 @@ async function loadMailThreads(){
   const {data,error}=await db.rpc("visitor_mail_list",{p_token:mailPage.token});
   if(error){host.innerHTML='<div class="mail-empty">读取留言失败：'+esc(error.message)+'</div>';return}
   threads=(data||[]).map(t=>({id:t.thread_id,subject:t.subject,updated_at:t.updated_at,last:{content:t.last_content},unread:Number(t.unread_count)||0,adminRead:!!t.last_visitor_read_at,is_public:!!t.is_public,is_owner:!!t.is_owner}));
+  mailPage.threads=threads;mailPage.listMode=mailPage.listMode||"mine";
+  const pubCount=$("mailPublicCount");if(pubCount)pubCount.textContent=String(threads.filter(t=>t.is_public).length);
+  $("mailPage").querySelectorAll("[data-mail-tab]").forEach(tab=>tab.addEventListener("click",()=>{mailPage.listMode=tab.dataset.mailTab;$("mailPage").querySelectorAll("[data-mail-tab]").forEach(x=>x.classList.toggle("active",x===tab));renderVisitorMailThreads(mailPage.listMode)}));
+  renderVisitorMailThreads(mailPage.listMode);return;
  }
- if(!threads.length){host.innerHTML='<div class="mail-empty">✧<br>'+(mailPage.admin?'暂时还没有收到留言。':'还没有留言记录。<br>上方可以写下第一条想对梨涡说的话。')+'</div>';return}
+ if(mailPage.admin){if(!threads.length){host.innerHTML='<div class="mail-empty">✧<br>'+(mailPage.admin?'暂时还没有收到留言。':'还没有留言记录。<br>上方可以写下第一条想对梨涡说的话。')+'</div>';return}
  host.innerHTML=threads.map(t=>{
   const n=t.unread||0;
   return '<button type="button" class="mail-card" data-mail-open="'+esc(t.id)+'" style="width:100%;text-align:left;color:inherit;cursor:pointer"><div class="mail-card-head"><strong>'+esc(t.subject)+'</strong><span class="mail-status">'+(t.is_public?'公开':'私密')+'</span><span class="mail-status '+(n?'mail-unread':'')+'">'+(mailPage.admin?(n?'未读 '+n:'已读'):(n?'梨涡有新回信':(t.adminRead?'梨涡已读':'等待梨涡阅读')))+'</span></div><p>'+esc(t.last?t.last.content.slice(0,110):'暂无内容')+'</p><small>'+(mailPage.admin?'访客留言':'最近更新')+' · '+mailDate(t.updated_at)+'</small></button>';
  }).join("");
  host.querySelectorAll("[data-mail-open]").forEach(btn=>btn.addEventListener("click",()=>openMailThread(btn.dataset.mailOpen)));
+ await updateMailUnreadDot();}
+async function renderVisitorMailThreads(mode){
+ const host=$("mailThreadList");if(!host||!mailPage)return;
+ const all=mailPage.threads||[];
+ const threads=mode==="public"?all.filter(t=>t.is_public):all.filter(t=>t.is_owner);
+ if(!threads.length){host.innerHTML='<div class="mail-empty">✧<br>'+(mode==="public"?"暂时还没有公开留言。<br>成为第一个公开分享想法的人吧。":"你还没有留言记录。<br>上方可以写下第一条想对梨涡说的话。")+'</div>';return}
+ host.innerHTML=threads.map(t=>{const n=t.unread||0;const status=t.is_owner?(n?"梨涡有新回信":(t.adminRead?"梨涡已读":"等待梨涡阅读")):"公开讨论";return '<button type="button" class="mail-card" data-mail-open="'+esc(t.id)+'" style="width:100%;text-align:left;color:inherit;cursor:pointer"><div class="mail-card-head"><strong>'+esc(t.subject)+'</strong><span class="mail-status">'+(t.is_public?"公开":"私密")+'</span><span class="mail-status '+(n?"mail-unread":"")+'">'+status+'</span></div><p>'+esc(t.last?t.last.content.slice(0,110):"暂无内容")+'</p><small>'+(t.is_owner?"我的留言":"访客公开讨论")+' · '+mailDate(t.updated_at)+'</small></button>'}).join("");
+ host.querySelectorAll("[data-mail-open]").forEach(btn=>btn.addEventListener("click",()=>openMailThread(btn.dataset.mailOpen)));
+}
  await updateMailUnreadDot();
 }
 async function openMailThread(threadId){

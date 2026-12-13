@@ -288,12 +288,12 @@ async function loadMailThreads(){
  }else{
   const {data,error}=await db.rpc("visitor_mail_list",{p_token:mailPage.token});
   if(error){host.innerHTML='<div class="mail-empty">读取留言失败：'+esc(error.message)+'</div>';return}
-  threads=(data||[]).map(t=>({id:t.thread_id,subject:t.subject,updated_at:t.updated_at,last:{content:t.last_content},unread:Number(t.unread_count)||0}));
+  threads=(data||[]).map(t=>({id:t.thread_id,subject:t.subject,updated_at:t.updated_at,last:{content:t.last_content},unread:Number(t.unread_count)||0,adminRead:!!t.last_visitor_read_at}));
  }
  if(!threads.length){host.innerHTML='<div class="mail-empty">✧<br>'+(mailPage.admin?'暂时还没有收到留言。':'还没有留言记录。<br>上方可以写下第一条想对梨涡说的话。')+'</div>';return}
  host.innerHTML=threads.map(t=>{
   const n=t.unread||0;
-  return '<button type="button" class="mail-card" data-mail-open="'+esc(t.id)+'" style="width:100%;text-align:left;color:inherit;cursor:pointer"><div class="mail-card-head"><strong>'+esc(t.subject)+'</strong><span class="mail-status '+(n?'mail-unread':'')+'">'+(n?(mailPage.admin?'未读 '+n:'梨涡有新回信'):'已读')+'</span></div><p>'+esc(t.last?t.last.content.slice(0,110):'暂无内容')+'</p><small>'+(mailPage.admin?'访客留言':'最近更新')+' · '+mailDate(t.updated_at)+'</small></button>';
+  return '<button type="button" class="mail-card" data-mail-open="'+esc(t.id)+'" style="width:100%;text-align:left;color:inherit;cursor:pointer"><div class="mail-card-head"><strong>'+esc(t.subject)+'</strong><span class="mail-status '+(n?'mail-unread':'')+'">'+(mailPage.admin?(n?'未读 '+n:'已读'):(n?'梨涡有新回信':(t.adminRead?'梨涡已读':'等待梨涡阅读')))+'</span></div><p>'+esc(t.last?t.last.content.slice(0,110):'暂无内容')+'</p><small>'+(mailPage.admin?'访客留言':'最近更新')+' · '+mailDate(t.updated_at)+'</small></button>';
  }).join("");
  host.querySelectorAll("[data-mail-open]").forEach(btn=>btn.addEventListener("click",()=>openMailThread(btn.dataset.mailOpen)));
  await updateMailUnreadDot();

@@ -251,7 +251,7 @@ async function renderMailList(){
  mailActiveThread=null;
  const admin=!!mailPage.admin;
  const body='<p class="mail-intro">'+(admin?'这里是梨涡私信收件箱。每位游客的留言与对话彼此隔离，点开即可查看、标记已读、回复或删除。':'这里可以给梨涡提建议、反馈问题，也可以随手写下想说的话。只有你和梨涡能看到这段对话；梨涡回复后，你可以继续回信。无需注册或登录，系统会自动保存本设备的访客身份。')+'</p>'+
- (admin?'':'<form class="mail-card mail-form" id="mailNewForm"><label>留言主题<input name="subject" maxlength="100" required placeholder="例如：网站建议 / 想对梨涡说的话"></label><label>留言内容<textarea name="content" maxlength="5000" required placeholder="把想说的话写在这里……"></textarea></label><button class="mail-primary" type="submit">发送给梨涡</button></form>')+
+ (admin?'':'<form class="mail-card mail-form" id="mailNewForm"><label>留言主题<input name="subject" maxlength="100" required placeholder="例如：网站建议 / 想对梨涡说的话"></label><label>留言内容<textarea name="content" maxlength="5000" required placeholder="把想说的话写在这里……"></textarea></label><label>对话可见范围<select name="visibility" class="mail-visibility"><option value="private">仅自己与梨涡可见（私密）</option><option value="public">公开给所有访客查看</option></select></label><small class="mail-visibility-hint">公开后，梨涡的回复也会公开展示；其他访客只能阅读，不能代你回复。</small><button class="mail-primary" type="submit">发送给梨涡</button></form>')+
  '<div id="mailThreadList"><div class="mail-empty">正在载入留言……</div></div>';
  $("mailPage")?.remove();
  document.body.insertAdjacentHTML("beforeend",mailShell(admin?"梨涡留言收件箱":"给梨涡留言","PRIVATE MESSAGE · PEAR BLOSSOM",body));
@@ -260,10 +260,10 @@ async function renderMailList(){
  if(!admin){
   $("mailNewForm").addEventListener("submit",async e=>{
    e.preventDefault();const form=e.currentTarget;const fd=new FormData(form);
-   const subject=String(fd.get("subject")||"").trim(),content=String(fd.get("content")||"").trim();
+   const subject=String(fd.get("subject")||"").trim(),content=String(fd.get("content")||"").trim(),isPublic=String(fd.get("visibility")||"private")==="public";
    if(!subject||!content)return;
    const button=form.querySelector("button");button.disabled=true;button.textContent="发送中…";
-   const {data:threadId,error}=await db.rpc("visitor_mail_create",{p_token:mailPage.token,p_subject:subject,p_content:content});
+   const {data:threadId,error}=await db.rpc("visitor_mail_create",{p_token:mailPage.token,p_subject:subject,p_content:content,p_is_public:isPublic});
    if(error){button.disabled=false;button.textContent="发送给梨涡";toast("创建留言失败："+error.message);return}
    toast("已发送给梨涡");await renderMailList();updateMailUnreadDot();
   });
@@ -274,7 +274,7 @@ async function loadMailThreads(){
  const host=$("mailThreadList");if(!host||!mailPage)return;
  let threads=[];
  if(mailPage.admin){
-  const {data,error}=await db.from("site_mail_threads").select("id,owner_id,subject,created_at,updated_at").order("updated_at",{ascending:false}).limit(300);
+  const {data,error}=await db.from("site_mail_threads").select("id,owner_id,subject,created_at,updated_at,is_public").order("updated_at",{ascending:false}).limit(300);
   if(error){host.innerHTML='<div class="mail-empty">读取留言失败：'+esc(error.message)+'</div>';return}
   threads=data||[];
   if(threads.length){
@@ -283,12 +283,12 @@ async function loadMailThreads(){
    if(messageError){host.innerHTML='<div class="mail-empty">读取留言内容失败：'+esc(messageError.message)+'</div>';return}
    const latest=new Map(),unread=new Map();
    (messages||[]).forEach(m=>{if(!latest.has(m.thread_id))latest.set(m.thread_id,m);if(!m.read_at&&m.sender_role==="visitor")unread.set(m.thread_id,(unread.get(m.thread_id)||0)+1)});
-   threads=threads.map(t=>({...t,last:latest.get(t.id),unread:unread.get(t.id)||0}));
+   threads=threads.map(t=>({...t,last:latest.get(t.id),unread:unread.get(t.id)||0,is_owner:true}));
   }
  }else{
   const {data,error}=await db.rpc("visitor_mail_list",{p_token:mailPage.token});
   if(error){host.innerHTML='<div class="mail-empty">读取留言失败：'+esc(error.message)+'</div>';return}
-  threads=(data||[]).map(t=>({id:t.thread_id,subject:t.subject,updated_at:t.updated_at,last:{content:t.last_content},unread:Number(t.unread_count)||0,adminRead:!!t.last_visitor_read_at}));
+  threads=(data||[]).map(t=>({id:t.thread_id,subject:t.subject,updated_at:t.updated_at,last:{content:t.last_content},unread:Number(t.unread_count)||0,adminRead:!!t.last_visitor_read_at,is_public:!!t.is_public,is_owner:!!t.is_owner}));
  }
  if(!threads.length){host.innerHTML='<div class="mail-empty">✧<br>'+(mailPage.admin?'暂时还没有收到留言。':'还没有留言记录。<br>上方可以写下第一条想对梨涡说的话。')+'</div>';return}
  host.innerHTML=threads.map(t=>{
@@ -302,9 +302,9 @@ async function openMailThread(threadId){
  if(!mailPage)return;
  let thread,messages=[];
  if(mailPage.admin){
-  const {data,error}=await db.from("site_mail_threads").select("id,owner_id,subject,created_at").eq("id",threadId).single();
+  const {data,error}=await db.from("site_mail_threads").select("id,owner_id,subject,created_at,is_public").eq("id",threadId).single();
   if(error||!data){toast("无法读取这条留言："+(error?.message||"记录不存在"));return}
-  thread=data;
+  thread=data;thread.is_owner=true;
   const {data:rows,error:msgError}=await db.from("site_mail_messages").select("id,thread_id,sender_id,sender_role,content,read_at,created_at").eq("thread_id",threadId).order("created_at",{ascending:true});
   if(msgError){toast("读取对话失败："+msgError.message);return}
   messages=rows||[];
@@ -318,7 +318,7 @@ async function openMailThread(threadId){
  }else{
   const {data,error}=await db.rpc("visitor_mail_get_messages",{p_token:mailPage.token,p_thread_id:threadId});
   if(error||!data?.length){toast("无法读取这条留言："+(error?.message||"记录不存在"));return}
-  messages=data;thread={id:threadId,subject:data[0].subject};
+  messages=data;thread={id:threadId,subject:data[0].subject,is_public:!!data[0].is_public,is_owner:!!data[0].is_owner};
  }
  mailActiveThread=thread;
  const history=messages.map(m=>'<article class="mail-message '+(m.sender_role==='admin'?'admin':'visitor')+'"><small>'+(m.sender_role==='admin'?'梨涡回信':'访客留言')+' · '+mailDate(m.created_at)+(m.read_at?' · 已读':' · 未读')+'</small><p>'+esc(m.content)+'</p></article>').join("");
@@ -327,7 +327,7 @@ async function openMailThread(threadId){
  (mailPage.admin?'<div class="mail-actions"><button class="mail-danger" type="button" id="mailDeleteThread">删除整条留言</button></div>':'');
  $("mailPage").innerHTML=mailShell("留言详情","PRIVATE CONVERSATION",body);
  $("mailPage").querySelector("[data-mail-back]").addEventListener("click",renderMailList);
- $("mailReplyForm").addEventListener("submit",async e=>{
+ if(canReply)$("mailReplyForm").addEventListener("submit",async e=>{
   e.preventDefault();const form=e.currentTarget,content=String(new FormData(form).get("content")||"").trim();if(!content)return;
   const button=form.querySelector("button");button.disabled=true;button.textContent="发送中…";
   let error;

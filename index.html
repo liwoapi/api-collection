@@ -1375,6 +1375,15 @@ body.is-admin #homeActions .admin-inbox-card small{
 .mail-visibility-edit .mail-primary{width:100%;margin-top:8px}
 .mail-visibility-edit .mail-visibility-hint{display:block;margin-top:5px;line-height:1.7}
 
+
+.mail-message-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mail-message-delete{flex:0 0 auto;border:1px solid rgba(190,145,162,.42);border-radius:999px;padding:3px 10px;background:rgba(255,255,255,.55);color:#a16e83;font:12px "Noto Serif SC",serif;cursor:pointer}
+.mail-message-delete:disabled{opacity:.5;cursor:wait}
+.mail-message.system{margin:10px auto;max-width:90%;padding:8px 12px;border:1px dashed rgba(183,145,164,.45);border-radius:12px;background:rgba(255,255,255,.34);text-align:center}
+.mail-message.system p{margin:0;color:#a18493;font-size:12px}
+.mail-message.system small{display:none}
+#mailNewForm input[name="nickname"],#mailReplyForm input[name="nickname"]{width:100%;box-sizing:border-box;border:1px solid rgba(193,153,170,.48);border-radius:12px;padding:11px 12px;background:rgba(255,255,255,.82);color:#6f5663}
+
 /* Mailbox palette refinement: airy pearl pink, less purple */
 .mail-page{
  background:
@@ -1523,5 +1532,5 @@ body.is-admin #homeActions .admin-inbox-card small{
   </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script defer src="./app.js?v=20261213-mail-visibility-edit-8"></script>
+<script defer src="./app.js?v=20261213-public-nickname-delete-9"></script>
 </body></html>

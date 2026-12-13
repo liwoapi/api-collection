@@ -1339,6 +1339,39 @@ body.is-admin #homeActions .admin-inbox-card small{
 .mail-unread-dot{position:absolute;right:20%;top:0;width:8px;height:8px;border-radius:50%;background:#f08bb9;box-shadow:0 0 9px #ff9ac8}
 .mail-unread-dot[hidden]{display:none}
 
+
+/* Mailbox palette refinement: airy pearl pink, less purple */
+.mail-page{
+ background:
+  radial-gradient(ellipse at 15% 8%,rgba(255,255,255,.78),transparent 38%),
+  radial-gradient(ellipse at 88% 34%,rgba(255,225,233,.55),transparent 42%),
+  linear-gradient(180deg,rgba(250,240,241,.985),rgba(242,226,233,.99)) !important;
+ color:#765c68 !important;
+}
+.mail-back{border-color:rgba(183,139,158,.48)!important;background:rgba(255,255,255,.58)!important;color:#8e687c!important}
+.mail-top h2{color:#9a7184!important}
+.mail-top small{color:#b18d9c!important}
+.mail-intro{color:#856d79!important}
+.mail-card{border-color:rgba(190,151,168,.40)!important;background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,247,249,.58))!important;box-shadow:0 5px 20px rgba(157,115,135,.07),inset 0 0 14px rgba(255,255,255,.72)!important}
+.mail-card strong{color:#876477!important}
+.mail-card p{color:#806b76!important}
+.mail-card small{color:#ad929e!important}
+.mail-status{color:#9b7488!important;border-color:rgba(188,145,164,.42)!important;background:rgba(255,255,255,.42)}
+.mail-unread{background:rgba(241,190,205,.32)!important;border-color:rgba(207,151,174,.72)!important}
+.mail-form label{color:#8b6e7c!important}
+.mail-form input,.mail-form textarea{border-color:rgba(193,153,170,.48)!important;background:rgba(255,255,255,.82)!important;color:#6f5663!important}
+.mail-form input::placeholder,.mail-form textarea::placeholder{color:#b49da8}
+.mail-primary{border-color:rgba(207,164,181,.72)!important;background:linear-gradient(110deg,#f7dfe6,#edcbd7)!important;color:#815d70!important}
+.mail-secondary{background:rgba(255,255,255,.56)!important;color:#876779!important}
+.mail-danger{border-color:rgba(194,133,149,.5)!important;background:rgba(239,211,218,.78)!important;color:#966577!important}
+.mail-message{border-color:rgba(192,154,170,.3)!important}
+.mail-message.visitor{background:rgba(239,207,218,.62)!important}
+.mail-message.admin{background:rgba(255,255,255,.82)!important}
+.mail-message p{color:#795f6d!important}
+.mail-message small{color:#a98a99!important}
+.mail-empty{color:#a48796!important}
+.mail-unread-dot{background:#d991ad!important;box-shadow:0 0 8px rgba(217,145,173,.55)!important}
+
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1455,5 +1488,5 @@ body.is-admin #homeActions .admin-inbox-card small{
   </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script defer src="./app.js?v=20261213-no-login-mailbox-2"></script>
+<script defer src="./app.js?v=20261213-pearl-mailbox-3"></script>
 </body></html>

@@ -420,6 +420,65 @@ function closeMailbox(){
  $("mailPage")?.remove();mailPage=null;mailActiveThread=null;
 }
 
+
+/* 梨涡庭院氛围乐：Web Audio 原创五声音阶循环，无外部音源依赖 */
+function initGardenMusic(){
+ const button=$("gardenMusicToggle"),panel=$("gardenMusicPanel"),slider=$("gardenMusicVolume");
+ if(!button||!panel||!slider)return;
+ let audio=null,master=null,playing=false,step=0,timer=null;
+ let volume=Number(localStorage.getItem("liwo-music-volume"));
+ if(!Number.isFinite(volume))volume=.14;
+ volume=Math.max(0,Math.min(.35,volume));
+ slider.value=String(Math.round(volume*100));
+ const scale=[293.66,349.23,392,440,523.25,587.33,659.25,783.99];
+ const low=[146.83,174.61,196,220];
+ function tone(freq,start,duration,gain,type="sine",decay=.9){
+  const osc=audio.createOscillator(),amp=audio.createGain();
+  osc.type=type;osc.frequency.setValueAtTime(freq,start);
+  amp.gain.setValueAtTime(.0001,start);
+  amp.gain.exponentialRampToValueAtTime(Math.max(.0002,gain),start+.035);
+  amp.gain.exponentialRampToValueAtTime(.0001,start+duration*decay);
+  osc.connect(amp);amp.connect(master);osc.start(start);osc.stop(start+duration+.04);
+ }
+ function phrase(){
+  if(!playing||!audio)return;
+  const now=audio.currentTime+.08;
+  const notes=[4,2,1,3,5,4,2,0,3,2,5,6,4,2,1,3];
+  const idx=notes[step%notes.length];
+  tone(scale[idx],now,2.5,.10,"triangle",.94);
+  if(step%4===0){
+   tone(low[(step/4|0)%low.length],now,5,.035,"sine",.98);
+   tone(scale[(idx+3)%scale.length]*2,now+.16,2.8,.018,"sine",.95);
+  }
+  if(step%8===4)tone(scale[(idx+2)%scale.length]*.5,now+.05,3.8,.025,"sine",.98);
+  step++;timer=setTimeout(phrase,1550);
+ }
+ function paint(){
+  button.textContent=playing?"♫":"♪";
+  button.setAttribute("aria-label",playing?"暂停庭院音乐":"播放庭院音乐");
+  button.classList.toggle("is-playing",playing);
+  $("gardenMusicState").textContent=playing?"正在播放 · 庭院清音":"轻触开启庭院清音";
+ }
+ async function start(){
+  const Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx){toast("当前浏览器不支持背景音乐");return}
+  if(!audio){audio=new Ctx();master=audio.createGain();master.gain.value=volume;master.connect(audio.destination)}
+  if(audio.state==="suspended")await audio.resume();
+  if(playing)return;
+  playing=true;phrase();paint();
+ }
+ function stop(){playing=false;clearTimeout(timer);paint()}
+ button.addEventListener("click",async()=>{panel.hidden=false;if(playing)stop();else await start()});
+ slider.addEventListener("input",()=>{
+  volume=Number(slider.value)/100;
+  localStorage.setItem("liwo-music-volume",String(volume));
+  if(master)master.gain.setTargetAtTime(volume,audio.currentTime,.08);
+ });
+ $("gardenMusicClose").addEventListener("click",()=>{panel.hidden=true});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing&&audio)audio.suspend();else if(!document.hidden&&playing&&audio)audio.resume()});
+ paint();
+}
+
 document.addEventListener("click",async e=>{
  const editSubmission=e.target.closest("[data-edit-submission]");
  if(editSubmission&&isAdmin){
@@ -518,4 +577,5 @@ $("collectionCategories")?.addEventListener("click",e=>{const chip=e.target.clos
 $("dockUser").addEventListener("click",async()=>{await checkAdmin();loginModal()});
 $("moonBtn")?.addEventListener("click",()=>{});
 db.auth.onAuthStateChange(()=>checkAdmin());
+initGardenMusic();
 Promise.all([loadSites(),loadStats(),checkAdmin()]);

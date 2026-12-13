@@ -251,7 +251,7 @@ async function renderMailList(){
  mailActiveThread=null;
  const admin=!!mailPage.admin;
  const body='<p class="mail-intro">'+(admin?'这里是梨涡私信收件箱。每位游客的留言与对话彼此隔离，点开即可查看、标记已读、回复或删除。':'这里可以给梨涡提建议、反馈问题，也可以随手写下想说的话。发送时可以选择公开或私密；公开对话的回复也会公开。无需注册或登录，系统会自动保存本设备的访客身份。')+'</p>'+
- (admin?'':'<form class="mail-card mail-form" id="mailNewForm"><label>留言主题<input name="subject" maxlength="100" required placeholder="例如：网站建议 / 想对梨涡说的话"></label><label>留言内容<textarea name="content" maxlength="5000" required placeholder="把想说的话写在这里……"></textarea></label><label>对话可见范围<select name="visibility" class="mail-visibility"><option value="private">仅自己与梨涡可见（私密）</option><option value="public">公开给所有访客查看</option></select></label><small class="mail-visibility-hint">公开留言会出现在「公开留言」中，所有访客都能阅读和参与讨论。</small><button class="mail-primary" type="submit">发送给梨涡</button></form>')+
+ (admin?'':'<form class="mail-card mail-form" id="mailNewForm"><label>留言主题<input name="subject" maxlength="100" required placeholder="例如：网站建议 / 想对梨涡说的话"></label><label>留言内容<textarea name="content" maxlength="5000" required placeholder="把想说的话写在这里……"></textarea></label><label>公开昵称<input name="nickname" maxlength="20" placeholder="公开留言时显示的昵称（2–20字）"></label><small class="mail-visibility-hint">昵称全站唯一。公开留言和评论会显示这个昵称。</small><label>对话可见范围<select name="visibility" class="mail-visibility"><option value="private">仅自己与梨涡可见（私密）</option><option value="public">公开给所有访客查看</option></select></label><small class="mail-visibility-hint">公开留言会出现在「公开留言」中，所有访客都能阅读和参与讨论。</small><button class="mail-primary" type="submit">发送给梨涡</button></form>')+
  (admin?'':'<div class="mail-tabs" role="tablist"><button type="button" class="mail-tab active" data-mail-tab="mine">我的留言</button><button type="button" class="mail-tab" data-mail-tab="public">公开留言 <span id="mailPublicCount">0</span></button></div>')+
  '<div id="mailThreadList"><div class="mail-empty">正在载入留言……</div></div>';
  $("mailPage")?.remove();
@@ -261,9 +261,10 @@ async function renderMailList(){
  if(!admin){
   $("mailNewForm").addEventListener("submit",async e=>{
    e.preventDefault();const form=e.currentTarget;const fd=new FormData(form);
-   const subject=String(fd.get("subject")||"").trim(),content=String(fd.get("content")||"").trim(),isPublic=String(fd.get("visibility")||"private")==="public";
+   const subject=String(fd.get("subject")||"").trim(),content=String(fd.get("content")||"").trim(),isPublic=String(fd.get("visibility")||"private")==="public",nickname=String(fd.get("nickname")||"").trim();
    if(!subject||!content)return;
    const button=form.querySelector("button");button.disabled=true;button.textContent="发送中…";
+   if(isPublic){const {error:nickError}=await db.rpc("visitor_mail_set_nickname",{p_token:mailPage.token,p_nickname:nickname});if(nickError){button.disabled=false;button.textContent="发送给梨涡";toast("昵称设置失败："+nickError.message);return}}
    const {data:threadId,error}=await db.rpc("visitor_mail_create",{p_token:mailPage.token,p_subject:subject,p_content:content,p_is_public:isPublic});
    if(error){button.disabled=false;button.textContent="发送给梨涡";toast("创建留言失败："+error.message);return}
    toast("已发送给梨涡");await renderMailList();updateMailUnreadDot();
@@ -335,12 +336,19 @@ async function openMailThread(threadId){
   messages=data;thread={id:threadId,subject:data[0].subject,is_public:!!data[0].is_public,is_owner:!!data[0].is_owner};
  }
  mailActiveThread=thread;
- const history=messages.map(m=>{const mine=!!m.is_mine;const who=m.sender_role==='admin'?'梨涡':(mine?'你':'访客');const receipt=m.sender_role==='admin'?(thread.is_owner?(m.read_at?' · 你已读':' · 未读'):''):(m.read_at?' · 梨涡已读':' · 梨涡未读');return '<article class="mail-message '+(m.sender_role==='admin'?'admin':'visitor')+(mine?' mine':'')+'"><small>'+who+' · '+mailDate(m.created_at)+receipt+'</small><p>'+esc(m.content)+'</p></article>'}).join("");
+ const history=messages.map(m=>{
+  const mine=!!m.is_mine;
+  const who=m.sender_role==='admin'?'梨涡':(m.sender_role==='system'?'系统':(m.sender_nickname||(mine?'你':'访客')));
+  const receipt=m.sender_role==='admin'?(thread.is_owner?(m.read_at?' · 你已读':' · 未读'):''):(m.sender_role==='visitor'?(m.read_at?' · 梨涡已读':' · 梨涡未读'):'');
+  const canDelete=thread.is_public&&(mailPage.admin||(mine&&m.sender_role==='visitor'));
+  if(m.sender_role==='system')return '<article class="mail-message system"><small>'+mailDate(m.created_at)+'</small><p>'+esc(m.content)+'</p></article>';
+  return '<article class="mail-message '+(m.sender_role==='admin'?'admin':'visitor')+(mine?' mine':'')+'"><div class="mail-message-meta"><small>'+esc(who)+' · '+mailDate(m.created_at)+receipt+'</small>'+(canDelete?'<button type="button" class="mail-message-delete" data-mail-delete="'+esc(m.id)+'">删除</button>':'')+'</div><p>'+esc(m.content)+'</p></article>'
+ }).join("");
  const canReply=!!mailPage.admin||!!thread.is_owner||!!thread.is_public;
  const visibilityLabel=thread.is_public?'公开对话 · 所有访客均可阅读':'私密对话 · 仅你与梨涡可见';
  const visibilityControl=(!mailPage.admin&&thread.is_owner)?'<form class="mail-card mail-form mail-visibility-edit" id="mailVisibilityForm"><label>修改这条对话的可见范围<select name="visibility" class="mail-visibility"><option value="private" '+(!thread.is_public?'selected':'')+'>私密 · 仅自己与梨涡可见</option><option value="public" '+(thread.is_public?'selected':'')+'>公开 · 所有访客可查看和评论</option></select></label><small class="mail-visibility-hint">修改后立即生效。改为私密后，其他游客将无法再查看整段对话；改为公开后，历史留言和回复也会一并公开。</small><button class="mail-primary" type="submit">保存可见范围</button></form>':'';
  const body='<div class="mail-card"><div class="mail-card-head"><strong>'+esc(thread.subject)+'</strong><span class="mail-status">'+(thread.is_public?'公开':'私密')+'</span></div><small>'+(mailPage.admin?visibilityLabel:(thread.is_public?(thread.is_owner?'公开对话 · 梨涡的回复也会公开':'公开展示 · 你可以阅读，但不能代发起者回复'):'仅你与梨涡可见'))+'</small></div>'+visibilityControl+'<div id="mailHistory">'+(history||'<div class="mail-empty">暂无消息</div>')+'</div>'+
- (canReply?'<form class="mail-card mail-form" id="mailReplyForm"><label>'+(mailPage.admin?'梨涡回复':(thread.is_owner?'继续留言':'参与公开讨论'))+'<textarea name="content" maxlength="5000" required placeholder="'+(mailPage.admin?'写下给对方的回复……':(thread.is_owner?'继续写下你的留言……':'在这里发表公开评论……'))+'"></textarea></label><button class="mail-primary" type="submit">'+(mailPage.admin?'发送回信':(thread.is_owner?'发送给梨涡':'发布评论'))+'</button></form>':'<div class="mail-card"><small>这是私密对话，仅发起者与梨涡可以查看和回复。</small></div>')+
+ (canReply?'<form class="mail-card mail-form" id="mailReplyForm">'+(!mailPage.admin&&thread.is_public?'<label>公开昵称<input name="nickname" maxlength="20" required placeholder="2–20字，全站唯一"></label>':'')+'<label>'+(mailPage.admin?'梨涡回复':(thread.is_owner?'继续留言':'参与公开讨论'))+'<textarea name="content" maxlength="5000" required placeholder="'+(mailPage.admin?'写下给对方的回复……':(thread.is_owner?'继续写下你的留言……':'在这里发表公开评论……'))+'"></textarea></label><button class="mail-primary" type="submit">'+(mailPage.admin?'发送回信':(thread.is_owner?'发送给梨涡':'发布评论'))+'</button></form>':'<div class="mail-card"><small>这是私密对话，仅发起者与梨涡可以查看和回复。</small></div>')+
  (mailPage.admin?'<div class="mail-actions"><button class="mail-danger" type="button" id="mailDeleteThread">删除整条留言</button></div>':'');
  $("mailPage").innerHTML=mailShell("留言详情","PRIVATE CONVERSATION",body);
  $("mailPage").querySelector("[data-mail-back]").addEventListener("click",renderMailList);
@@ -356,9 +364,10 @@ async function openMailThread(threadId){
   });
  }
  if(canReply)$("mailReplyForm").addEventListener("submit",async e=>{
-  e.preventDefault();const form=e.currentTarget,content=String(new FormData(form).get("content")||"").trim();if(!content)return;
+  e.preventDefault();const form=e.currentTarget,fd=new FormData(form),content=String(fd.get("content")||"").trim(),nickname=String(fd.get("nickname")||"").trim();if(!content)return;
   const button=form.querySelector("button");button.disabled=true;button.textContent="发送中…";
   let error;
+  if(!mailPage.admin&&thread.is_public){const {error:nickError}=await db.rpc("visitor_mail_set_nickname",{p_token:mailPage.token,p_nickname:nickname});if(nickError){button.disabled=false;button.textContent=thread.is_owner?"发送给梨涡":"发布评论";toast("昵称设置失败："+nickError.message);return}}
   if(mailPage.admin){
    ({error}=await db.from("site_mail_messages").insert({thread_id:threadId,sender_id:mailPage.user.id,sender_role:"admin",content}));
   }else if(thread.is_owner){
@@ -369,6 +378,14 @@ async function openMailThread(threadId){
   if(error){button.disabled=false;button.textContent=mailPage.admin?"发送回信":(thread.is_owner?"发送给梨涡":"发布评论");toast("发送失败："+error.message);return}
   toast(mailPage.admin?"回信已发送":(thread.is_owner?"回信已发送给梨涡":"评论已公开发布"));await openMailThread(threadId);updateMailUnreadDot();
  });
+ $("mailHistory").querySelectorAll("[data-mail-delete]").forEach(btn=>btn.addEventListener("click",async()=>{
+  if(!window.confirm("确定删除这条消息吗？删除后会留下删除提示。"))return;
+  btn.disabled=true;btn.textContent="删除中…";
+  const args=mailPage.admin?{p_message_id:btn.dataset.mailDelete}:{p_token:mailPage.token,p_message_id:btn.dataset.mailDelete};
+  const {error}=await db.rpc(mailPage.admin?"admin_mail_delete_message":"visitor_mail_delete_message",args);
+  if(error){btn.disabled=false;btn.textContent="删除";toast("删除失败："+error.message);return}
+  toast("消息已删除");await openMailThread(threadId);
+ }));
  if(mailPage.admin){
   $("mailDeleteThread").addEventListener("click",async()=>{
    if(!window.confirm("确定删除这条留言及其全部对话记录吗？此操作不可撤销。"))return;

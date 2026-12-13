@@ -1305,6 +1305,40 @@ body.is-admin #homeActions .admin-inbox-card small{
  position:absolute!important;left:12px!important;bottom:16px!important;
  margin:0!important;line-height:16px!important;
 }
+
+/* Private one-to-one mailbox */
+.mail-page{position:fixed;inset:0;z-index:40;overflow:auto;background:linear-gradient(180deg,rgba(42,28,59,.97),rgba(35,25,53,.985));padding:calc(18px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));color:#f7e9ef}
+.mail-wrap{width:min(100%,620px);margin:0 auto;min-height:100%}
+.mail-top{display:flex;align-items:center;gap:12px;margin:0 0 20px}
+.mail-back{width:38px;height:38px;border:1px solid rgba(255,226,239,.55);border-radius:50%;background:rgba(255,255,255,.07);color:#fff0f5;font-size:22px}
+.mail-top h2{font:27px "Ma Shan Zheng","Noto Serif SC",serif;margin:0;color:#f8e2e9}
+.mail-top small{display:block;font:10px Georgia,serif;letter-spacing:.2em;color:#d9bdca;margin-top:3px}
+.mail-intro{font-size:12px;line-height:1.9;color:#e2cfd8;margin:0 0 16px}
+.mail-card{border:1px solid rgba(255,224,237,.42);border-radius:17px;background:linear-gradient(135deg,rgba(255,235,244,.10),rgba(255,255,255,.035));padding:14px;margin:10px 0;box-shadow:inset 0 0 16px rgba(255,255,255,.035)}
+.mail-card-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.mail-card strong{font-size:14px;color:#fff0f5}
+.mail-card p{font-size:12px;line-height:1.8;color:#e7d5dd;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+.mail-card small{font-size:10px;color:#cdb8c5}
+.mail-status{font-size:10px;color:#f4d4e2;border:1px solid rgba(255,220,239,.34);border-radius:15px;padding:3px 8px;white-space:nowrap}
+.mail-unread{background:rgba(240,166,196,.14);border-color:rgba(255,197,220,.72)}
+.mail-form{display:grid;gap:11px;margin-top:14px}
+.mail-form label{display:grid;gap:6px;font-size:12px;color:#ead6df}
+.mail-form input,.mail-form textarea{width:100%;padding:12px;border:1px solid rgba(255,221,238,.4);border-radius:12px;background:rgba(19,13,34,.55);color:#fff3f7;font:14px "Noto Serif SC",serif;outline:none}
+.mail-form textarea{min-height:125px;resize:vertical;line-height:1.8}
+.mail-primary,.mail-danger,.mail-secondary{border:1px solid rgba(255,230,241,.7);border-radius:22px;padding:9px 16px;font:13px "Noto Serif SC",serif}
+.mail-primary{background:linear-gradient(110deg,#efd0dc,#dcb6c8);color:#684b5a}
+.mail-secondary{background:rgba(255,255,255,.08);color:#f6e6ed}
+.mail-danger{background:rgba(143,74,95,.36);color:#ffeaf0}
+.mail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mail-message{padding:12px;border-radius:14px;margin:9px 0;max-width:92%;border:1px solid rgba(255,226,239,.28)}
+.mail-message.visitor{margin-left:auto;background:rgba(229,183,204,.18)}
+.mail-message.admin{margin-right:auto;background:rgba(255,255,255,.075)}
+.mail-message p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.9;margin:5px 0;color:#fff0f5}
+.mail-message small{font-size:10px;color:#d7bfcb}
+.mail-empty{text-align:center;padding:55px 15px;color:#ddc8d4;font-size:13px;line-height:2}
+.mail-unread-dot{position:absolute;right:20%;top:0;width:8px;height:8px;border-radius:50%;background:#f08bb9;box-shadow:0 0 9px #ff9ac8}
+.mail-unread-dot[hidden]{display:none}
+
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1406,7 +1440,7 @@ body.is-admin #homeActions .admin-inbox-card small{
 <nav class="bottom-dock" aria-label="快捷导航">
   <button class="dock-item active" data-target="home"><span>⌂</span><small>首页</small></button>
   <button class="dock-item" data-target="collection"><span>▦</span><small>站点合集</small></button>
-  <button class="dock-item add-dock" data-action="submit"><span>＋</span><small>投稿</small></button>
+  <button class="dock-item add-dock" data-action="mailbox"><span>✉</span><small>留言</small><i class="mail-unread-dot" id="mailUnreadDot" hidden></i></button>
   <button class="dock-item" data-target="progress"><span>▤</span><small>动态</small><i class="notice-dot"></i></button>
   <button class="dock-item admin-dock-item" id="dockUser"><span>♙</span><small>管理员</small></button>
 </nav>

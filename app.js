@@ -335,8 +335,10 @@ async function openMailThread(threadId){
   let error;
   if(mailPage.admin){
    ({error}=await db.from("site_mail_messages").insert({thread_id:threadId,sender_id:mailPage.user.id,sender_role:"admin",content}));
-  }else{
+  }else if(thread.is_owner){
    ({error}=await db.rpc("visitor_mail_reply",{p_token:mailPage.token,p_thread_id:threadId,p_content:content}));
+  }else{
+   ({error}=await db.rpc("visitor_mail_public_comment",{p_token:mailPage.token,p_thread_id:threadId,p_content:content}));
   }
   if(error){button.disabled=false;button.textContent=mailPage.admin?"发送回信":(thread.is_owner?"发送给梨涡":"发布评论");toast("发送失败："+error.message);return}
   toast(mailPage.admin?"回信已发送":(thread.is_owner?"回信已发送给梨涡":"评论已公开发布"));await openMailThread(threadId);updateMailUnreadDot();

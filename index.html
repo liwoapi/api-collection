@@ -1448,6 +1448,40 @@ body.is-admin #homeActions .admin-inbox-card small{
 .garden-music-panel small{font-size:9px;color:#b49da8}
 @media(max-width:420px){.garden-music{right:12px;bottom:calc(82px + env(safe-area-inset-bottom))}}
 
+
+/* Recent list: mobile-safe cards and an independently scrollable viewport */
+.recent-panel #recentList{
+ display:flex!important;flex-direction:column!important;gap:0!important;
+ height:min(390px,52vh)!important;max-height:390px!important;min-height:180px!important;
+ overflow-y:auto!important;overflow-x:hidden!important;
+ touch-action:pan-y!important;overscroll-behavior-y:contain!important;
+ -webkit-overflow-scrolling:touch!important;
+ scrollbar-width:thin;scrollbar-color:rgba(190,151,168,.65) transparent;
+ position:relative!important;z-index:2!important;
+ padding:0 5px 8px 0!important;
+}
+.recent-panel #recentList::-webkit-scrollbar{width:4px}
+.recent-panel #recentList::-webkit-scrollbar-thumb{background:rgba(190,151,168,.65);border-radius:8px}
+.recent-panel #recentList .site-row{
+ flex:0 0 auto!important;width:100%!important;min-width:0!important;min-height:0!important;
+ box-sizing:border-box!important;
+ display:grid!important;grid-template-columns:48px minmax(0,1fr)!important;
+ grid-template-rows:auto!important;align-items:start!important;gap:9px!important;
+ padding:12px 4px!important;margin:0!important;
+}
+.recent-panel #recentList .site-thumb{width:48px!important;height:48px!important;grid-column:1;grid-row:1;border-radius:12px!important}
+.recent-panel #recentList .site-meta{grid-column:2;grid-row:1;min-width:0!important;width:100%!important;display:flex!important;flex-direction:column!important;gap:4px!important}
+.recent-panel #recentList .site-name{white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.5!important;font-size:14px!important}
+.recent-panel #recentList .site-desc{white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.55!important;margin:0!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important}
+.recent-panel #recentList .collection-links{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin-top:3px!important;min-width:0!important}
+.recent-panel #recentList .collection-link{max-width:100%!important;white-space:nowrap!important;line-height:1.4!important}
+.recent-panel #recentList .site-date{display:block!important;font-size:10px!important;color:rgba(245,224,237,.72)!important;margin-top:2px!important}
+@media(max-width:390px){
+ .recent-panel #recentList{height:min(360px,48vh)!important;max-height:360px!important}
+ .recent-panel #recentList .site-row{grid-template-columns:44px minmax(0,1fr)!important;gap:8px!important;padding:11px 2px!important}
+ .recent-panel #recentList .site-thumb{width:44px!important;height:44px!important}
+}
+
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1575,5 +1609,5 @@ body.is-admin #homeActions .admin-inbox-card small{
  </div>
 </div>
 
-<script defer src="./app.js?v=20261213-garden-music-14"></script>
+<script defer src="./app.js?v=20261213-recent-scroll-15"></script>
 </body></html>

@@ -1433,6 +1433,21 @@ body.is-admin #homeActions .admin-inbox-card small{
 .nickname-audit-event strong{color:#9a7184;font-weight:600}
 .nickname-audit-event small{flex:0 0 auto;color:#ad929e;font-size:10px}
 
+
+/* Floating ambient music control */
+.garden-music{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:35;font-family:"Noto Serif SC",serif}
+.garden-music-toggle{width:44px;height:44px;border:1px solid rgba(190,151,168,.48);border-radius:50%;background:rgba(255,250,251,.88);color:#a77e91;font:22px Georgia,serif;box-shadow:0 5px 20px rgba(139,101,120,.16);backdrop-filter:blur(12px);cursor:pointer}
+.garden-music-toggle.is-playing{background:linear-gradient(145deg,#f8e5eb,#ead0dc);box-shadow:0 0 0 4px rgba(220,177,195,.13),0 5px 20px rgba(139,101,120,.16)}
+.garden-music-panel{position:absolute;right:0;bottom:54px;width:210px;padding:13px 14px;border:1px solid rgba(190,151,168,.38);border-radius:16px;background:rgba(255,250,251,.96);color:#806879;box-shadow:0 10px 30px rgba(139,101,120,.17);backdrop-filter:blur(16px)}
+.garden-music-panel[hidden]{display:none}
+.garden-music-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#9a7184}
+.garden-music-head button{border:0;background:transparent;color:#a98a99;font-size:20px}
+.garden-music-panel p{margin:8px 0;font-size:11px;color:#a18493}
+.garden-music-panel label{font-size:11px;color:#8e7180}
+.garden-music-panel input{display:block;width:100%;accent-color:#c99caf;margin:8px 0}
+.garden-music-panel small{font-size:9px;color:#b49da8}
+@media(max-width:420px){.garden-music{right:12px;bottom:calc(82px + env(safe-area-inset-bottom))}}
+
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1549,5 +1564,16 @@ body.is-admin #homeActions .admin-inbox-card small{
   </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script defer src="./app.js?v=20261213-nickname-audit-13"></script>
+
+<div class="garden-music" id="gardenMusic">
+ <button class="garden-music-toggle" id="gardenMusicToggle" type="button" aria-label="播放庭院音乐">♪</button>
+ <div class="garden-music-panel" id="gardenMusicPanel" hidden>
+  <div class="garden-music-head"><span>庭院清音</span><button id="gardenMusicClose" type="button" aria-label="收起">×</button></div>
+  <p id="gardenMusicState">轻触开启庭院清音</p>
+  <label for="gardenMusicVolume">音量</label><input id="gardenMusicVolume" type="range" min="0" max="35" value="14">
+  <small>原创五声音阶氛围乐 · 轻柔循环</small>
+ </div>
+</div>
+
+<script defer src="./app.js?v=20261213-garden-music-14"></script>
 </body></html>

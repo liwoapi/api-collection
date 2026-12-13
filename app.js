@@ -250,8 +250,8 @@ async function renderMailList(){
  if(!mailPage)return;
  mailActiveThread=null;
  const admin=!!mailPage.admin;
- const body='<p class="mail-intro">'+(admin?'这里是梨涡私信收件箱。每位游客的留言与对话彼此隔离，点开即可查看、标记已读、回复或删除。':'这里可以给站长提建议、反馈问题，也可以随手写下想说的话。只有你和梨涡能看到这段对话；梨涡回复后，你可以继续回信。无需注册或登录，系统会自动保存本设备的访客身份。')+'</p>'+
- (admin?'':'<form class="mail-card mail-form" id="mailNewForm"><label>留言主题<input name="subject" maxlength="100" required placeholder="例如：网站建议 / 想对站长说的话"></label><label>留言内容<textarea name="content" maxlength="5000" required placeholder="把想说的话写在这里……"></textarea></label><button class="mail-primary" type="submit">发送给梨涡</button></form>')+
+ const body='<p class="mail-intro">'+(admin?'这里是梨涡私信收件箱。每位游客的留言与对话彼此隔离，点开即可查看、标记已读、回复或删除。':'这里可以给梨涡提建议、反馈问题，也可以随手写下想说的话。只有你和梨涡能看到这段对话；梨涡回复后，你可以继续回信。无需注册或登录，系统会自动保存本设备的访客身份。')+'</p>'+
+ (admin?'':'<form class="mail-card mail-form" id="mailNewForm"><label>留言主题<input name="subject" maxlength="100" required placeholder="例如：网站建议 / 想对梨涡说的话"></label><label>留言内容<textarea name="content" maxlength="5000" required placeholder="把想说的话写在这里……"></textarea></label><button class="mail-primary" type="submit">发送给梨涡</button></form>')+
  '<div id="mailThreadList"><div class="mail-empty">正在载入留言……</div></div>';
  $("mailPage")?.remove();
  document.body.insertAdjacentHTML("beforeend",mailShell(admin?"梨涡留言收件箱":"给梨涡留言","PRIVATE MESSAGE · PEAR BLOSSOM",body));

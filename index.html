@@ -1482,6 +1482,21 @@ body.is-admin #homeActions .admin-inbox-card small{
  .recent-panel #recentList .site-thumb{width:44px!important;height:44px!important}
 }
 
+
+/* Safety: decorative layers must never intercept visitor taps */
+.ambient,.ambient *,.petal-field,.petal-field *,.site-shell:before,.site-shell:after{
+ pointer-events:none!important;
+}
+.ambient{z-index:0!important}
+.petal-field{z-index:0!important}
+.site-shell{position:relative;z-index:1!important}
+.bottom-dock{z-index:20!important;pointer-events:auto!important}
+.bottom-dock .dock-item{pointer-events:auto!important}
+.garden-music{z-index:35!important;pointer-events:none!important}
+.garden-music button,.garden-music input{pointer-events:auto!important}
+.modal-backdrop:not(.open){display:none!important;pointer-events:none!important}
+.modal-backdrop.open{pointer-events:auto!important}
+
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1609,5 +1624,5 @@ body.is-admin #homeActions .admin-inbox-card small{
  </div>
 </div>
 
-<script defer src="./app.js?v=20261213-recent-scroll-15"></script>
+<script defer src="./app.js?v=20261214-tap-safety-16"></script>
 </body></html>

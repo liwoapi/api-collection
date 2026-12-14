@@ -224,13 +224,25 @@ function normalizeSubmissionMatch(value){
  text=text.split("/")[0].split("?")[0].split("#")[0];
  return text.split(" ").join("").split("-").join("").split("_").join("").split(".").join("");
 }
+function submissionHost(value){
+ try{
+  let raw=String(value??"").trim();
+  if(!raw)return "";
+  if(!/^https?:\/\//i.test(raw))raw="https://"+raw;
+  return new URL(raw).hostname.toLowerCase().replace(/^www\./,"");
+ }catch(error){
+  const raw=String(value??"").toLowerCase();
+  const match=raw.match(/(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)+)/i);
+  return match?match[1].replace(/^www\./,""):"";
+ }
+}
 function submissionAlreadyListed(row){
  const name=normalizeSubmissionMatch(row.name);
- const urls=[row.website_url,row.endpoint_url].map(normalizeSubmissionMatch).filter(Boolean);
+ const hosts=[row.website_url,row.endpoint_url].map(submissionHost).filter(Boolean);
  return allSites.find(site=>{
   const siteName=normalizeSubmissionMatch(site.name);
-  const siteUrls=[site.website_url,site.endpoint_url].map(normalizeSubmissionMatch).filter(Boolean);
-  return (name&&siteName===name)||urls.some(url=>siteUrls.includes(url));
+  const siteHosts=[site.website_url,site.endpoint_url].map(submissionHost).filter(Boolean);
+  return (name&&siteName===name)||hosts.some(host=>siteHosts.includes(host));
  });
 }
 async function loadAdminSubmissions(){
@@ -242,7 +254,7 @@ async function loadAdminSubmissions(){
  if(!data?.length){host.innerHTML='<div class="admin-list-head"><strong>待处理投稿</strong><span>0 条</span></div><p class="modal-copy">目前没有待处理投稿。已收录、已拒绝或已标记重复的投稿不会显示在这里。</p>';await loadAdminSubmissionCount();return}
  host.innerHTML='<div class="admin-list-head"><strong>待处理投稿</strong><span>'+data.length+' 条</span></div>'+data.map(row=>{
   const existing=submissionAlreadyListed(row);
-  return '<article class="admin-submission-card"><div class="admin-submission-head"><strong>'+esc(row.name)+'</strong><span>'+(existing?'疑似重复 · 已有站点：'+esc(existing.name):'等待审核')+'</span></div><p>'+esc(visibleSiteDescription(row))+'</p><p>分类：'+esc(row.category||"其他")+'</p><p>网站：<a href="'+esc(row.website_url)+'" target="_blank" rel="noopener">'+esc(row.website_url)+'</a></p><p>API：'+(row.endpoint_url?'<a href="'+esc(row.endpoint_url)+'" target="_blank" rel="noopener">'+esc(row.endpoint_url)+'</a>':'未填写')+'</p><p>联系方式：'+esc(row.contact||"未填写")+'</p><small>'+new Date(row.created_at).toLocaleString("zh-CN")+'</small><div class="admin-row-actions"><button type="button" class="outline-action" data-edit-submission="'+esc(row.id)+'">编辑链接</button><button type="button" class="outline-action" data-approve-submission="'+esc(row.id)+'">审核通过并收录</button><button type="button" class="outline-action" data-mark-already-listed="'+esc(row.id)+'">已在站内收录</button><button type="button" class="outline-action admin-delete" data-reject-submission="'+esc(row.id)+'">不予收录</button></div></article>';
+  return '<article class="admin-submission-card"><div class="admin-submission-head"><strong>'+esc(row.name)+'</strong><span>'+(existing?'疑似重复（名称或域名相同，邀请码差异已忽略）· 已有站点：'+esc(existing.name):'等待审核')+'</span></div><p>'+esc(visibleSiteDescription(row))+'</p><p>分类：'+esc(row.category||"其他")+'</p><p>网站：<a href="'+esc(row.website_url)+'" target="_blank" rel="noopener">'+esc(row.website_url)+'</a></p><p>API：'+(row.endpoint_url?'<a href="'+esc(row.endpoint_url)+'" target="_blank" rel="noopener">'+esc(row.endpoint_url)+'</a>':'未填写')+'</p><p>联系方式：'+esc(row.contact||"未填写")+'</p><small>'+new Date(row.created_at).toLocaleString("zh-CN")+'</small><div class="admin-row-actions"><button type="button" class="outline-action" data-edit-submission="'+esc(row.id)+'">编辑链接</button><button type="button" class="outline-action" data-approve-submission="'+esc(row.id)+'">审核通过并收录</button><button type="button" class="outline-action" data-mark-already-listed="'+esc(row.id)+'">已在站内收录</button><button type="button" class="outline-action admin-delete" data-reject-submission="'+esc(row.id)+'">不予收录</button></div></article>';
  }).join("");
  await loadAdminSubmissionCount();
 }

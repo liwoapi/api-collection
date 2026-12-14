@@ -32,10 +32,12 @@ function renderCollection(){
  const categories=["全部","有签到","无签到","有试吃","无试吃"];
  cats.innerHTML=categories.map(c=>'<button class="category-chip '+(activeCategory===c?'active':'')+'" data-category="'+esc(c)+'">'+esc(c)+'</button>').join("");
  document.querySelectorAll('[data-category]').forEach(btn=>btn.classList.toggle("active",btn.dataset.category===activeCategory));
- const q=collectionQuery.trim().toLowerCase();
+ const normalizeSearchText=value=>String(value??"").normalize("NFKC").toLocaleLowerCase("zh-CN").replace(/[\\s\\p{P}\\p{S}]+/gu,"");
+ const q=normalizeSearchText(collectionQuery);
  const rows=allSites.filter(x=>{
   const flags=siteFlags(x);
-  return (activeCategory==="全部"||flags.includes(activeCategory))&&(!q||(x.name+" "+x.description+" "+x.category+" "+x.website_url+" "+x.endpoint_url).toLowerCase().includes(q));
+  const searchable=normalizeSearchText([x.name,x.description,x.category,x.website_url,x.endpoint_url,x.id].join(" "));
+  return (activeCategory==="全部"||flags.includes(activeCategory))&&(!q||searchable.includes(q));
  });
  $("collectionCount").textContent=String(rows.length);
  host.innerHTML=rows.length?rows.map(row=>{
@@ -572,7 +574,12 @@ document.addEventListener("click",async e=>{
  else if(action==="about")simpleModal("关于梨涡","梨涡是一处持续整理与分享工具资源的空间，关注 AI、创作与效率领域。愿你在这里找到趁手的工具，也遇见新的灵感。");
  else if(action==="my-submissions")simpleModal("我的投稿","推荐提交后将进入审核队列。目前支持推荐提交与寻站需求登记；个人投稿进度查询功能将在后续开放。");
 });
+let collectionSearchRefresh=null;
 $("collectionSearch")?.addEventListener("input",e=>{collectionQuery=e.target.value;renderCollection()});
+$("collectionSearch")?.addEventListener("focus",()=>{
+ if(collectionSearchRefresh)return;
+ collectionSearchRefresh=loadSites().finally(()=>{collectionSearchRefresh=null});
+});
 $("collectionCategories")?.addEventListener("click",e=>{const chip=e.target.closest("[data-category]");if(!chip)return;activeCategory=chip.dataset.category;renderCollection()});
 $("dockUser").addEventListener("click",async()=>{await checkAdmin();loginModal()});
 $("moonBtn")?.addEventListener("click",()=>{});

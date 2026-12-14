@@ -1497,6 +1497,31 @@ body.is-admin #homeActions .admin-inbox-card small{
 .modal-backdrop:not(.open){display:none!important;pointer-events:none!important}
 .modal-backdrop.open{pointer-events:auto!important}
 
+
+/* Android WebView/mobile browser: force search field to paint on first frame */
+#collection .collection-tools{
+ position:relative!important;z-index:6!important;isolation:isolate!important;
+ transform:translateZ(0)!important;overflow:visible!important;
+}
+#collection #collectionSearch{
+ display:block!important;position:relative!important;z-index:2!important;
+ width:100%!important;min-height:48px!important;height:48px!important;
+ box-sizing:border-box!important;opacity:1!important;visibility:visible!important;
+ color:#fff7fc!important;-webkit-text-fill-color:#fff7fc!important;
+ background-color:rgba(20,14,39,.82)!important;
+ border:1px solid rgba(255,226,246,.68)!important;
+ -webkit-appearance:none!important;appearance:none!important;
+ transform:translate3d(0,0,0)!important;
+ -webkit-transform:translate3d(0,0,0)!important;
+ backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;
+ will-change:transform!important;outline:none!important;
+}
+#collection #collectionSearch::placeholder{
+ color:rgba(245,225,240,.82)!important;-webkit-text-fill-color:rgba(245,225,240,.82)!important;opacity:1!important;
+}
+#collection .collection-search-icon{z-index:3!important;pointer-events:none!important}
+#collection.glass-panel{isolation:isolate}
+
 </style>
 
 </head>
@@ -1650,7 +1675,7 @@ body.is-admin #homeActions .admin-inbox-card small{
   }
   if(!loaded){showLoadError();return}
   const app=document.createElement("script");
-  app.src="./app.js?v=20261214-boot-fallback-17";
+  app.src="./app.js?v=20261214-search-paint-18";
   app.async=true;
   app.onerror=showLoadError;
   document.body.appendChild(app);

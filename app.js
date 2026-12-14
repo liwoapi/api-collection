@@ -217,14 +217,33 @@ async function loadAdminSubmissionCount(){
  const {count,error}=await db.from("api_submissions").select("id",{count:"exact",head:true}).eq("status","pending");
  const el=$("adminInboxCount");if(el)el.textContent=error?"待处理数量读取失败":"待处理 "+(count||0)+" 条";
 }
+function normalizeSubmissionMatch(value){
+ let text=String(value??"").normalize("NFKC").trim().toLowerCase();
+ text=text.replaceAll("https://","").replaceAll("http://","");
+ if(text.startsWith("www."))text=text.slice(4);
+ text=text.split("/")[0].split("?")[0].split("#")[0];
+ return text.split(" ").join("").split("-").join("").split("_").join("").split(".").join("");
+}
+function submissionAlreadyListed(row){
+ const name=normalizeSubmissionMatch(row.name);
+ const urls=[row.website_url,row.endpoint_url].map(normalizeSubmissionMatch).filter(Boolean);
+ return allSites.find(site=>{
+  const siteName=normalizeSubmissionMatch(site.name);
+  const siteUrls=[site.website_url,site.endpoint_url].map(normalizeSubmissionMatch).filter(Boolean);
+  return (name&&siteName===name)||urls.some(url=>siteUrls.includes(url));
+ });
+}
 async function loadAdminSubmissions(){
  if(!isAdmin)return;
  const host=$("adminSubmissions");if(!host)return;
- host.innerHTML='<p class="modal-copy">正在载入投稿…</p>';
- const {data,error}=await db.from("api_submissions").select("id,name,website_url,endpoint_url,category,description,contact,status,created_at").order("created_at",{ascending:false}).limit(200);
+ host.innerHTML='<p class="modal-copy">正在载入待处理投稿…</p>';
+ const {data,error}=await db.from("api_submissions").select("id,name,website_url,endpoint_url,category,description,contact,status,created_at").eq("status","pending").order("created_at",{ascending:false}).limit(200);
  if(error){host.innerHTML='<p class="modal-copy">投稿读取失败：'+esc(error.message)+'</p>';return}
- if(!data?.length){host.innerHTML='<p class="modal-copy">目前还没有收到投稿。</p>';await loadAdminSubmissionCount();return}
- host.innerHTML='<div class="admin-list-head"><strong>收到的投稿</strong><span>共 '+data.length+' 条</span></div>'+data.map(row=>'<article class="admin-submission-card"><div class="admin-submission-head"><strong>'+esc(row.name)+'</strong><span>'+({pending:"等待审核",approved:"已收录",rejected:"未通过"}[row.status]||esc(row.status))+'</span></div><p>'+esc(visibleSiteDescription(row))+'</p><p>分类：'+esc(row.category||"其他")+'</p><p>网站：<a href="'+esc(row.website_url)+'" target="_blank" rel="noopener">'+esc(row.website_url)+'</a></p><p>API：'+(row.endpoint_url?'<a href="'+esc(row.endpoint_url)+'" target="_blank" rel="noopener">'+esc(row.endpoint_url)+'</a>':'未填写')+'</p><p>联系方式：'+esc(row.contact||"未填写")+'</p><small>'+new Date(row.created_at).toLocaleString("zh-CN")+'</small>'+(row.status==="pending"?'<div class="admin-row-actions"><button type="button" class="outline-action" data-edit-submission="'+esc(row.id)+'">编辑链接</button><button type="button" class="outline-action" data-approve-submission="'+esc(row.id)+'">审核通过并收录</button><button type="button" class="outline-action admin-delete" data-reject-submission="'+esc(row.id)+'">不予收录</button></div>':'')+'</article>').join('');
+ if(!data?.length){host.innerHTML='<div class="admin-list-head"><strong>待处理投稿</strong><span>0 条</span></div><p class="modal-copy">目前没有待处理投稿。已收录、已拒绝或已标记重复的投稿不会显示在这里。</p>';await loadAdminSubmissionCount();return}
+ host.innerHTML='<div class="admin-list-head"><strong>待处理投稿</strong><span>'+data.length+' 条</span></div>'+data.map(row=>{
+  const existing=submissionAlreadyListed(row);
+  return '<article class="admin-submission-card"><div class="admin-submission-head"><strong>'+esc(row.name)+'</strong><span>'+(existing?'疑似重复 · 已有站点：'+esc(existing.name):'等待审核')+'</span></div><p>'+esc(visibleSiteDescription(row))+'</p><p>分类：'+esc(row.category||"其他")+'</p><p>网站：<a href="'+esc(row.website_url)+'" target="_blank" rel="noopener">'+esc(row.website_url)+'</a></p><p>API：'+(row.endpoint_url?'<a href="'+esc(row.endpoint_url)+'" target="_blank" rel="noopener">'+esc(row.endpoint_url)+'</a>':'未填写')+'</p><p>联系方式：'+esc(row.contact||"未填写")+'</p><small>'+new Date(row.created_at).toLocaleString("zh-CN")+'</small><div class="admin-row-actions"><button type="button" class="outline-action" data-edit-submission="'+esc(row.id)+'">编辑链接</button><button type="button" class="outline-action" data-approve-submission="'+esc(row.id)+'">审核通过并收录</button><button type="button" class="outline-action" data-mark-already-listed="'+esc(row.id)+'">已在站内收录</button><button type="button" class="outline-action admin-delete" data-reject-submission="'+esc(row.id)+'">不予收录</button></div></article>';
+ }).join("");
  await loadAdminSubmissionCount();
 }
 function simpleModal(title,body){openModal(title,'<div class="modal-copy">'+body+'</div>')}
@@ -519,6 +538,15 @@ document.addEventListener("click",async e=>{
   const {error:updateError}=await db.from("api_submissions").update({status:"approved",reviewed_at:new Date().toISOString()}).eq("id",row.id);
   if(updateError){toast("站点名称已发布，但投稿状态更新失败："+updateError.message);return}
   toast("审核完成，站点已成功发布。");await loadSites();await loadAdminSubmissions();loadStats();return;
+ }
+ const alreadyListed=e.target.closest("[data-mark-already-listed]");
+ if(alreadyListed&&isAdmin){
+  if(!window.confirm("确认将这条投稿标记为「已在站内收录」？这只会关闭审核项，不会新增或删除站点。"))return;
+  alreadyListed.disabled=true;alreadyListed.textContent="处理中…";
+  const {error}=await db.from("api_submissions").update({status:"already_listed",reviewed_at:new Date().toISOString()}).eq("id",alreadyListed.dataset.markAlreadyListed).eq("status","pending");
+  if(error){alreadyListed.disabled=false;alreadyListed.textContent="已在站内收录";toast("标记失败："+error.message);return}
+  toast("已标记为站内已有，该投稿已从待审核列表移除。");
+  await loadAdminSubmissions();await loadAdminSubmissionCount();return;
  }
  const reject=e.target.closest("[data-reject-submission]");
  if(reject&&isAdmin){

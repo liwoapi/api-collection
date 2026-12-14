@@ -425,7 +425,8 @@ function initGardenMusic(){
  const button=$("gardenMusicToggle"),panel=$("gardenMusicPanel"),slider=$("gardenMusicVolume");
  if(!button||!panel||!slider)return;
  let audio=null,master=null,playing=false,step=0,timer=null;
- let volume=Number(localStorage.getItem("liwo-music-volume"));
+ let savedVolume=null;try{savedVolume=localStorage.getItem("liwo-music-volume")}catch(e){}
+ let volume=Number(savedVolume);
  if(!Number.isFinite(volume))volume=.14;
  volume=Math.max(0,Math.min(.35,volume));
  slider.value=String(Math.round(volume*100));
@@ -470,7 +471,7 @@ function initGardenMusic(){
  button.addEventListener("click",async()=>{panel.hidden=false;if(playing)stop();else await start()});
  slider.addEventListener("input",()=>{
   volume=Number(slider.value)/100;
-  localStorage.setItem("liwo-music-volume",String(volume));
+  try{localStorage.setItem("liwo-music-volume",String(volume))}catch(e){}
   if(master)master.gain.setTargetAtTime(volume,audio.currentTime,.08);
  });
  $("gardenMusicClose").addEventListener("click",()=>{panel.hidden=true});
@@ -576,5 +577,5 @@ $("collectionCategories")?.addEventListener("click",e=>{const chip=e.target.clos
 $("dockUser").addEventListener("click",async()=>{await checkAdmin();loginModal()});
 $("moonBtn")?.addEventListener("click",()=>{});
 db.auth.onAuthStateChange(()=>checkAdmin());
-initGardenMusic();
+try{initGardenMusic()}catch(error){console.warn("背景音乐初始化失败，不影响页面操作：",error)}
 Promise.all([loadSites(),loadStats(),checkAdmin()]);

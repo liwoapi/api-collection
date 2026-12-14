@@ -196,7 +196,7 @@ async function renderRecentSectionForRole(admin){
  if(pill)pill.innerHTML='最近 <b>…</b> 条';
  if(footer){footer.removeAttribute("data-target");footer.dataset.action="admin-requests";footer.innerHTML='管理全部需求 <span>→</span>'}
  if(host)host.innerHTML='<div class="empty-state"><span class="empty-star">✧</span><strong>正在载入寻站需求…</strong></div>';
- const {data,error}=await db.from("site_requests").select("id,site_name,details,contact,status,created_at").order("created_at",{ascending:false}).limit(10);
+ const {data,error}=await db.from("site_requests").select("id,site_name,details,contact,status,created_at").neq("status","found").order("created_at",{ascending:false}).limit(10);
  if(error){if(host)host.innerHTML='<div class="empty-state"><strong>暂时无法读取需求</strong><span>'+esc(error.message)+'</span></div>';return}
  const countEl=pill?.querySelector("b");if(countEl)countEl.textContent=String(data?.length||0);
  const labels={pending:"待处理",searching:"寻找中",found:"已找到",unavailable:"暂无法找到"};
@@ -207,7 +207,7 @@ async function loadAdminSiteRequests(){
  if(!isAdmin)return;
  openModal("提交寻站需求",'<div id="adminSiteRequests" class="admin-submissions"><p class="modal-copy">正在载入需求…</p></div>');
  const host=$("adminSiteRequests");if(!host)return;
- const {data,error}=await db.from("site_requests").select("id,site_name,details,contact,status,created_at").order("created_at",{ascending:false}).limit(200);
+ const {data,error}=await db.from("site_requests").select("id,site_name,details,contact,status,created_at").neq("status","found").order("created_at",{ascending:false}).limit(200);
  if(error){host.innerHTML='<p class="modal-copy">暂时无法读取需求：'+esc(error.message)+'</p>';return}
  if(!data?.length){host.innerHTML='<p class="modal-copy">目前还没有收到寻站需求。</p>';return}
  const labels={pending:"待处理",searching:"寻找中",found:"已找到",unavailable:"暂无法找到"};

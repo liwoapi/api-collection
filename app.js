@@ -53,8 +53,13 @@ function renderCollection(){
 function renderSites(rows){
  const host=$("recentList");
  if(!host)return;
- const legacyImportCutoff=Date.parse("2026-12-12T05:50:51.543231Z");
- const recent=(Array.isArray(rows)?rows:[]).filter(x=>x.created_at&&new Date(x.created_at).getTime()>legacyImportCutoff).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,10);
+ // Show the latest published records without a hard-coded date cutoff.
+ // Rows with a missing created_at must remain visible rather than silently disappearing.
+ const recent=(Array.isArray(rows)?rows:[]).slice().sort((a,b)=>{
+  const ta=a.created_at?new Date(a.created_at).getTime():0;
+  const tb=b.created_at?new Date(b.created_at).getTime():0;
+  return tb-ta;
+ }).slice(0,10);
  $("latestCount").textContent=String(recent.length);
  if(!recent.length){host.innerHTML=emptyRow();return}
  host.innerHTML=recent.map(row=>{

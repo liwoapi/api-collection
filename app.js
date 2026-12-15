@@ -124,7 +124,7 @@ function loginModal(){
   loadNicknameAudit();
   $("adminSiteSearch").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll("#adminSitesList .admin-site-row").forEach(row=>{row.hidden=!row.dataset.adminSearch.toLowerCase().includes(q)})});
   $("adminSiteForm").addEventListener("submit",async e=>{e.preventDefault();const payload=Object.fromEntries(new FormData(e.currentTarget).entries());const nextOrder=(allSites.reduce((m,x)=>Math.max(m,Number(x.sort_order)||0),0)+1);const {error}=await db.from("api_sites").insert({...payload,status:"published",sort_order:nextOrder});if(error){toast("发布失败："+error.message);console.error(error);return}toast("站点名称已新增");await loadSites();loginModal();loadStats()});
-  $("signOutBtn").addEventListener("click",async()=>{const {error}=await db.auth.signOut();if(error){toast("退出失败："+error.message);return}isAdmin=false;closeModal();toast("已退出")});
+  $("signOutBtn").addEventListener("click",async()=>{const {error}=await db.auth.signOut();if(error){toast("退出失败："+error.message);return}isAdmin=false;stopAdminInboxMonitor();closeModal();toast("已退出")});
  }else{
   $("loginForm").addEventListener("submit",async e=>{
    e.preventDefault();const form=e.currentTarget,button=$("loginSubmit"),err=$("loginError"),f=new FormData(form);
@@ -163,7 +163,7 @@ async function checkAdmin(){
   if(userError)throw userError;
   if(!user){
    if(checkVersion!==adminCheckVersion)return isAdmin;
-   isAdmin=false;document.body.classList.remove("is-admin");return false;
+   isAdmin=false;stopAdminInboxMonitor();document.body.classList.remove("is-admin");return false;
   }
   const {data:adminRow,error:adminError}=await db.from("site_admins").select("user_id").eq("user_id",user.id).maybeSingle();
   if(adminError)throw new Error("管理员权限验证失败："+adminError.message);
@@ -635,6 +635,6 @@ $("collectionSearch")?.addEventListener("focus",()=>{
 $("collectionCategories")?.addEventListener("click",e=>{const chip=e.target.closest("[data-category]");if(!chip)return;activeCategory=chip.dataset.category;renderCollection()});
 $("dockUser").addEventListener("click",async()=>{await checkAdmin();loginModal()});
 $("moonBtn")?.addEventListener("click",()=>{});
-db.auth.onAuthStateChange(()=>checkAdmin());
+db.auth.onAuthStateChange(()=>{Promise.resolve().then(()=>checkAdmin())});
 try{initGardenMusic()}catch(error){console.warn("背景音乐初始化失败，不影响页面操作：",error)}
 Promise.all([loadSites(),loadStats(),checkAdmin()]);

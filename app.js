@@ -3,7 +3,9 @@ const SUPABASE_KEY="sb_publishable_-oEMz9nVKncU6UCAxt6XDg_TRfopUNd";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let isAdmin=false,allSites=[],activeCategory='全部',collectionQuery='';
-let adminCheckVersion=0;
+let adminCheckVersion=0,adminInboxPoll=null,lastAdminSubmissionCount=null,lastAdminRequestCount=null;
+function stopAdminInboxMonitor(){if(adminInboxPoll){clearInterval(adminInboxPoll);adminInboxPoll=null}lastAdminSubmissionCount=null;lastAdminRequestCount=null}
+function startAdminInboxMonitor(){if(adminInboxPoll)return;loadAdminSubmissionCount();adminInboxPoll=setInterval(()=>{if(isAdmin)loadAdminSubmissionCount();else stopAdminInboxMonitor()},30000)}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
 function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modalBackdrop").classList.add("open")}
@@ -168,7 +170,7 @@ async function checkAdmin(){
   if(checkVersion!==adminCheckVersion)return isAdmin;
   isAdmin=!!adminRow;
   document.body.classList.toggle("is-admin",isAdmin);
-  if(isAdmin)loadAdminSubmissionCount();
+  if(isAdmin)startAdminInboxMonitor();else stopAdminInboxMonitor();
   return isAdmin;
  }catch(error){
   if(checkVersion!==adminCheckVersion)return isAdmin;
@@ -214,8 +216,18 @@ async function loadAdminSiteRequests(){
  host.innerHTML='<div class="admin-list-head"><strong>提交寻站需求</strong><span>共 '+data.length+' 条</span></div>'+data.map(row=>'<article class="admin-submission-card"><div class="admin-submission-head"><strong>'+esc(row.site_name)+'</strong><span>'+esc(labels[row.status]||row.status)+'</span></div><p>'+esc(row.details||"暂无更多介绍")+'</p><p>联系方式：'+esc(row.contact||"未填写")+'</p><small>'+new Date(row.created_at).toLocaleString("zh-CN")+'</small><div class="admin-row-actions"><button type="button" class="outline-action" data-request-status="'+esc(row.id)+'" data-status="searching">寻找中</button><button type="button" class="outline-action" data-request-status="'+esc(row.id)+'" data-status="found">已找到</button><button type="button" class="outline-action admin-delete" data-request-status="'+esc(row.id)+'" data-status="unavailable">暂无法找到</button></div></article>').join('');
 }
 async function loadAdminSubmissionCount(){
- const {count,error}=await db.from("api_submissions").select("id",{count:"exact",head:true}).eq("status","pending");
- const el=$("adminInboxCount");if(el)el.textContent=error?"待处理数量读取失败":"待处理 "+(count||0)+" 条";
+ if(!isAdmin)return;
+ const [submissions,requests]=await Promise.all([
+  db.from("api_submissions").select("id",{count:"exact",head:true}).eq("status","pending"),
+  db.from("site_requests").select("id",{count:"exact",head:true}).in("status",["pending","searching"])
+ ]);
+ const el=$("adminInboxCount");
+ if(submissions.error||requests.error){if(el)el.textContent="收件箱读取失败，请重新登录或刷新";console.error("管理员收件箱计数读取失败",submissions.error,requests.error);return}
+ const submissionCount=submissions.count||0,requestCount=requests.count||0;
+ if(el)el.textContent="待审投稿 "+submissionCount+" 条 · 蹲站需求 "+requestCount+" 条（每 30 秒自动检查）";
+ if(lastAdminSubmissionCount!==null&&submissionCount>lastAdminSubmissionCount)toast("收到新的站点投稿，请查看审核收件箱。");
+ if(lastAdminRequestCount!==null&&requestCount>lastAdminRequestCount)toast("收到新的蹲站需求，请查看需求列表。");
+ lastAdminSubmissionCount=submissionCount;lastAdminRequestCount=requestCount;
 }
 function normalizeSubmissionMatch(value){
  let text=String(value??"").normalize("NFKC").trim().toLowerCase();

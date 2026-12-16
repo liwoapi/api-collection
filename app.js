@@ -62,7 +62,7 @@ function renderCollection(){
   const thumb=row.icon_url?'<img class="collection-thumb" src="'+esc(row.icon_url)+'" alt="" loading="lazy">':'<div class="collection-thumb placeholder">✧</div>';
   const flags=siteFlags(row).map(flag=>'<em class="collection-flag">'+esc(flag)+'</em>').join("");
   const signup=row.website_url?'<a class="collection-link signup-link" href="'+esc(row.website_url)+'" target="_blank" rel="noopener noreferrer">访问官网 ↗</a>':'';
-  const endpoint=row.endpoint_url?'<button type="button" class="collection-link endpoint-link copy-url" data-copy-url="'+esc(row.endpoint_url)+'">复制 URL</button>':'<span class="collection-link endpoint-missing">暂无接口地址</span>';
+  const endpoint=row.endpoint_url?'<a class="collection-link endpoint-link" href="'+esc(row.endpoint_url)+'" data-copy-url="'+esc(row.endpoint_url)+'">URL ↗</a>':'<span class="collection-link endpoint-missing">暂无接口地址</span>';
   return '<article class="collection-card">'+thumb+'<div class="collection-info"><strong>'+esc(row.name)+'</strong><div class="collection-flags">'+flags+'</div><p>'+esc(visibleSiteDescription(row))+'</p><div class="collection-links">'+signup+endpoint+'</div></div><span class="collection-arrow">✧</span></article>';
  }).join(""):'<div class="collection-empty"><span>✧</span><strong>'+(allSites.length?'没有找到相关站点':'正在加载站点…')+'</strong><p>'+(allSites.length?'可以更换分类，或尝试其他关键词。':'目前还没有可展示的站点资料。')+'</p></div>';
 }
@@ -82,7 +82,7 @@ function renderSites(rows){
   const thumb=row.icon_url?'<img class="site-thumb" src="'+esc(row.icon_url)+'" alt="" loading="lazy">':'<div class="site-thumb placeholder">✧</div>';
   const date=row.created_at?new Date(row.created_at).toLocaleDateString("zh-CN",{month:"2-digit",day:"2-digit"}):"近期收录";
   const signup=row.website_url?'<a class="collection-link signup-link" href="'+esc(row.website_url)+'" target="_blank" rel="noopener noreferrer">访问官网 ↗</a>':'';
-  const endpoint=row.endpoint_url?'<button type="button" class="collection-link endpoint-link copy-url" data-copy-url="'+esc(row.endpoint_url)+'">复制 URL</button>':'';
+  const endpoint=row.endpoint_url?'<a class="collection-link endpoint-link" href="'+esc(row.endpoint_url)+'" data-copy-url="'+esc(row.endpoint_url)+'">URL ↗</a>':'';
   return '<article class="site-row">'+thumb+'<div class="site-meta"><div class="site-name">'+esc(row.name)+'</div><div class="site-desc">'+esc(row.description||"暂无更多介绍")+'</div><div class="collection-links">'+signup+endpoint+'</div><time class="site-date">'+date+'</time></div></article>';
  }).join("");
 }

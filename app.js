@@ -3,6 +3,7 @@ const SUPABASE_KEY="sb_publishable_-oEMz9nVKncU6UCAxt6XDg_TRfopUNd";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let isAdmin=false,allSites=[],activeCategory='全部',collectionQuery='';
+let sitesLoadPromise=null,collectionSearchTimer=null;
 let adminCheckVersion=0,adminInboxPoll=null,lastAdminSubmissionCount=null,lastAdminRequestCount=null;
 function stopAdminInboxMonitor(){if(adminInboxPoll){clearInterval(adminInboxPoll);adminInboxPoll=null}lastAdminSubmissionCount=null;lastAdminRequestCount=null}
 function startAdminInboxMonitor(){if(adminInboxPoll)return;loadAdminSubmissionCount();adminInboxPoll=setInterval(()=>{if(isAdmin)loadAdminSubmissionCount();else stopAdminInboxMonitor()},30000)}
@@ -44,19 +45,15 @@ function visibleSiteDescription(row){
  d=d.replace(/^[，,；;。\s]+|[，,；;。\s]+$/g,"").replace(/[，,；;。\s]{2,}/g,"，");
  return d||"暂无补充介绍";
 }
+function normalizeSiteSearchText(value){return String(value??"").normalize("NFKC").toLocaleLowerCase("zh-CN").replace(/[\\s\\p{P}\\p{S}]+/gu,"")}
 function renderCollection(){
  const host=$("collectionList"),cats=$("collectionCategories");
  if(!host)return;
  const categories=["全部","有签到","无签到","有试吃","无试吃"];
  cats.innerHTML=categories.map(c=>'<button class="category-chip '+(activeCategory===c?'active':'')+'" data-category="'+esc(c)+'">'+esc(c)+'</button>').join("");
  document.querySelectorAll('[data-category]').forEach(btn=>btn.classList.toggle("active",btn.dataset.category===activeCategory));
- const normalizeSearchText=value=>String(value??"").normalize("NFKC").toLocaleLowerCase("zh-CN").replace(/[\\s\\p{P}\\p{S}]+/gu,"");
- const q=normalizeSearchText(collectionQuery);
- const rows=allSites.filter(x=>{
-  const flags=siteFlags(x);
-  const searchable=normalizeSearchText([x.name,x.description,x.category,x.website_url,x.endpoint_url,x.id].join(" "));
-  return (activeCategory==="全部"||flags.includes(activeCategory))&&(!q||searchable.includes(q));
- });
+ const q=normalizeSiteSearchText(collectionQuery);
+ const rows=allSites.filter(x=>(activeCategory==="全部"||siteFlags(x).includes(activeCategory))&&(!q||(x._searchText||normalizeSiteSearchText([x.name,x.description,x.category,x.website_url,x.endpoint_url,x.id].join(" "))).includes(q)));
  $("collectionCount").textContent=String(rows.length);
  host.innerHTML=rows.length?rows.map(row=>{
   const thumb=row.icon_url?'<img class="collection-thumb" src="'+esc(row.icon_url)+'" alt="" loading="lazy">':'<div class="collection-thumb placeholder">✧</div>';
@@ -87,26 +84,30 @@ function renderSites(rows){
  }).join("");
 }
 async function loadSites(){
+ if(sitesLoadPromise)return sitesLoadPromise;
  const host=$("collectionList");
- if(host)host.innerHTML='<div class="collection-empty"><span>✧</span><strong>正在载入站点资料…</strong></div>';
- try{
-  const {data,error}=await db.from("api_sites").select("id,name,description,website_url,endpoint_url,category,icon_url,is_featured,status,created_at,sort_order").eq("status","published").order("sort_order",{ascending:true,nullsFirst:false}).order("created_at",{ascending:false}).limit(500);
-  if(error)throw error;
-  allSites=Array.isArray(data)?data:[];
-  const total=$("dashTotal");if(total)total.textContent=String(allSites.length);const apiCount=$("dashApiCount");if(apiCount)apiCount.textContent=String(allSites.filter(x=>typeof x.endpoint_url==="string"&&x.endpoint_url.trim()!=="").length);
-  renderSites(allSites);
-  renderCollection();
-  if(!allSites.length){
-   console.error("api_sites returned no published rows");
-   if(host)host.innerHTML='<div class="collection-empty"><span>✧</span><strong>暂未读取到站点资料</strong><p>已连接数据服务，但暂未获取到公开发布的站点资料。</p></div>';
+ if(host&&!allSites.length)host.innerHTML='<div class="collection-empty"><span>✧</span><strong>正在载入站点资料…</strong></div>';
+ sitesLoadPromise=(async()=>{
+  try{
+   const {data,error}=await db.from("api_sites").select("id,name,description,website_url,endpoint_url,category,icon_url,is_featured,status,created_at,sort_order").eq("status","published").order("sort_order",{ascending:true,nullsFirst:false}).order("created_at",{ascending:false}).limit(500);
+   if(error)throw error;
+   allSites=(Array.isArray(data)?data:[]).map(row=>({...row,_siteFlags:siteFlags(row),_searchText:normalizeSiteSearchText([row.name,row.description,row.category,row.website_url,row.endpoint_url,row.id].join(" "))}));
+   const total=$("dashTotal");if(total)total.textContent=String(allSites.length);const apiCount=$("dashApiCount");if(apiCount)apiCount.textContent=String(allSites.filter(x=>typeof x.endpoint_url==="string"&&x.endpoint_url.trim()!=="").length);
+   renderSites(allSites);
+   renderCollection();
+   if(!allSites.length){
+    console.error("api_sites returned no published rows");
+    if(host)host.innerHTML='<div class="collection-empty"><span>✧</span><strong>暂未读取到站点资料</strong><p>已连接数据服务，但暂未获取到公开发布的站点资料。</p></div>';
+   }
+  }catch(error){
+   console.error("站点资料读取失败：",error);
+   allSites=[];
+   renderSites([]);
+   renderCollection();
+   if(host)host.innerHTML='<div class="collection-empty"><span>!</span><strong>暂时无法加载站点</strong><p>'+esc(error.message||"请检查网络连接后重试，或稍后再试。")+'</p><button class="outline-action" onclick="location.reload()">重新载入</button></div>';
   }
- }catch(error){
-  console.error("站点资料读取失败：",error);
-  allSites=[];
-  renderSites([]);
-  renderCollection();
-  if(host)host.innerHTML='<div class="collection-empty"><span>!</span><strong>暂时无法加载站点</strong><p>'+esc(error.message||"请检查网络连接后重试，或稍后再试。")+'</p><button class="outline-action" onclick="location.reload()">重新载入</button></div>';
- }
+ })();
+ try{return await sitesLoadPromise}finally{sitesLoadPromise=null}
 }
 async function loadStats(){
  const {data,error}=await db.rpc("get_public_stats");
@@ -649,11 +650,10 @@ document.addEventListener("click",async e=>{
  else if(action==="about")simpleModal("关于梨涡","梨涡是一处持续整理与分享工具资源的空间，关注 AI、创作与效率领域。愿你在这里找到趁手的工具，也遇见新的灵感。");
  else if(action==="my-submissions")simpleModal("我的投稿","推荐提交后将进入审核队列。目前支持推荐提交与寻站需求登记；个人投稿进度查询功能将在后续开放。");
 });
-let collectionSearchRefresh=null;
-$("collectionSearch")?.addEventListener("input",e=>{collectionQuery=e.target.value;renderCollection()});
-$("collectionSearch")?.addEventListener("focus",()=>{
- if(collectionSearchRefresh)return;
- collectionSearchRefresh=loadSites().finally(()=>{collectionSearchRefresh=null});
+$("collectionSearch")?.addEventListener("input",e=>{
+ collectionQuery=e.target.value;
+ clearTimeout(collectionSearchTimer);
+ collectionSearchTimer=setTimeout(()=>renderCollection(),120);
 });
 $("collectionCategories")?.addEventListener("click",e=>{const chip=e.target.closest("[data-category]");if(!chip)return;activeCategory=chip.dataset.category;renderCollection()});
 $("dockUser").addEventListener("click",async()=>{await checkAdmin();loginModal()});

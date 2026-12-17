@@ -88,8 +88,11 @@ async function loadSites(){
  const host=$("collectionList");
  if(host&&!allSites.length)host.innerHTML='<div class="collection-empty"><span>✧</span><strong>正在载入站点资料…</strong></div>';
  sitesLoadPromise=(async()=>{
+  const controller=new AbortController();
+  const requestTimer=setTimeout(()=>controller.abort(),15000);
   try{
-   const {data,error}=await db.from("api_sites").select("id,name,description,website_url,endpoint_url,category,icon_url,is_featured,status,created_at,sort_order").eq("status","published").order("sort_order",{ascending:true,nullsFirst:false}).order("created_at",{ascending:false}).limit(500);
+   const {data,error}=await db.from("api_sites").select("id,name,description,website_url,endpoint_url,category,icon_url,is_featured,status,created_at,sort_order").eq("status","published").order("sort_order",{ascending:true,nullsFirst:false}).order("created_at",{ascending:false}).limit(500).abortSignal(controller.signal);
+   clearTimeout(requestTimer);
    if(error)throw error;
    allSites=(Array.isArray(data)?data:[]).map(row=>({...row,_siteFlags:siteFlags(row),_searchText:normalizeSiteSearchText([row.name,row.description,row.category,row.website_url,row.endpoint_url,row.id].join(" "))}));
    const total=$("dashTotal");if(total)total.textContent=String(allSites.length);const apiCount=$("dashApiCount");if(apiCount)apiCount.textContent=String(allSites.filter(x=>typeof x.endpoint_url==="string"&&x.endpoint_url.trim()!=="").length);
@@ -100,11 +103,13 @@ async function loadSites(){
     if(host)host.innerHTML='<div class="collection-empty"><span>✧</span><strong>暂未读取到站点资料</strong><p>已连接数据服务，但暂未获取到公开发布的站点资料。</p></div>';
    }
   }catch(error){
+   clearTimeout(requestTimer);
    console.error("站点资料读取失败：",error);
+   const failureMessage=controller.signal.aborted?"站点资料请求超时，请检查网络后重试。":(error.message||"请检查网络连接后重试，或稍后再试。");
    allSites=[];
    renderSites([]);
    renderCollection();
-   if(host)host.innerHTML='<div class="collection-empty"><span>!</span><strong>暂时无法加载站点</strong><p>'+esc(error.message||"请检查网络连接后重试，或稍后再试。")+'</p><button class="outline-action" onclick="location.reload()">重新载入</button></div>';
+   if(host)host.innerHTML='<div class="collection-empty"><span>!</span><strong>暂时无法加载站点</strong><p>'+esc(failureMessage)+'</p><button class="outline-action" onclick="loadSites()">重新尝试</button></div>';
   }
  })();
  try{return await sitesLoadPromise}finally{sitesLoadPromise=null}

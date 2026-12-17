@@ -45,7 +45,7 @@ function visibleSiteDescription(row){
  d=d.replace(/^[，,；;。\s]+|[，,；;。\s]+$/g,"").replace(/[，,；;。\s]{2,}/g,"，");
  return d||"暂无补充介绍";
 }
-function normalizeSiteSearchText(value){return String(value??"").normalize("NFKC").toLocaleLowerCase("zh-CN").replace(/[\\s\\p{P}\\p{S}]+/gu,"")}
+function normalizeSiteSearchText(value){return String(value??"").normalize("NFKC").toLocaleLowerCase("zh-CN").replace(/[\s\p{P}\p{S}]+/gu,"")}
 function renderCollection(){
  const host=$("collectionList"),cats=$("collectionCategories");
  if(!host)return;

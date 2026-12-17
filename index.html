@@ -1522,6 +1522,9 @@ body.is-admin #homeActions .admin-inbox-card small{
 #collection .collection-search-icon{z-index:3!important;pointer-events:none!important}
 #collection.glass-panel{isolation:isolate}
 
+
+/* Defer off-screen card rendering; preserves existing visual styling. */
+.collection-card,.site-row{content-visibility:auto;contain-intrinsic-size:auto 132px}
 </style>
 
 </head>

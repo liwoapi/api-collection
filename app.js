@@ -632,7 +632,7 @@ async function openSiteFeedback(siteId){
  const paintStars=value=>{ratingButtons.forEach(btn=>{const active=Number(btn.dataset.starValue)<=value;btn.classList.toggle("selected",active);btn.setAttribute("aria-checked",String(Number(btn.dataset.starValue)===value))});ratingHint.textContent=value?value+" 颗星 · "+(value*2)+" 分":"请选择 1–5 颗星";ratingSubmit.disabled=!value};
  ratingButtons.forEach(btn=>btn.addEventListener("click",()=>{ratingChoice.value=btn.dataset.starValue;paintStars(Number(ratingChoice.value))}));
  $("siteRatingForm").addEventListener("submit",async e=>{
-  e.preventDefault();const form=e.currentTarget,button=form.querySelector("button");button.disabled=true;
+  e.preventDefault();const form=e.currentTarget,button=form.querySelector('button[type="submit"]');button.disabled=true;
   try{await ensureSiteNickname();const values=new FormData(form),rating=Number(values.get("rating"))*2;if(rating<2||rating>10)throw new Error("请先选择星级");const {error}=await db.rpc("visitor_site_rate",{p_token:getVisitorMailToken(),p_site_id:siteId,p_rating_10:rating});if(error)throw error;toast("评分已提交");await refreshSiteFeedback(siteId);await loadSiteRatingSummaries();renderCollection();renderSites(allSites)}
   catch(error){toast(error.message||"评分失败")}finally{button.disabled=false}
  });

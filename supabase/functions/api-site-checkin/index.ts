@@ -54,14 +54,24 @@ Deno.serve(async (req: Request) => {
     const serviceKey = secretMap.default || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
     if (!url || !serviceKey) return json({ error: "签到服务尚未完成服务端配置" }, 500);
 
-    const adminDb = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
-    const { data: userData, error: authError } = await adminDb.auth.getUser(token);
+    const publicKey = Deno.env.get("SUPABASE_ANON_KEY") || Deno.env.get("SUPABASE_PUBLISHABLE_KEY") || "";
+    if (!publicKey) return json({ error: "签到服务缺少公开 API Key 配置" }, 500);
+
+    const authDb = createClient(url, publicKey, {
+      global: { headers: { Authorization: "Bearer " + token } },
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const { data: userData, error: authError } = await authDb.auth.getUser();
     const user = userData?.user;
     if (authError || !user) return json({ error: "登录状态无效，请重新登录" }, 401);
 
-    const { data: adminRow, error: adminError } = await adminDb
+    // Check admin membership with the user's own JWT so the existing
+    // "Admins can read own record" RLS policy is applied as intended.
+    const { data: adminRow, error: adminError } = await authDb
       .from("site_admins").select("user_id").eq("user_id", user.id).maybeSingle();
     if (adminError || !adminRow) return json({ error: "仅管理员可以执行站子签到" }, 403);
+
+    const adminDb = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
 
     const body = await req.json().catch(() => ({}));
     const requestedIds = Array.isArray(body?.site_ids) ? body.site_ids.map(String).slice(0, 50) : null;

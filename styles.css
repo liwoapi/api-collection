@@ -59,3 +59,32 @@ body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;back
 .site-feedback-empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}
 
 .site-rating-inline{display:inline-block;margin:4px 0 7px;color:var(--gold);font-size:11px;letter-spacing:.02em}
+
+
+/* Dedicated, full-screen site feedback page */
+.site-feedback-open{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:9px 13px;border:1px solid rgba(226,190,215,.48);border-radius:12px;background:linear-gradient(135deg,rgba(255,249,252,.13),rgba(213,176,203,.10));color:#f7eaf3;font:inherit;font-size:12px;letter-spacing:.04em;cursor:pointer;box-shadow:0 3px 12px rgba(20,12,30,.12);transition:background .2s,border-color .2s,transform .2s}
+.site-feedback-open:hover{background:rgba(238,211,228,.2);border-color:rgba(245,218,235,.78)}
+.site-feedback-open:active{transform:translateY(1px)}
+.feedback-button-icon{display:grid;place-items:center;width:20px;height:20px;border-radius:7px;background:rgba(235,204,224,.18);color:#f2d9e8;font-size:12px}
+.feedback-button-arrow{margin-left:3px;opacity:.72;font-size:14px}
+.site-feedback-page{position:fixed;inset:0;z-index:1000;overflow-y:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 50% 0,rgba(117,78,117,.25),transparent 42%),linear-gradient(180deg,#171124 0%,#21182e 55%,#191426 100%);color:var(--ink);padding-bottom:calc(30px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.site-feedback-page-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(18px,calc((100vw - 760px)/2));border-bottom:1px solid rgba(239,215,233,.12);background:rgba(25,18,39,.88);backdrop-filter:blur(14px)}
+.site-feedback-back{border:1px solid rgba(231,203,222,.25);border-radius:10px;padding:8px 12px;background:rgba(255,255,255,.05);color:#f2e4ed;font:inherit;font-size:12px;cursor:pointer}
+.site-feedback-back span{font-size:16px;margin-right:5px}
+.site-feedback-page-brand{font-size:10px;letter-spacing:.18em;color:#c9a9c1}
+.site-feedback-head-spacer{width:55px}
+.site-feedback-page-main{width:min(100% - 34px,700px);margin:0 auto;padding:30px 0 50px}
+.site-feedback-page-kicker{font-size:10px;letter-spacing:.2em;color:#c8a4bd}
+.site-feedback-page-main h1{margin:9px 0 5px;font-family:inherit;font-size:clamp(25px,6vw,36px);font-weight:600;letter-spacing:.02em;color:#fff4fb;overflow-wrap:anywhere}
+.site-feedback-page-intro{margin:0 0 24px;color:#c3aebe;font-size:13px}
+.site-feedback-panel{display:grid;gap:14px}
+.site-feedback-section{padding:18px;border:1px solid rgba(231,203,222,.16);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));box-shadow:0 8px 26px rgba(8,5,16,.12)}
+.site-feedback-section h2{margin:0 0 14px;font-size:15px;font-weight:600;color:#f5e5ef}
+.site-rating-stats{padding:14px;border-color:rgba(231,203,222,.18);background:rgba(255,255,255,.045)}
+.site-feedback-form{margin:14px 0 0}
+.site-feedback-form select,.site-feedback-form textarea{border-color:rgba(231,203,222,.2);background:rgba(17,12,29,.68)}
+.site-feedback-page .form-submit{min-height:42px}
+.site-feedback-list{gap:10px}
+.site-feedback-item{background:rgba(255,255,255,.035);border-color:rgba(231,203,222,.14)}
+body.feedback-page-open{overflow:hidden}
+@media(max-width:480px){.site-feedback-page-main{width:calc(100% - 26px);padding-top:23px}.site-feedback-section{padding:15px;border-radius:14px}.site-feedback-page-head{padding-left:13px;padding-right:13px}.site-feedback-page-brand{font-size:9px}}

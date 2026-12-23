@@ -178,9 +178,10 @@ function searchModal(){
 
 async function openAdminCheckinManager(){
  if(!isAdmin)return;
- openModal("站子签到管理",'<p class="modal-copy">仅管理员可见。先为站子配置签到地址和请求规则，再单独签到或批量签到。</p><div class="checkin-toolbar"><button type="button" class="form-submit" id="checkinRunAll">全部签到（仅启用项）</button><button type="button" class="outline-action" id="checkinReload">刷新</button></div><div id="adminCheckinList" class="admin-checkin-list"><p class="modal-copy">正在读取签到配置…</p></div><div id="adminCheckinResults" class="admin-checkin-results" aria-live="polite"></div>');
+ openModal("站子签到管理",'<p class="modal-copy">仅管理员可见。先为站子配置签到地址和请求规则，再单独签到或批量签到。</p><div class="checkin-toolbar"><button type="button" class="form-submit" id="checkinRunAll">全部签到（仅启用项）</button><button type="button" class="outline-action" id="checkinReload">刷新</button></div><input id="checkinSearch" class="admin-site-search" type="search" placeholder="搜索站子名称…"><div id="adminCheckinList" class="admin-checkin-list"><p class="modal-copy">正在读取签到配置…</p></div><div id="adminCheckinResults" class="admin-checkin-results" aria-live="polite"></div>');
  $("checkinRunAll").addEventListener("click",()=>runAdminCheckin(null));
  $("checkinReload").addEventListener("click",loadAdminCheckinManager);
+ $("checkinSearch").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll("#adminCheckinList .admin-checkin-row").forEach(row=>{row.hidden=!row.dataset.checkinSearch.includes(q)})});
  $("adminCheckinList").addEventListener("click",async e=>{
   const config=e.target.closest("[data-checkin-config]");if(config){await openAdminCheckinConfig(config.dataset.checkinConfig);return}
   const run=e.target.closest("[data-checkin-run]");if(run){await runAdminCheckin([run.dataset.checkinRun]);return}
@@ -197,12 +198,12 @@ async function loadAdminCheckinManager(){
  if(configError||runError){host.innerHTML='<p class="modal-copy">签到管理数据读取失败：'+esc((configError||runError).message)+'</p>';return}
  const configMap=new Map((configs||[]).map(x=>[x.site_id,x]));
  const latest=new Map();(runs||[]).forEach(x=>{if(!latest.has(x.site_id))latest.set(x.site_id,x)});
- const rows=allSites.slice().sort((a,b)=>(Number(a.sort_order)||999999)-(Number(b.sort_order)||999999));
+ const rows=allSites.slice().sort((a,b)=>(Number(siteFlags(b).includes("有签到"))-Number(siteFlags(a).includes("有签到")))||((Number(a.sort_order)||999999)-(Number(b.sort_order)||999999)));
  if(!rows.length){host.innerHTML='<p class="modal-copy">当前还没有收录站点。</p>';return}
  const statusLabel={success:"签到成功",unverified:"请求已发送 · 待确认",failed:"签到失败",skipped:"已跳过"};
  host.innerHTML=rows.map(site=>{
-  const cfg=configMap.get(site.id),last=latest.get(site.id);
-  return '<article class="admin-checkin-row"><div class="admin-checkin-row-main"><strong>'+esc(site.name)+'</strong><span class="checkin-state '+(cfg?.enabled?'is-enabled':'')+'">'+(cfg?.enabled?'已启用':'未配置 / 已停用')+'</span><small>'+(last?(statusLabel[last.status]||last.status)+(last.http_status?' · HTTP '+last.http_status:'')+' · '+new Date(last.created_at).toLocaleString():'暂无签到记录')+'</small></div><div class="admin-row-actions"><button type="button" class="outline-action" data-checkin-config="'+esc(site.id)+'">配置</button><button type="button" class="outline-action" data-checkin-run="'+esc(site.id)+'" '+(!cfg?.enabled?'disabled':'')+'>签到</button></div></article>';
+  const cfg=configMap.get(site.id),last=latest.get(site.id),marked=siteFlags(site).includes("有签到");
+  return '<article class="admin-checkin-row" data-checkin-search="'+esc(site.name.toLowerCase())+'"><div class="admin-checkin-row-main"><strong>'+esc(site.name)+'</strong><span class="checkin-state '+(cfg?.enabled?'is-enabled':'')+'">'+(marked?'资料标注：有签到 · ':'')+(cfg?.enabled?'已启用':'未配置 / 已停用')+'</span><small>'+(last?(statusLabel[last.status]||last.status)+(last.http_status?' · HTTP '+last.http_status:'')+' · '+new Date(last.created_at).toLocaleString():'暂无签到记录')+'</small></div><div class="admin-row-actions"><button type="button" class="outline-action" data-checkin-config="'+esc(site.id)+'">配置</button><button type="button" class="outline-action" data-checkin-run="'+esc(site.id)+'" '+(!cfg?.enabled?'disabled':'')+'>签到</button></div></article>';
  }).join("");
 }
 async function openAdminCheckinConfig(siteId){

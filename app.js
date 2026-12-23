@@ -175,10 +175,82 @@ function searchModal(){
   $("searchResults").innerHTML=q?found.map(x=>'<a class="search-result" href="'+esc(x.website_url)+'" target="_blank" rel="noopener">'+esc(x.name)+'<small> · '+esc(x.category||"")+'</small></a>').join("")||'<p class="modal-copy">没有找到匹配结果。</p>':'<p class="modal-copy">输入关键词，即可查找相关站点名称。</p>';
  });
 }
+
+async function openAdminCheckinManager(){
+ if(!isAdmin)return;
+ openModal("站子签到管理",'<p class="modal-copy">仅管理员可见。先为站子配置签到地址和请求规则，再单独签到或批量签到。</p><div class="checkin-toolbar"><button type="button" class="form-submit" id="checkinRunAll">全部签到（仅启用项）</button><button type="button" class="outline-action" id="checkinReload">刷新</button></div><div id="adminCheckinList" class="admin-checkin-list"><p class="modal-copy">正在读取签到配置…</p></div><div id="adminCheckinResults" class="admin-checkin-results" aria-live="polite"></div>');
+ $("checkinRunAll").addEventListener("click",()=>runAdminCheckin(null));
+ $("checkinReload").addEventListener("click",loadAdminCheckinManager);
+ $("adminCheckinList").addEventListener("click",async e=>{
+  const config=e.target.closest("[data-checkin-config]");if(config){await openAdminCheckinConfig(config.dataset.checkinConfig);return}
+  const run=e.target.closest("[data-checkin-run]");if(run){await runAdminCheckin([run.dataset.checkinRun]);return}
+ });
+ await loadAdminCheckinManager();
+}
+async function loadAdminCheckinManager(){
+ if(!isAdmin)return;
+ const host=$("adminCheckinList");if(!host)return;
+ const [{data:configs,error:configError},{data:runs,error:runError}]=await Promise.all([
+  db.from("api_site_checkin_configs").select("site_id,enabled,request_url,http_method,updated_at").order("updated_at",{ascending:false}),
+  db.from("api_site_checkin_runs").select("site_id,status,http_status,response_excerpt,created_at").order("created_at",{ascending:false}).limit(100)
+ ]);
+ if(configError||runError){host.innerHTML='<p class="modal-copy">签到管理数据读取失败：'+esc((configError||runError).message)+'</p>';return}
+ const configMap=new Map((configs||[]).map(x=>[x.site_id,x]));
+ const latest=new Map();(runs||[]).forEach(x=>{if(!latest.has(x.site_id))latest.set(x.site_id,x)});
+ const rows=allSites.slice().sort((a,b)=>(Number(a.sort_order)||999999)-(Number(b.sort_order)||999999));
+ if(!rows.length){host.innerHTML='<p class="modal-copy">当前还没有收录站点。</p>';return}
+ const statusLabel={success:"签到成功",unverified:"请求已发送 · 待确认",failed:"签到失败",skipped:"已跳过"};
+ host.innerHTML=rows.map(site=>{
+  const cfg=configMap.get(site.id),last=latest.get(site.id);
+  return '<article class="admin-checkin-row"><div class="admin-checkin-row-main"><strong>'+esc(site.name)+'</strong><span class="checkin-state '+(cfg?.enabled?'is-enabled':'')+'">'+(cfg?.enabled?'已启用':'未配置 / 已停用')+'</span><small>'+(last?(statusLabel[last.status]||last.status)+(last.http_status?' · HTTP '+last.http_status:'')+' · '+new Date(last.created_at).toLocaleString():'暂无签到记录')+'</small></div><div class="admin-row-actions"><button type="button" class="outline-action" data-checkin-config="'+esc(site.id)+'">配置</button><button type="button" class="outline-action" data-checkin-run="'+esc(site.id)+'" '+(!cfg?.enabled?'disabled':'')+'>签到</button></div></article>';
+ }).join("");
+}
+async function openAdminCheckinConfig(siteId){
+ if(!isAdmin)return;
+ const site=allSites.find(x=>String(x.id)===String(siteId));if(!site)return;
+ const {data:cfg,error}=await db.from("api_site_checkin_configs").select("*").eq("site_id",siteId).maybeSingle();
+ if(error){toast("读取签到配置失败："+error.message);return}
+ const val=(key,fallback="")=>esc(cfg?.[key]??fallback);
+ const headers=JSON.stringify(cfg?.request_headers||{},null,2);
+ openModal("配置签到 · "+site.name,'<p class="modal-copy">不同站子的签到接口不同。请先确认站子允许自动化请求，再填写请求地址和参数。</p><form class="form-stack checkin-config-form" id="adminCheckinConfigForm"><label class="checkin-enabled-label"><input type="checkbox" name="enabled" '+(cfg?.enabled?'checked':'')+'> 启用此站子的签到</label><label>签到请求 URL<input name="request_url" type="url" required placeholder="https://example.com/api/checkin" value="'+val("request_url",site.endpoint_url||site.website_url)+'"></label><label>请求方式<select name="http_method"><option value="GET" '+(cfg?.http_method!=="POST"?'selected':'')+'>GET</option><option value="POST" '+(cfg?.http_method==="POST"?'selected':'')+'>POST</option></select></label><label>请求头（JSON）<textarea name="request_headers" rows="6" spellcheck="false" placeholder=\'{"Cookie":"你的登录 Cookie","Authorization":"Bearer ..."}\'>'+esc(headers)+'</textarea></label><label>POST 请求体（可留空）<textarea name="request_body" rows="4" placeholder=\'{"action":"checkin"}\'>'+val("request_body")+'</textarea></label><label>成功判定关键词（建议填写）<input name="success_contains" maxlength="120" placeholder="例如：签到成功" value="'+val("success_contains")+'"></label><p class="checkin-security-note">凭证只对管理员开放，但当前版本会以管理员可读的配置形式保存在数据库中。建议使用专用子账号，不要填写主账号密码或高权限密钥。不要配置验证码绕过或违反站点规则的请求。</p><button class="form-submit" type="submit">保存签到配置</button></form>');
+ $("adminCheckinConfigForm").addEventListener("submit",async e=>{
+  e.preventDefault();const form=e.currentTarget,button=form.querySelector('button[type="submit"]'),data=new FormData(form);
+  let requestHeaders;try{requestHeaders=JSON.parse(String(data.get("request_headers")||"{}"));if(!requestHeaders||Array.isArray(requestHeaders)||typeof requestHeaders!=="object")throw new Error("请求头必须是 JSON 对象");}catch(ex){toast("请求头 JSON 格式错误："+ex.message);return}
+  const auth=await db.auth.getUser();
+  const payload={site_id:siteId,enabled:data.get("enabled")==="on",request_url:String(data.get("request_url")).trim(),http_method:String(data.get("http_method")),request_headers:requestHeaders,request_body:String(data.get("request_body")||"").trim()||null,success_contains:String(data.get("success_contains")||"").trim()||null,updated_by:auth.data.user?.id||null,updated_at:new Date().toISOString()};
+  if(!/^https:\/\//i.test(payload.request_url)){toast("签到地址必须使用 HTTPS");return}
+  button.disabled=true;button.textContent="保存中…";
+  const {error:saveError}=await db.from("api_site_checkin_configs").upsert(payload,{onConflict:"site_id"});
+  if(saveError){button.disabled=false;button.textContent="保存签到配置";toast("保存失败："+saveError.message);return}
+  toast("签到配置已保存");await openAdminCheckinManager();
+ });
+}
+async function runAdminCheckin(siteIds){
+ if(!isAdmin)return;
+ const buttons=[$("checkinRunAll"),...Array.from(document.querySelectorAll("[data-checkin-run]"))].filter(Boolean);
+ buttons.forEach(b=>b.disabled=true);
+ const resultHost=$("adminCheckinResults");if(resultHost)resultHost.innerHTML='<p class="modal-copy">正在执行签到请求，请稍候…</p>';
+ try{
+  const {data,error}=await db.functions.invoke("api-site-checkin",{body:siteIds?{site_ids:siteIds}:{site_ids:null}});
+  if(error)throw error;
+  const results=data?.results||[];
+  if(resultHost){
+   const labels={success:"签到成功",unverified:"请求已发送 · 待确认",failed:"签到失败",skipped:"已跳过"};
+   resultHost.innerHTML='<h3>本次签到结果</h3>'+(results.length?results.map(r=>'<article class="checkin-result '+esc(r.status)+'"><strong>'+esc(r.site_name||"站点")+'</strong><span>'+esc(labels[r.status]||r.status)+(r.http_status?' · HTTP '+r.http_status:'')+'</span><p>'+esc(r.message||r.response_excerpt||"无返回信息")+'</p></article>').join(""):'<p class="modal-copy">没有找到可执行的签到配置。</p>');
+  }
+  toast("签到任务执行完毕；请核对未验证的返回结果。");
+  await loadAdminCheckinManager();
+ }catch(error){
+  if(resultHost)resultHost.innerHTML='<p class="modal-copy">签到任务调用失败：'+esc(error.message||"未知错误")+'</p>';
+  toast("签到任务未能完成");
+ }finally{buttons.forEach(b=>b.disabled=false)}
+}
+
 function loginModal(){
- const adminPanel='<div class="admin-summary"><strong>站点资料管理</strong><span>共 '+allSites.length+' 条已收录</span></div><details class="admin-add-details"><summary>＋ 添加站点</summary><form class="form-stack" id="adminSiteForm"><label>站点名称<input name="name" required maxlength="100"></label><label>官网地址<input name="website_url" type="url" required placeholder="https://"></label><label>接口地址<input name="endpoint_url" type="url" placeholder="https://"></label><label>分类<input name="category" value="API站点名称" maxlength="60"></label><label>站点简介<textarea name="description" maxlength="500"></textarea></label><label>缩略图官网地址（选填）<input name="icon_url" type="url" placeholder="https://"></label><button class="form-submit">添加站点</button></form></details><details class="admin-add-details admin-data-details"><summary>昵称修改记录 · 数据后台</summary><div class="admin-list-head"><strong>公开昵称变更记录</strong><span>仅管理员可见，最近 500 条</span></div><div id="nicknameAuditList" class="admin-sites-list"><p class="modal-copy">正在载入记录……</p></div></details><div class="admin-list-head"><strong>已发布站点</strong><span>选择站点可查看或编辑详情</span></div><input id="adminSiteSearch" class="admin-site-search" type="search" placeholder="搜索站点名称或简介…"><div class="admin-sites-list" id="adminSitesList">'+allSites.map(x=>'<div class="admin-site-row" data-admin-search="'+esc((x.name||"")+" "+(x.description||""))+'"><span class="admin-site-name">'+esc(x.name)+'</span><div class="admin-row-actions"><button type="button" class="admin-move" data-move-site="'+esc(x.id)+'" data-direction="-1" aria-label="上移">↑</button><button type="button" class="admin-move" data-move-site="'+esc(x.id)+'" data-direction="1" aria-label="下移">↓</button><button type="button" class="outline-action" data-edit-site="'+esc(x.id)+'">编辑</button><button type="button" class="outline-action admin-delete" data-delete-site="'+esc(x.id)+'">删除</button></div></div>').join('')+'</div><button class="outline-action admin-signout" id="signOutBtn">退出管理</button>';
+ const adminPanel='<div class="admin-checkin-entry"><div><strong>站子签到中心</strong><small>为已收录 API 站子配置管理员专用的一键签到</small></div><button type="button" class="form-submit" id="adminCheckinOpen">打开签到中心</button></div><div class="admin-summary"><strong>站点资料管理</strong><span>共 '+allSites.length+' 条已收录</span></div><details class="admin-add-details"><summary>＋ 添加站点</summary><form class="form-stack" id="adminSiteForm"><label>站点名称<input name="name" required maxlength="100"></label><label>官网地址<input name="website_url" type="url" required placeholder="https://"></label><label>接口地址<input name="endpoint_url" type="url" placeholder="https://"></label><label>分类<input name="category" value="API站点名称" maxlength="60"></label><label>站点简介<textarea name="description" maxlength="500"></textarea></label><label>缩略图官网地址（选填）<input name="icon_url" type="url" placeholder="https://"></label><button class="form-submit">添加站点</button></form></details><details class="admin-add-details admin-data-details"><summary>昵称修改记录 · 数据后台</summary><div class="admin-list-head"><strong>公开昵称变更记录</strong><span>仅管理员可见，最近 500 条</span></div><div id="nicknameAuditList" class="admin-sites-list"><p class="modal-copy">正在载入记录……</p></div></details><div class="admin-list-head"><strong>已发布站点</strong><span>选择站点可查看或编辑详情</span></div><input id="adminSiteSearch" class="admin-site-search" type="search" placeholder="搜索站点名称或简介…"><div class="admin-sites-list" id="adminSitesList">'+allSites.map(x=>'<div class="admin-site-row" data-admin-search="'+esc((x.name||"")+" "+(x.description||""))+'"><span class="admin-site-name">'+esc(x.name)+'</span><div class="admin-row-actions"><button type="button" class="admin-move" data-move-site="'+esc(x.id)+'" data-direction="-1" aria-label="上移">↑</button><button type="button" class="admin-move" data-move-site="'+esc(x.id)+'" data-direction="1" aria-label="下移">↓</button><button type="button" class="outline-action" data-edit-site="'+esc(x.id)+'">编辑</button><button type="button" class="outline-action admin-delete" data-delete-site="'+esc(x.id)+'">删除</button></div></div>').join('')+'</div><button class="outline-action admin-signout" id="signOutBtn">退出管理</button>';
  openModal(isAdmin?"管理中心":"管理员验证",isAdmin?adminPanel:'<p class="modal-copy">此入口仅供站点资料管理员使用。</p><form class="form-stack" id="loginForm"><label>进入管理中心邮箱<input name="email" type="email" required autocomplete="username"></label><label>密码<input name="password" type="password" required autocomplete="current-password"></label><button class="form-submit" id="loginSubmit">进入管理中心</button><p class="modal-copy" id="loginError" role="alert"></p></form>');
  if(isAdmin){
+  $("adminCheckinOpen").addEventListener("click",openAdminCheckinManager);
   loadNicknameAudit();
   $("adminSiteSearch").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll("#adminSitesList .admin-site-row").forEach(row=>{row.hidden=!row.dataset.adminSearch.toLowerCase().includes(q)})});
   $("adminSiteForm").addEventListener("submit",async e=>{e.preventDefault();const payload=Object.fromEntries(new FormData(e.currentTarget).entries());const nextOrder=(allSites.reduce((m,x)=>Math.max(m,Number(x.sort_order)||0),0)+1);const {error}=await db.from("api_sites").insert({...payload,status:"published",sort_order:nextOrder});if(error){toast("发布失败："+error.message);console.error(error);return}toast("站点名称已新增");await loadSites();loginModal();loadStats()});

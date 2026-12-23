@@ -53,7 +53,8 @@ Deno.serve(async(req:Request)=>{
       const info=d?.data||d;
       const turnstile=Boolean(info?.turnstile_check||info?.turnstile_enabled);
       const declared=typeof info?.checkin_enabled==="boolean";
-      return {site_id:site.id,site_name:site.name,base_url:base,discovery:r.ok?"reachable":"http_error",http_status:r.status,version:info?.version||null,system_name:info?.system_name||null,checkin_enabled:declared?info.checkin_enabled:null,turnstile,login_api:"/api/user/login",checkin_api:"/api/user/checkin",message:!r.ok?"站点状态接口不可用":turnstile?"站点启用了 Turnstile，自动签到可能需要人工验证":declared&&!info.checkin_enabled?"站点明确关闭签到":"已识别为 New API 兼容候选"};
+      const compatible=Boolean(info?.version||info?.system_name||declared||typeof info?.turnstile_check==="boolean");
+      return {site_id:site.id,site_name:site.name,base_url:base,discovery:r.ok&&compatible?"reachable":r.ok?"unknown":"http_error",http_status:r.status,version:info?.version||null,system_name:info?.system_name||null,checkin_enabled:declared?info.checkin_enabled:null,turnstile,login_api:"/api/user/login",checkin_api:"/api/user/checkin",message:!r.ok?"站点状态接口不可用":!compatible?"状态接口不是标准 New API 响应，需单独适配":turnstile?"站点启用了 Turnstile，自动签到可能需要人工验证":declared&&!info.checkin_enabled?"站点明确关闭签到":"已识别为 New API 兼容候选"};
      }catch(e){return {site_id:site.id,site_name:site.name,discovery:"failed",message:e instanceof Error?e.message:"探测失败"};}
     }));
     results.push(...batch);

@@ -88,3 +88,17 @@ body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;back
 .site-feedback-item{background:rgba(255,255,255,.035);border-color:rgba(231,203,222,.14)}
 body.feedback-page-open{overflow:hidden}
 @media(max-width:480px){.site-feedback-page-main{width:calc(100% - 26px);padding-top:23px}.site-feedback-section{padding:15px;border-radius:14px}.site-feedback-page-head{padding-left:13px;padding-right:13px}.site-feedback-page-brand{font-size:9px}}
+
+
+/* Five-star rating picker */
+.star-rating-picker{display:flex;align-items:center;gap:8px;padding:5px 0 1px}
+.rating-star{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(226,190,215,.25);border-radius:12px;background:rgba(255,255,255,.045);color:rgba(236,215,229,.32);font-size:27px;line-height:1;cursor:pointer;transition:color .15s,background .15s,border-color .15s,transform .15s}
+.rating-star.selected{color:#f3cf8f;background:rgba(243,207,143,.12);border-color:rgba(243,207,143,.52);text-shadow:0 1px 10px rgba(243,207,143,.2)}
+.rating-star:active{transform:scale(.94)}
+.rating-star:focus-visible{outline:2px solid #f3cf8f;outline-offset:3px}
+.star-rating-hint{min-height:18px;color:#c5aebe;font-size:12px}
+.site-rating-form .form-submit:disabled{opacity:.42;cursor:not-allowed}
+.site-feedback-open{gap:10px;padding:10px 15px;border-radius:10px;background:rgba(239,220,234,.08);border-color:rgba(226,190,215,.30);box-shadow:none;font-size:12px;letter-spacing:.06em}
+.site-feedback-open .feedback-button-arrow{font-size:16px;color:#e8c9dc;opacity:.9}
+.feedback-button-icon{display:none!important}
+@media(max-width:390px){.star-rating-picker{gap:6px}.rating-star{width:39px;height:39px;font-size:25px}}

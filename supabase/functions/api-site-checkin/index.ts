@@ -26,8 +26,14 @@ Deno.serve(async(req:Request)=>{
   const token=(req.headers.get("Authorization")||"").replace(/^Bearer\s+/i,"");
   if(!token)return json({error:"需要管理员登录"},401);
   const url=Deno.env.get("SUPABASE_URL")||"";
-  const keys=JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS")||"{}");
-  const serviceKey=keys.default||Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")||"";
+  const rawSecretKeys=Deno.env.get("SUPABASE_SECRET_KEYS")||"";
+  let parsedSecretKeys:any=null;
+  if(rawSecretKeys){try{parsedSecretKeys=JSON.parse(rawSecretKeys)}catch{parsedSecretKeys=null}}
+  const serviceKey=
+    (typeof parsedSecretKeys?.default==="string"?parsedSecretKeys.default:"")||
+    (Array.isArray(parsedSecretKeys)?(parsedSecretKeys.find((x:any)=>x?.name==="default")?.api_key||parsedSecretKeys.find((x:any)=>typeof x?.api_key==="string")?.api_key||""):"")||
+    (rawSecretKeys.startsWith("sb_secret_")?rawSecretKeys:"")||
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")||"";
   const publicKey=Deno.env.get("SUPABASE_ANON_KEY")||Deno.env.get("SUPABASE_PUBLISHABLE_KEY")||"";
   if(!url||!serviceKey||!publicKey)return json({error:"签到服务环境变量不完整"},500);
   const authDb=createClient(url,publicKey,{global:{headers:{Authorization:"Bearer "+token}},auth:{persistSession:false,autoRefreshToken:false}});
@@ -63,7 +69,7 @@ Deno.serve(async(req:Request)=>{
   }
 
   const {data:accounts,error:accountError}=await adminDb.rpc("get_api_site_checkin_credentials");
-  if(accountError)return json({error:"读取安全凭证失败："+accountError.message},500);
+  if(accountError){console.error("check-in credential RPC failed",accountError.code,accountError.message);return json({error:"读取安全凭证失败："+accountError.message},500);}
   const siteIds=Array.isArray(body?.site_ids)?body.site_ids.map(String):null;
   const selected=(accounts||[]).filter((a:any)=>!siteIds||siteIds.includes(a.site_id));
   const results=[];
@@ -108,5 +114,5 @@ Deno.serve(async(req:Request)=>{
    results.push({site_id:a.site_id,site_name:a.site_name,account_label:a.account_label,username:a.username,status,http_status:httpStatus,duration_ms:duration,message,quota});
   }
   return json({results,count:results.length,accounts:selected.length});
- }catch(e){return json({error:e instanceof Error?e.message:"签到服务内部错误"},500);}
+ }catch(e){console.error("api-site-checkin unhandled error",e instanceof Error?e.message:String(e));return json({error:e instanceof Error?e.message:"签到服务内部错误"},500);}
 });

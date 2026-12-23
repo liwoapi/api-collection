@@ -178,6 +178,18 @@ function searchModal(){
 
 
 let adminCheckinDiscovery=[];
+async function checkinErrorMessage(error){
+ const fallback=error?.message||"未知错误";
+ try{
+  const response=error?.context;
+  if(response&&typeof response.clone==="function"){
+   const payload=await response.clone().json();
+   if(payload?.error)return String(payload.error);
+   if(payload?.message)return String(payload.message);
+  }
+ }catch{}
+ return fallback;
+}
 async function openAdminCheckinManager(){
  if(!isAdmin)return;
  openModal("自动签到中心",'<p class="modal-copy">自动识别站子签到接口，使用兼容的 New API 登录与签到流程。账号密码仅需添加一次，并由 Supabase Vault 加密保管。</p><div class="checkin-toolbar"><button type="button" class="form-submit" id="checkinRunAll">一键签到全部账号</button><button type="button" class="outline-action" id="checkinScan">自动扫描站子</button></div><div id="checkinScanSummary" class="checkin-scan-summary">正在扫描有签到标记的站子…</div><input id="checkinSearch" class="admin-site-search" type="search" placeholder="搜索站子名称…"><div id="adminCheckinList" class="admin-checkin-list"></div><div id="adminCheckinResults" class="admin-checkin-results" aria-live="polite"></div>');
@@ -202,7 +214,7 @@ async function scanAdminCheckinSites(){
   adminCheckinDiscovery=data?.results||[];
   summary.textContent="扫描完成："+adminCheckinDiscovery.length+" 个资料标记有签到的站子。";
   await loadAdminCheckinManager();
- }catch(e){summary.textContent="扫描失败："+(e.message||"未知错误");host.innerHTML='<p class="modal-copy">无法完成自动扫描。</p>'}
+ }catch(e){const detail=await checkinErrorMessage(e);summary.textContent="扫描失败："+detail;host.innerHTML='<p class="modal-copy">无法完成自动扫描：'+esc(detail)+'</p>'}
  finally{if(button)button.disabled=false}
 }
 async function loadAdminCheckinManager(){
@@ -255,7 +267,7 @@ async function runAdminCheckin(siteIds){
   const ok=results.filter(r=>r.status==="success"||r.status==="already").length;
   toast("签到执行完毕："+ok+"/"+results.length+" 个账号成功或今日已签");
   await loadAdminCheckinManager();
- }catch(e){if(host)host.innerHTML='<p class="modal-copy">签到任务失败：'+esc(e.message||"未知错误")+'</p>';toast("签到任务未能完成")}
+ }catch(e){const detail=await checkinErrorMessage(e);if(host)host.innerHTML='<p class="modal-copy">签到任务失败：'+esc(detail)+'</p>';toast("签到任务未能完成："+detail)}
  finally{buttons.forEach(b=>b.disabled=false)}
 }
 

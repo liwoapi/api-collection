@@ -46,6 +46,21 @@ function visibleSiteDescription(row){
  return d||"暂无补充介绍";
 }
 function normalizeSiteSearchText(value){return String(value??"").normalize("NFKC").toLocaleLowerCase("zh-CN").replace(/[\s\p{P}\p{S}]+/gu,"")}
+
+async function loadSiteRatingSummaries(){
+ try{
+  const {data,error}=await db.from("api_site_ratings").select("site_id,rating_10").limit(10000);
+  if(error)throw error;
+  const totals=new Map();
+  (data||[]).forEach(item=>{const key=String(item.site_id);const x=totals.get(key)||{sum:0,count:0};x.sum+=Number(item.rating_10);x.count++;totals.set(key,x)});
+  allSites=allSites.map(row=>{const x=totals.get(String(row.id));const avg=x?x.sum/x.count:0;return {...row,_ratingAverage10:avg,_ratingAverage5:avg/2,_ratingCount:x?x.count:0}});
+ }catch(error){console.warn("站点评分摘要暂不可用：",error);allSites=allSites.map(row=>({...row,_ratingAverage10:0,_ratingAverage5:0,_ratingCount:0}))}
+}
+function siteRatingLabel(row){
+ const ten=Number(row._ratingAverage10||0).toFixed(1),five=Number(row._ratingAverage5||0).toFixed(1);
+ return '<span class="site-rating-inline">评分 '+ten+'/10 · '+five+'/5 星</span>';
+}
+
 function renderCollection(){
  const host=$("collectionList"),cats=$("collectionCategories");
  if(!host)return;
@@ -60,7 +75,7 @@ function renderCollection(){
   const flags=siteFlags(row).map(flag=>'<em class="collection-flag">'+esc(flag)+'</em>').join("");
   const signup=row.website_url?'<a class="collection-link signup-link" href="'+esc(row.website_url)+'" target="_blank" rel="noopener noreferrer">访问官网 ↗</a>':'';
   const endpoint=row.endpoint_url?'<a class="collection-link endpoint-link" href="'+esc(row.endpoint_url)+'" data-copy-url="'+esc(row.endpoint_url)+'">URL ↗</a>':'<span class="collection-link endpoint-missing">暂无接口地址</span>';
-  return '<article class="collection-card">'+thumb+'<div class="collection-info"><strong>'+esc(row.name)+'</strong><div class="collection-flags">'+flags+'</div><p>'+esc(visibleSiteDescription(row))+'</p><div class="collection-links">'+signup+endpoint+'</div><button type="button" class="site-feedback-open" data-site-feedback="'+esc(row.id)+'">评分 · 评价 · 讨论</button></div><span class="collection-arrow">✧</span></article>';
+  return '<article class="collection-card">'+thumb+'<div class="collection-info"><strong>'+esc(row.name)+'</strong>'+siteRatingLabel(row)+'<div class="collection-flags">'+flags+'</div><p>'+esc(visibleSiteDescription(row))+'</p><div class="collection-links">'+signup+endpoint+'</div><button type="button" class="site-feedback-open" data-site-feedback="'+esc(row.id)+'">评分 · 评价 · 讨论</button></div><span class="collection-arrow">✧</span></article>';
  }).join(""):'<div class="collection-empty"><span>✧</span><strong>'+(allSites.length?'没有找到相关站点':'正在加载站点…')+'</strong><p>'+(allSites.length?'可以更换分类，或尝试其他关键词。':'目前还没有可展示的站点资料。')+'</p></div>';
 }
 function renderSites(rows){
@@ -80,7 +95,7 @@ function renderSites(rows){
   const date=row.created_at?new Date(row.created_at).toLocaleDateString("zh-CN",{month:"2-digit",day:"2-digit"}):"近期收录";
   const signup=row.website_url?'<a class="collection-link signup-link" href="'+esc(row.website_url)+'" target="_blank" rel="noopener noreferrer">访问官网 ↗</a>':'';
   const endpoint=row.endpoint_url?'<a class="collection-link endpoint-link" href="'+esc(row.endpoint_url)+'" data-copy-url="'+esc(row.endpoint_url)+'">URL ↗</a>':'';
-  return '<article class="site-row">'+thumb+'<div class="site-meta"><div class="site-name">'+esc(row.name)+'</div><div class="site-desc">'+esc(row.description||"暂无更多介绍")+'</div><div class="collection-links">'+signup+endpoint+'</div><time class="site-date">'+date+'</time><button type="button" class="site-feedback-open" data-site-feedback="'+esc(row.id)+'">评分 · 评价 · 讨论</button></div></article>';
+  return '<article class="site-row">'+thumb+'<div class="site-meta"><div class="site-name">'+esc(row.name)+'</div>'+siteRatingLabel(row)+'<div class="site-desc">'+esc(row.description||"暂无更多介绍")+'</div><div class="collection-links">'+signup+endpoint+'</div><time class="site-date">'+date+'</time><button type="button" class="site-feedback-open" data-site-feedback="'+esc(row.id)+'">评分 · 评价 · 讨论</button></div></article>';
  }).join("");
 }
 async function loadSites(){
@@ -95,6 +110,7 @@ async function loadSites(){
    clearTimeout(requestTimer);
    if(error)throw error;
    allSites=(Array.isArray(data)?data:[]).map(row=>({...row,_siteFlags:siteFlags(row),_searchText:normalizeSiteSearchText([row.name,row.description,row.category,row.website_url,row.endpoint_url,row.id].join(" "))}));
+   await loadSiteRatingSummaries();
    const total=$("dashTotal");if(total)total.textContent=String(allSites.length);const apiCount=$("dashApiCount");if(apiCount)apiCount.textContent=String(allSites.filter(x=>typeof x.endpoint_url==="string"&&x.endpoint_url.trim()!=="").length);
    renderSites(allSites);
    renderCollection();

@@ -1525,6 +1525,21 @@ body.is-admin #homeActions .admin-inbox-card small{
 
 /* Defer off-screen card rendering; preserves existing visual styling. */
 .collection-card,.site-row{content-visibility:auto;contain-intrinsic-size:auto 132px}
+
+.admin-checkin-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;margin:12px 0;border:1px solid rgba(245,216,201,.42);border-radius:16px;background:linear-gradient(135deg,rgba(170,121,174,.18),rgba(70,49,94,.22))}
+.admin-checkin-entry>div{display:grid;gap:4px}.admin-checkin-entry strong{font-size:14px;color:#fff0fa}.admin-checkin-entry small{font-size:11px;color:#d7c2dc}
+.admin-checkin-entry .form-submit{margin:0;padding:9px 13px;white-space:nowrap;font-size:12px}
+.checkin-toolbar{display:flex;gap:9px;align-items:center;margin:14px 0}.checkin-toolbar .form-submit{margin:0;flex:1}
+.admin-checkin-list{display:grid;gap:9px}.admin-checkin-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid rgba(245,218,246,.2);border-radius:13px;background:rgba(255,255,255,.035)}
+.admin-checkin-row-main{display:grid;gap:5px;min-width:0}.admin-checkin-row-main strong{font-size:13px}.admin-checkin-row-main small{font-size:10px;color:#cdbbdc;overflow-wrap:anywhere}
+.checkin-state{font-size:10px;color:#d8b8cb}.checkin-state.is-enabled{color:#c6e8c9}
+.admin-checkin-row .admin-row-actions{display:flex;gap:6px;flex-shrink:0}.admin-checkin-row .outline-action{margin:0;padding:6px 9px;font-size:11px}.admin-checkin-row button:disabled{opacity:.35;cursor:not-allowed}
+.checkin-config-form{gap:12px}.checkin-config-form label{display:grid;gap:6px;font-size:12px;color:#e5d4e5}.checkin-config-form input:not([type=checkbox]),.checkin-config-form select,.checkin-config-form textarea{width:100%;border:1px solid rgba(235,204,229,.25);border-radius:10px;padding:10px;background:rgba(20,14,39,.8);color:#fff3fb;font:inherit;font-size:13px;line-height:1.5}
+.checkin-enabled-label{display:flex!important;align-items:center;gap:9px}.checkin-enabled-label input{width:17px;height:17px;accent-color:#cba6d7}
+.checkin-security-note{font-size:11px;line-height:1.7;color:#e7c7b9;padding:10px;border-radius:10px;background:rgba(175,106,82,.12);border:1px solid rgba(231,174,150,.2)}
+.admin-checkin-results{display:grid;gap:8px;margin-top:15px}.admin-checkin-results h3{margin:5px 0;font-size:14px}.checkin-result{padding:10px 12px;border:1px solid rgba(245,218,246,.18);border-radius:11px;background:rgba(255,255,255,.035)}.checkin-result strong{font-size:12px}.checkin-result span{float:right;font-size:11px;color:#e8c9dc}.checkin-result p{margin:7px 0 0;font-size:11px;line-height:1.6;color:#d6c5dc;white-space:pre-wrap;overflow-wrap:anywhere}
+.checkin-result.success{border-color:rgba(150,210,165,.35)}.checkin-result.failed{border-color:rgba(235,140,140,.35)}.checkin-result.unverified{border-color:rgba(237,196,131,.35)}
+@media(max-width:440px){.admin-checkin-entry{align-items:flex-start;flex-direction:column}.admin-checkin-entry .form-submit{width:100%}.admin-checkin-row{align-items:flex-start;flex-direction:column}.admin-checkin-row .admin-row-actions{width:100%}.admin-checkin-row .admin-row-actions button{flex:1}.checkin-toolbar{flex-wrap:wrap}}
 </style>
 
 </head>
@@ -1679,7 +1694,7 @@ body.is-admin #homeActions .admin-inbox-card small{
   }
   if(!loaded){showLoadError();return}
   const app=document.createElement("script");
-  app.src="./app.js?v=site-feedback-fullpage-20261224-v2";
+  app.src="./app.js?v=admin-api-checkin-20261224-v2";
   app.async=true;
   app.onerror=showLoadError;
   document.body.appendChild(app);

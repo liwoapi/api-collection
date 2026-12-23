@@ -44,16 +44,19 @@ Deno.serve(async(req:Request)=>{
    if(error)return json({error:error.message},500);
    const candidates=(sites||[]).filter(s=>/签到/.test(s.description||"")&&!/(无签到|没有签到|没签到|不签到)/.test(s.description||""));
    const results=[];
-   for(const site of candidates){
-    try{
-     const base=originOf(site.website_url||site.endpoint_url);
-     const r=await fetch(base+"/api/status",{redirect:"manual",signal:AbortSignal.timeout(9000)});
-     const raw=await r.text();let d:any={};try{d=JSON.parse(raw)}catch{}
-     const info=d?.data||d;
-     const turnstile=Boolean(info?.turnstile_check||info?.turnstile_enabled);
-     const declared=typeof info?.checkin_enabled==="boolean";
-     results.push({site_id:site.id,site_name:site.name,base_url:base,discovery:r.ok?"reachable":"http_error",http_status:r.status,version:info?.version||null,system_name:info?.system_name||null,checkin_enabled:declared?info.checkin_enabled:null,turnstile,login_api:"/api/user/login",checkin_api:"/api/user/checkin",message:!r.ok?"站点状态接口不可用":turnstile?"站点启用了 Turnstile，自动签到可能需要人工验证":declared&&!info.checkin_enabled?"站点明确关闭签到":"已识别为 New API 兼容候选"});
-    }catch(e){results.push({site_id:site.id,site_name:site.name,discovery:"failed",message:e instanceof Error?e.message:"探测失败"});}
+   for(let i=0;i<candidates.length;i+=8){
+    const batch=await Promise.all(candidates.slice(i,i+8).map(async(site:any)=>{
+     try{
+      let base:string;try{base=originOf(site.website_url||"")}catch{base=originOf(site.endpoint_url||"")}
+      const r=await fetch(base+"/api/status",{redirect:"manual",signal:AbortSignal.timeout(7000)});
+      const raw=await r.text();let d:any={};try{d=JSON.parse(raw)}catch{}
+      const info=d?.data||d;
+      const turnstile=Boolean(info?.turnstile_check||info?.turnstile_enabled);
+      const declared=typeof info?.checkin_enabled==="boolean";
+      return {site_id:site.id,site_name:site.name,base_url:base,discovery:r.ok?"reachable":"http_error",http_status:r.status,version:info?.version||null,system_name:info?.system_name||null,checkin_enabled:declared?info.checkin_enabled:null,turnstile,login_api:"/api/user/login",checkin_api:"/api/user/checkin",message:!r.ok?"站点状态接口不可用":turnstile?"站点启用了 Turnstile，自动签到可能需要人工验证":declared&&!info.checkin_enabled?"站点明确关闭签到":"已识别为 New API 兼容候选"};
+     }catch(e){return {site_id:site.id,site_name:site.name,discovery:"failed",message:e instanceof Error?e.message:"探测失败"};}
+    }));
+    results.push(...batch);
    }
    return json({results,count:results.length});
   }
@@ -66,7 +69,14 @@ Deno.serve(async(req:Request)=>{
   for(const a of selected){
    const started=Date.now();let status="failed",httpStatus:number|null=null,message="",quota:string|null=null;
    try{
-    const base=originOf(a.website_url);
+    let base:string;try{base=originOf(a.website_url)}catch{base=originOf(a.endpoint_url||"")}
+    const statusResponse=await fetch(base+"/api/status",{headers:{"Accept":"application/json"},redirect:"manual",signal:AbortSignal.timeout(9000)});
+    if(statusResponse.ok){
+     const statusRaw=await statusResponse.text();let statusData:any={};try{statusData=JSON.parse(statusRaw)}catch{}
+     const statusInfo=statusData?.data||statusData;
+     if(statusInfo?.checkin_enabled===false){status="skipped_disabled";message="站点已明确关闭签到功能";throw new Error("__CHECKIN_SKIP__");}
+     if(statusInfo?.turnstile_check===true||statusInfo?.turnstile_enabled===true){status="need_verification";message="站点启用了 Turnstile，需人工完成验证";throw new Error("__CHECKIN_SKIP__");}
+    }
     const login=await fetch(base+"/api/user/login",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({username:a.username,password:a.password}),redirect:"manual",signal:AbortSignal.timeout(15000)});
     const loginRaw=await login.text();let loginData:any={};try{loginData=JSON.parse(loginRaw)}catch{}
     if(!login.ok||loginData?.success===false)throw new Error("登录失败（HTTP "+login.status+"）："+messageOf(loginData,loginRaw));
@@ -91,7 +101,7 @@ Deno.serve(async(req:Request)=>{
     else if(checkin.status===404){status="unsupported";message="未找到标准签到接口，需为该站单独适配";}
     else if(/turnstile|captcha|验证码/i.test(raw)){status="need_verification";message="站点要求验证码，不能自动绕过";}
     else {status="failed";message=msg||"签到接口返回异常";}
-   }catch(e){message=e instanceof Error?e.message:"签到失败";}
+   }catch(e){if(e instanceof Error&&e.message==="__CHECKIN_SKIP__"){}else message=e instanceof Error?e.message:"签到失败";}
    const duration=Date.now()-started;
    await adminDb.from("api_site_checkin_runs").insert({site_id:a.site_id,status,http_status:httpStatus,response_excerpt:message,duration_ms:duration,created_by:userData.user.id});
    results.push({site_id:a.site_id,site_name:a.site_name,account_label:a.account_label,username:a.username,status,http_status:httpStatus,duration_ms:duration,message,quota});

@@ -49,11 +49,10 @@ function normalizeSiteSearchText(value){return String(value??"").normalize("NFKC
 
 async function loadSiteRatingSummaries(){
  try{
-  const {data,error}=await db.from("api_site_ratings").select("site_id,rating_10").limit(10000);
+  const {data,error}=await db.from("api_site_rating_summary").select("site_id,average_10,rating_count").limit(1000);
   if(error)throw error;
-  const totals=new Map();
-  (data||[]).forEach(item=>{const key=String(item.site_id);const x=totals.get(key)||{sum:0,count:0};x.sum+=Number(item.rating_10);x.count++;totals.set(key,x)});
-  allSites=allSites.map(row=>{const x=totals.get(String(row.id));const avg=x?x.sum/x.count:0;return {...row,_ratingAverage10:avg,_ratingAverage5:avg/2,_ratingCount:x?x.count:0}});
+  const totals=new Map((data||[]).map(item=>[String(item.site_id),item]));
+  allSites=allSites.map(row=>{const x=totals.get(String(row.id));const avg=x?Number(x.average_10):0;return {...row,_ratingAverage10:avg,_ratingAverage5:avg/2,_ratingCount:x?Number(x.rating_count):0}});
  }catch(error){console.warn("站点评分摘要暂不可用：",error);allSites=allSites.map(row=>({...row,_ratingAverage10:0,_ratingAverage5:0,_ratingCount:0}))}
 }
 function siteRatingLabel(row){

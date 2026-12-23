@@ -100,6 +100,18 @@ function renderSites(rows){
 async function loadSites(){
  if(sitesLoadPromise)return sitesLoadPromise;
  const host=$("collectionList");
+ let hasUsableSiteCache=false;
+ if(!allSites.length){
+  try{
+   const cached=JSON.parse(localStorage.getItem("liwo-api-sites-cache-v1")||"null");
+   if(cached&&Array.isArray(cached.rows)&&Date.now()-Number(cached.savedAt)<5*60*1000){
+    allSites=cached.rows;hasUsableSiteCache=true;
+    const total=$("dashTotal");if(total)total.textContent=String(allSites.length);
+    const apiCount=$("dashApiCount");if(apiCount)apiCount.textContent=String(allSites.filter(x=>typeof x.endpoint_url==="string"&&x.endpoint_url.trim()!=="").length);
+    renderSites(allSites);renderCollection();
+   }
+  }catch(error){console.warn("站点缓存读取失败：",error)}
+ }
  if(host&&!allSites.length)host.innerHTML='<div class="collection-empty"><span>✧</span><strong>正在载入站点资料…</strong></div>';
  sitesLoadPromise=(async()=>{
   const controller=new AbortController();
@@ -110,6 +122,7 @@ async function loadSites(){
    if(error)throw error;
    allSites=(Array.isArray(data)?data:[]).map(row=>({...row,_siteFlags:siteFlags(row),_searchText:normalizeSiteSearchText([row.name,row.description,row.category,row.website_url,row.endpoint_url,row.id].join(" "))}));
    await loadSiteRatingSummaries();
+   try{localStorage.setItem("liwo-api-sites-cache-v1",JSON.stringify({savedAt:Date.now(),rows:allSites}))}catch(error){console.warn("站点缓存写入失败：",error)}
    const total=$("dashTotal");if(total)total.textContent=String(allSites.length);const apiCount=$("dashApiCount");if(apiCount)apiCount.textContent=String(allSites.filter(x=>typeof x.endpoint_url==="string"&&x.endpoint_url.trim()!=="").length);
    renderSites(allSites);
    renderCollection();
@@ -121,10 +134,13 @@ async function loadSites(){
    clearTimeout(requestTimer);
    console.error("站点资料读取失败：",error);
    const failureMessage=controller.signal.aborted?"站点资料请求超时，请检查网络后重试。":(error.message||"请检查网络连接后重试，或稍后再试。");
-   allSites=[];
-   renderSites([]);
-   renderCollection();
-   if(host)host.innerHTML='<div class="collection-empty"><span>!</span><strong>暂时无法加载站点</strong><p>'+esc(failureMessage)+'</p><button class="outline-action" onclick="loadSites()">重新尝试</button></div>';
+   if(hasUsableSiteCache){
+    renderSites(allSites);renderCollection();
+    if(host)host.innerHTML='<div class="collection-empty"><strong>当前显示最近缓存的站点资料</strong><p>网络暂时不可用，稍后可重新加载最新内容。</p><button class="outline-action" onclick="loadSites()">重新尝试</button></div>';
+   }else{
+    allSites=[];renderSites([]);renderCollection();
+    if(host)host.innerHTML='<div class="collection-empty"><span>!</span><strong>暂时无法加载站点</strong><p>'+esc(failureMessage)+'</p><button class="outline-action" onclick="loadSites()">重新尝试</button></div>';
+   }
   }
  })();
  try{return await sitesLoadPromise}finally{sitesLoadPromise=null}

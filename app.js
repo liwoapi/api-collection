@@ -60,7 +60,7 @@ function renderCollection(){
   const flags=siteFlags(row).map(flag=>'<em class="collection-flag">'+esc(flag)+'</em>').join("");
   const signup=row.website_url?'<a class="collection-link signup-link" href="'+esc(row.website_url)+'" target="_blank" rel="noopener noreferrer">访问官网 ↗</a>':'';
   const endpoint=row.endpoint_url?'<a class="collection-link endpoint-link" href="'+esc(row.endpoint_url)+'" data-copy-url="'+esc(row.endpoint_url)+'">URL ↗</a>':'<span class="collection-link endpoint-missing">暂无接口地址</span>';
-  return '<article class="collection-card">'+thumb+'<div class="collection-info"><strong>'+esc(row.name)+'</strong><div class="collection-flags">'+flags+'</div><p>'+esc(visibleSiteDescription(row))+'</p><div class="collection-links">'+signup+endpoint+'</div></div><span class="collection-arrow">✧</span></article>';
+  return '<article class="collection-card">'+thumb+'<div class="collection-info"><strong>'+esc(row.name)+'</strong><div class="collection-flags">'+flags+'</div><p>'+esc(visibleSiteDescription(row))+'</p><div class="collection-links">'+signup+endpoint+'</div><button type="button" class="site-feedback-open" data-site-feedback="'+esc(row.id)+'">评分 · 评价 · 讨论</button></div><span class="collection-arrow">✧</span></article>';
  }).join(""):'<div class="collection-empty"><span>✧</span><strong>'+(allSites.length?'没有找到相关站点':'正在加载站点…')+'</strong><p>'+(allSites.length?'可以更换分类，或尝试其他关键词。':'目前还没有可展示的站点资料。')+'</p></div>';
 }
 function renderSites(rows){
@@ -80,7 +80,7 @@ function renderSites(rows){
   const date=row.created_at?new Date(row.created_at).toLocaleDateString("zh-CN",{month:"2-digit",day:"2-digit"}):"近期收录";
   const signup=row.website_url?'<a class="collection-link signup-link" href="'+esc(row.website_url)+'" target="_blank" rel="noopener noreferrer">访问官网 ↗</a>':'';
   const endpoint=row.endpoint_url?'<a class="collection-link endpoint-link" href="'+esc(row.endpoint_url)+'" data-copy-url="'+esc(row.endpoint_url)+'">URL ↗</a>':'';
-  return '<article class="site-row">'+thumb+'<div class="site-meta"><div class="site-name">'+esc(row.name)+'</div><div class="site-desc">'+esc(row.description||"暂无更多介绍")+'</div><div class="collection-links">'+signup+endpoint+'</div><time class="site-date">'+date+'</time></div></article>';
+  return '<article class="site-row">'+thumb+'<div class="site-meta"><div class="site-name">'+esc(row.name)+'</div><div class="site-desc">'+esc(row.description||"暂无更多介绍")+'</div><div class="collection-links">'+signup+endpoint+'</div><time class="site-date">'+date+'</time><button type="button" class="site-feedback-open" data-site-feedback="'+esc(row.id)+'">评分 · 评价 · 讨论</button></div></article>';
  }).join("");
 }
 async function loadSites(){
@@ -551,7 +551,75 @@ function initGardenMusic(){
  paint();
 }
 
-document.addEventListener("click",async e=>{
+
+/* Site ratings, reviews and Q&A share the existing visitor identity and nickname. */
+async function ensureSiteNickname(){
+ const token=getVisitorMailToken();
+ const {data,error}=await db.rpc("visitor_mail_get_nickname",{p_token:token});
+ if(error)throw error;
+ if(data)return data;
+ return await new Promise((resolve,reject)=>{
+  openModal("先设置游客昵称",'<p class="modal-copy">发布评分、评价、提问或回答前，需要先设置昵称。这里沿用「给梨涡留言」的游客昵称和每 7 天修改一次规则。</p><form class="form-stack" id="siteNicknameForm"><label>游客昵称<input name="nickname" minlength="2" maxlength="20" required placeholder="2–20 个字符"></label><button class="form-submit" type="submit">设置昵称并继续</button></form>');
+  $("siteNicknameForm").addEventListener("submit",async e=>{
+   e.preventDefault();const form=e.currentTarget,button=form.querySelector("button");
+   button.disabled=true;button.textContent="设置中…";
+   const nickname=String(new FormData(form).get("nickname")||"").trim();
+   const {error:setError}=await db.rpc("visitor_mail_set_nickname",{p_token:token,p_nickname:nickname});
+   if(setError){button.disabled=false;button.textContent="设置昵称并继续";toast("昵称设置失败："+setError.message);return}
+   closeModal();resolve(nickname);toast("昵称已设置");
+  });
+ });
+}
+function renderSiteFeedbackRows(rows){
+ if(!rows.length)return '<div class="site-feedback-empty">还没有评价或讨论，来写下第一条吧。</div>';
+ const replies=new Map();rows.filter(x=>x.parent_id).forEach(x=>{if(!replies.has(x.parent_id))replies.set(x.parent_id,[]);replies.get(x.parent_id).push(x)});
+ const roots=rows.filter(x=>!x.parent_id);
+ const label={review:"评价",question:"提问",answer:"回答"};
+ return roots.map(root=>'<article class="site-feedback-item"><div class="site-feedback-meta"><strong>'+esc(root.nickname)+'</strong><span>'+label[root.feedback_type]+'</span><time>'+mailDate(root.created_at)+'</time></div><p>'+esc(root.content)+'</p><button type="button" class="site-feedback-reply" data-feedback-reply="'+esc(root.id)+'">回答 / 回复</button><div class="site-feedback-replies">'+(replies.get(root.id)||[]).map(reply=>'<div class="site-feedback-reply-item"><div class="site-feedback-meta"><strong>'+esc(reply.nickname)+'</strong><span>'+label[reply.feedback_type]+'</span><time>'+mailDate(reply.created_at)+'</time></div><p>'+esc(reply.content)+'</p></div>').join("")+'</div></article>').join("");
+}
+async function refreshSiteFeedback(siteId){
+ const [ratings,feedback]=await Promise.all([
+  db.from("api_site_ratings").select("rating_10").eq("site_id",siteId),
+  db.from("api_site_feedback").select("id,site_id,parent_id,nickname,feedback_type,content,created_at").eq("site_id",siteId).order("created_at",{ascending:true}).limit(300)
+ ]);
+ if(ratings.error)throw ratings.error;if(feedback.error)throw feedback.error;
+ const scores=ratings.data||[],avg=scores.length?scores.reduce((n,x)=>n+Number(x.rating_10),0)/scores.length:0;
+ const stats=$("siteRatingStats");
+ if(stats)stats.innerHTML='<strong>'+avg.toFixed(1)+'/10</strong><span class="site-stars">'+(avg/2).toFixed(1)+' / 5 星</span><small>'+scores.length+' 人评分</small>';
+ const list=$("siteFeedbackList");if(list){list.dataset.siteId=siteId;list.innerHTML=renderSiteFeedbackRows(feedback.data||[]);}
+}
+async function openSiteFeedback(siteId){
+ const row=allSites.find(x=>String(x.id)===String(siteId));if(!row)return;
+ openModal(row.name+' · 评分与讨论','<div class="site-feedback-panel"><div class="site-rating-stats" id="siteRatingStats">正在读取评分…</div><form class="site-feedback-form" id="siteRatingForm"><label>给站点评分（10 分制）<select name="rating" required>'+Array.from({length:10},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+' 分 · '+((i+1)/2).toFixed(1)+' 星</option>').join("")+'</select></label><button type="submit" class="form-submit">提交评分</button></form><div class="site-feedback-divider"></div><form class="site-feedback-form" id="siteReviewForm"><label>写一条评价<textarea name="content" maxlength="2000" required placeholder="分享使用体验、优点或需要改进的地方"></textarea></label><button type="submit" class="form-submit">发布评价</button></form><form class="site-feedback-form" id="siteQuestionForm"><label>提出问题<textarea name="content" maxlength="2000" required placeholder="有什么使用问题？"></textarea></label><button type="submit" class="form-submit">发布提问</button></form><div class="site-feedback-divider"></div><h3 class="site-feedback-heading">评价与讨论</h3><div id="siteFeedbackList" class="site-feedback-list">正在读取讨论…</div></div>');
+ try{await refreshSiteFeedback(siteId)}catch(error){console.error(error);$("siteFeedbackList").textContent="暂时无法读取评价与讨论："+error.message}
+ $("siteRatingForm").addEventListener("submit",async e=>{
+  e.preventDefault();const form=e.currentTarget,button=form.querySelector("button");button.disabled=true;
+  try{await ensureSiteNickname();const rating=Number(new FormData(form).get("rating"));const {error}=await db.rpc("visitor_site_rate",{p_token:getVisitorMailToken(),p_site_id:siteId,p_rating_10:rating});if(error)throw error;toast("评分已提交");await refreshSiteFeedback(siteId)}
+  catch(error){toast(error.message||"评分失败")}finally{button.disabled=false}
+ });
+ $("siteReviewForm").addEventListener("submit",e=>submitSiteFeedbackForm(e,siteId,"review",null));
+ $("siteQuestionForm").addEventListener("submit",e=>submitSiteFeedbackForm(e,siteId,"question",null));
+}
+async function submitSiteFeedbackForm(e,siteId,type,parentId){
+ e.preventDefault();const form=e.currentTarget,button=form.querySelector("button"),content=String(new FormData(form).get("content")||"").trim();if(!content)return;
+ button.disabled=true;button.textContent="发布中…";
+ try{await ensureSiteNickname();const {error}=await db.rpc("visitor_site_feedback",{p_token:getVisitorMailToken(),p_site_id:siteId,p_feedback_type:type,p_content:content,p_parent_id:parentId});if(error)throw error;form.reset();toast(type==="question"?"问题已发布":"内容已发布");await refreshSiteFeedback(siteId)}
+ catch(error){toast(error.message||"发布失败")}finally{button.disabled=false;button.textContent=type==="question"?"发布提问":type==="review"?"发布评价":"提交回复"}
+}
+
+document.addEventListener("click",async e=>{ const siteFeedbackButton=e.target.closest("[data-site-feedback]");
+ if(siteFeedbackButton){e.preventDefault();openSiteFeedback(siteFeedbackButton.dataset.siteFeedback);return}
+ const feedbackReply=e.target.closest("[data-feedback-reply]");
+ if(feedbackReply){
+  const item=feedbackReply.closest(".site-feedback-item");if(!item)return;
+  if(item.querySelector(".site-feedback-inline-form"))return;
+  const form=document.createElement("form");form.className="site-feedback-form site-feedback-inline-form";
+  form.innerHTML='<label>回复内容<textarea name="content" maxlength="2000" required placeholder="写下你的回答或补充"></textarea></label><button type="submit" class="form-submit">提交回复</button>';
+  item.appendChild(form);
+  form.addEventListener("submit",ev=>submitSiteFeedbackForm(ev,$("siteFeedbackList")?.dataset.siteId,"answer",feedbackReply.dataset.feedbackReply));
+  return
+ }
+ 
   const copyButton=e.target.closest("[data-copy-url]");
   if(copyButton){e.preventDefault();e.stopPropagation();await copyUrlToClipboard(copyButton.dataset.copyUrl);return}
  const editSubmission=e.target.closest("[data-edit-submission]");

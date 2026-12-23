@@ -57,3 +57,5 @@ body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;back
 .site-feedback-replies{margin:8px 0 0 12px;padding-left:12px;border-left:1px solid var(--line);display:grid;gap:8px}
 .site-feedback-reply-item{padding:8px;background:rgba(255,255,255,.025);border-radius:9px}
 .site-feedback-empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}
+
+.site-rating-inline{display:inline-block;margin:4px 0 7px;color:var(--gold);font-size:11px;letter-spacing:.02em}

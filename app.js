@@ -625,7 +625,7 @@ async function openSiteFeedback(siteId){
  try{await refreshSiteFeedback(siteId)}catch(error){console.error(error);$("siteFeedbackList").textContent="暂时无法读取评价与讨论："+error.message}
  $("siteRatingForm").addEventListener("submit",async e=>{
   e.preventDefault();const form=e.currentTarget,button=form.querySelector("button");button.disabled=true;
-  try{await ensureSiteNickname();const rating=Number(new FormData(form).get("rating"));const {error}=await db.rpc("visitor_site_rate",{p_token:getVisitorMailToken(),p_site_id:siteId,p_rating_10:rating});if(error)throw error;toast("评分已提交");await refreshSiteFeedback(siteId)}
+  try{await ensureSiteNickname();const rating=Number(new FormData(form).get("rating"));const {error}=await db.rpc("visitor_site_rate",{p_token:getVisitorMailToken(),p_site_id:siteId,p_rating_10:rating});if(error)throw error;toast("评分已提交");await refreshSiteFeedback(siteId);await loadSiteRatingSummaries();renderCollection();renderSites(allSites)}
   catch(error){toast(error.message||"评分失败")}finally{button.disabled=false}
  });
  $("siteReviewForm").addEventListener("submit",e=>submitSiteFeedbackForm(e,siteId,"review",null));
